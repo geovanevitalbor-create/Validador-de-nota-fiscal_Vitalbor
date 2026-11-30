@@ -1507,7 +1507,7 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
    <div class="ctrl-d">
     <input id="oq" class="busca" type="search" oninput="omR()" placeholder="Buscar cliente ou nº do pedido" aria-label="Buscar pedidos" autocomplete="off">
     <select id="oe" onchange="omR()" aria-label="Quais pedidos mostrar"></select>
-    <select id="op" onchange="omCarregar(1)" aria-label="Período dos faturados e cancelados"><option value="30">Faturados: 30 dias</option><option value="90">Faturados: 90 dias</option><option value="180">Faturados: 180 dias</option><option value="365">Faturados: 12 meses</option></select>
+    <select id="op" onchange="omCarregar(1)" aria-label="Período dos faturados e cancelados"><option value="30">Faturados: 30 dias</option><option value="60">Faturados: 60 dias</option><option value="90">Faturados: 90 dias</option><option value="180">Faturados: 180 dias</option><option value="365">Faturados: 12 meses</option></select>
    </div>
   </div>
   <p class="hint" id="oinfo"></p>
@@ -2067,12 +2067,18 @@ function omResumo(pv){pv=pv||{};const c=pv.cabecalho||{},det=Array.isArray(pv.de
  const vt=omN(omPega(T,['valor_total_pedido']));let q=0;det.forEach(d=>{const x=omN(d.produto&&d.produto.quantidade);if(isFinite(x))q+=x});
  return{cod:c.codigo_pedido,num:String(c.numero_pedido??''),cli:c.codigo_cliente,prev:omData(c.data_previsao),etapa:String(c.etapa??''),
   valor:isFinite(vt)?vt:omSoma(det,d=>d.produto&&d.produto.valor_total),itens:det.length,qtd:q,fat:ic.faturado==='S',canc:ic.cancelado==='S',pcli:String(ia.numero_pedido_cliente||'').trim()}}
-// orçamento/proposta na Omie = pedido de venda na etapa "00" (ajuda da Omie). Pedidos na Omie mostra só pedidos (pedido do Thiago em 30/11)
 // etapas em aberto da Omie: 01 a 59 (00 é orçamento; 60 em diante, faturado). Sem a lista de etapas da Omie, as de sempre.
 const OM_ABERTAS=['10','20','30','40','50'];
 function omEtapasAbertas(et){const c=Object.keys(et||{}).filter(k=>/^\d+$/.test(k)&&+k>0&&+k<60).sort();return c.length?c:OM_ABERTAS.slice()}
 // junta leituras da Omie sem repetir pedido (pelo código do pedido); vale a primeira que trouxe o pedido
 function omJuntar(a,b){const m=new Map();for(const p of [...(a||[]),...(b||[])]){const k=String(((p&&p.cabecalho)||{}).codigo_pedido??'');if(k&&!m.has(k))m.set(k,p)}return[...m.values()]}
+// orçamento/proposta na Omie = pedido de venda na etapa "00" (ajuda da Omie)
+// Pedidos na Omie usa o filtro do kanban da Omie que o Thiago usa (30/11): sem cancelados, denegados e encerrados;
+// faturados só desde limFat (data de faturamento; sem ela, a da última alteração); propostas aparecem.
+function omNaCarteira(p,limFat){const ic=(p&&p.infoCadastro)||{},c=(p&&p.cabecalho)||{};
+ if(ic.cancelado==='S'||ic.denegado==='S'||ic.encerrado==='S')return false;
+ if(!(ic.faturado==='S'||(+String(c.etapa??'')||0)>=60))return true;
+ const d=omData(ic.dFat)||omData(ic.dAlt);return!d||!limFat||d>=limFat}
 function omOrc(p){return/^0+$/.test(String(((p&&p.cabecalho)||{}).etapa??'').trim())}
 function omEtapas(j){const out={},pref={};
  const walk=(o,ctx)=>{if(!o||typeof o!='object')return;if(Array.isArray(o)){o.forEach(x=>walk(x,ctx));return}
@@ -2680,8 +2686,8 @@ function bkRestore(inp){const f=inp.files[0];inp.value='';if(!f)return;if(NV.on)
    do cliente e faturamento. Tudo passa pela função "omie" do servidor. */
 var OMC=null; /* pedido da Omie carregado na conferência: {cod,num,cli,snap,mapa,em} */
 var OM={ped:[],etapas:{},t:0,carregando:false,pag:'',erro:''};
-const OM_ET={'50':'Faturar','60':'Faturado'},OM_TTL=7*864e5;
-const omUi=()=>Object.assign({e:'ab',p:'90',v:'quadro'},ld('vn_omie_ui',{})),omCfg=()=>Object.assign({texto:''},ld('vn_omie',{}));
+const OM_ET={'00':'Proposta','50':'Faturar','60':'Faturado'},OM_TTL=7*864e5;
+const omUi=()=>Object.assign({e:'todos',p:'60',v:'quadro'},ld('vn_omie_ui',{})),omCfg=()=>Object.assign({texto:''},ld('vn_omie',{}));
 const omDDMM=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 const dataHora=s=>s?new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
 
@@ -2700,11 +2706,13 @@ function omInit(){if(!NV.on){$('ob').innerHTML='';$('oquadro').innerHTML='';$('o
  $('ooff').classList.add('hide');const u=omUi();$('op').value=u.p;if(!OM.t||Date.now()-OM.t>5*60e3)omCarregar();else omR()}
 async function omEtapasCarregar(){if(Object.keys(OM.etapas).length)return;
  for(const p of [{pagina:1,registros_por_pagina:100},{nPagina:1,nRegPorPagina:100}]){try{const d=await NV.omie('produtos/etapafat','ListarEtapasFaturamento',p);const e=omEtapas(d);if(Object.keys(e).length){OM.etapas=e;return}}catch(e){}}}
-// todos os pedidos em aberto, de qualquer data (pedido do Thiago em 30/11): uma leitura por etapa aberta, sem filtro de data
-async function omAbertosLer(){const cods=omEtapasAbertas(OM.etapas),L=[],falhas=[];
+// uma vez: o padrão passou a ser o filtro do kanban da Omie (todos os pedidos; faturados dos últimos 60 dias)
+{const u=ld('vn_omie_ui',{});if(!u.f2)sv('vn_omie_ui',Object.assign(u,{e:'todos',p:'60',f2:1}))}
+// todos os pedidos em aberto e as propostas, de qualquer data (pedido do Thiago em 30/11): uma leitura por etapa, sem filtro de data
+async function omAbertosLer(){const cods=['00',...omEtapasAbertas(OM.etapas)],L=[],falhas=[];
  for(const e of cods){OM.pag=`Carregando os pedidos em aberto (${omEtNome(e)})…`;omR();
   try{for(let p=1,tot=1;p<=tot&&p<=15;p++){const d=await NV.omie('produtos/pedido','ListarPedidos',{pagina:p,registros_por_pagina:100,apenas_importado_api:'N',etapa:e});
-    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]).filter(x=>!omOrc(x)));tot=parseInt(d.total_de_paginas)||1}}
+    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1}}
   catch(x){falhas.push(omEtNome(e)+': '+x.message)}}
  return{L,falhas,cods}}
 async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.erro='';const u=omUi(),dias=parseInt($('op').value||u.p)||90;sv('vn_omie_ui',Object.assign(u,{p:String(dias)}));
@@ -2715,13 +2723,13 @@ async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.
    const par={pagina:p,registros_por_pagina:100,apenas_importado_api:'N'};if(!OM.semData)par.filtrar_por_data_de=omDDMM(de);let d;
    try{d=await NV.omie('produtos/pedido','ListarPedidos',par)}catch(e){if(OM.semData||!/n[ãa]o faz parte|tag|filtrar_por_data/i.test(e.message))throw e;OM.semData=true;p--;continue}
    if(OM.semData&&d&&d.pedido_venda_produto){const lim=omDDMM(de).split('/').reverse().join('-');d.pedido_venda_produto=d.pedido_venda_produto.filter(x=>{const ic=x.infoCadastro||{},c=x.cabecalho||{};return[omData(ic.dAlt),omData(ic.dInc),omData(c.data_previsao)].some(v=>v&&v>=lim)})}
-   if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]).filter(x=>!omOrc(x)));tot=parseInt(d.total_de_paginas)||1;if(p==15&&tot>15)OM.erro=`Mostrando os 1.500 pedidos mais recentes de ${d.total_de_registros||'muitos'}. Diminua o período para ver menos.`}
-  OM.ped=omJuntar(ab.L,L);OM.t=Date.now();
+   if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;if(p==15&&tot>15)OM.erro=`Mostrando os 1.500 pedidos mais recentes de ${d.total_de_registros||'muitos'}. Diminua o período para ver menos.`}
+  const lim=omData(omDDMM(de));OM.ped=omJuntar(ab.L,L).filter(p=>omNaCarteira(p,lim));OM.t=Date.now();
   if(ab.falhas.length&&!OM.erro)OM.erro=`Não consegui ler ${ab.falhas.length===ab.cods.length?'os pedidos em aberto de todas as datas':'algumas etapas'} (${ab.falhas.join('; ')}). Os do período estão na lista.`}
  catch(e){OM.erro=e.message;if(e.status==401)toast(e.message,'er')}
  finally{OM.carregando=false;OM.pag='';$('obtn').disabled=false;omR();omClientes(OM.ped.map(p=>(p.cabecalho||{}).codigo_cliente))}}
 function omLinhas(){const u=omUi(),q=nt($('oq').value),e=$('oe').value||u.e,hj=hoje();
- return OM.ped.map(p=>({p,r:omResumo(p)})).filter(({r})=>{if(e=='ab'&&(r.fat||r.canc||r.etapa=='60'||r.etapa=='70'))return false;if(e=='50'&&(r.etapa!='50'||r.fat||r.canc))return false;if(e&&!['ab','50','todos'].includes(e)&&r.etapa!=e)return false;
+ return OM.ped.map(p=>({p,r:omResumo(p)})).filter(({r})=>{if(e=='ab'&&(r.fat||r.canc||r.etapa=='60'||r.etapa=='70'||r.etapa=='00'))return false;if(e=='50'&&(r.etapa!='50'||r.fat||r.canc))return false;if(e&&!['ab','50','todos'].includes(e)&&r.etapa!=e)return false;
   return!q||nt([r.num,r.pcli,omNomeCli(r.cli),r.cod].join(' ')).includes(q)}).map(x=>Object.assign(x,{late:x.r.prev&&x.r.prev<hj&&!x.r.fat&&!x.r.canc}))
   .sort((a,b)=>(a.r.prev||'9')<(b.r.prev||'9')?-1:(a.r.prev||'9')>(b.r.prev||'9')?1:String(a.r.num).localeCompare(String(b.r.num),'pt-BR',{numeric:true}))}
 const omEtNome=c=>OM.etapas[c]||OM_ET[c]||(c?'Etapa '+c:'—');
@@ -2729,7 +2737,7 @@ function omTag(r){return r.canc?'<span class="tag er">Cancelado</span>':r.fat||r
 function omR(){if(!$('ob'))return;const u=omUi(),sel=$('oe'),cur=sel.value||u.e,ets=[...new Set(OM.ped.map(p=>String((p.cabecalho||{}).etapa||'')).filter(Boolean))].sort();
  sel.innerHTML=[['ab','Em aberto'],['50','Prontos para faturar ('+omEtNome('50')+')'],['todos','Todos']].concat(ets.map(c=>[c,omEtNome(c)])).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');sel.value=[...sel.options].some(o=>o.value==cur)?cur:'ab';
  if(sel.value!=u.e)sv('vn_omie_ui',Object.assign(u,{e:sel.value}));
- const L=omLinhas(),A=OM.ped.map(omResumo).filter(r=>!r.fat&&!r.canc&&r.etapa!='60'),hj=hoje();
+ const L=omLinhas(),A=OM.ped.map(omResumo).filter(r=>!r.fat&&!r.canc&&r.etapa!='60'&&r.etapa!='00'),hj=hoje();
  $('omk').innerHTML=[['Pedidos em aberto',A.length],['Prontos para faturar',A.filter(r=>r.etapa=='50').length],['Previsão vencida',A.filter(r=>r.prev&&r.prev<hj).length],['Valor em aberto',brl(A.reduce((s,r)=>s+(r.valor||0),0))]].map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('');
  $('oinfo').innerHTML=OM.pag?`<span class="lines"><i></i><i></i><i></i></span> ${esc(OM.pag)}`:OM.erro?`<span class="note er">${IC.er}<span>${esc(OM.erro)}</span></span>`:OM.t?`${plural(L.length,'pedido','pedidos')} na lista. Em aberto: todos, de qualquer data. Atualizado às ${new Date(OM.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`:'';
  const v=u.v=='lista'?'lista':'quadro';$('oquadro').classList.toggle('hide',v!='quadro');$('olista').classList.toggle('hide',v!='lista');
@@ -2943,7 +2951,8 @@ function ehOrcamento(pv){return/^0+$/.test(String(((pv&&pv.cabecalho)||{}).etapa
 // pedidos de venda da Omie → pedidos em aberto, com os itens ligados à peça + MP
 function pedidosDaOmie(pvs,ctx){const out=[];
  for(const pv of pvs||[]){const c=pv.cabecalho||{},ic=pv.infoCadastro||{},etapa=String(c.etapa??'');
-  if(ic.faturado==='S'||ic.cancelado==='S'||(+etapa||0)>=60||ehOrcamento(pv))continue;
+  // não é pedido em aberto: faturado, cancelado, denegado, encerrado, etapa 60 em diante ou orçamento (o PCP não fabrica orçamento)
+  if(ic.faturado==='S'||ic.cancelado==='S'||ic.denegado==='S'||ic.encerrado==='S'||(+etapa||0)>=60||ehOrcamento(pv))continue;
   const itens=[],semChave=[];
   (Array.isArray(pv.det)?pv.det:[]).forEach((d,i)=>{const p=d&&d.produto||{},ide=d&&d.ide||{},desc=String(p.descricao||'').trim(),pc=Math.round(numBR(p.quantidade)||0);
    if(!(pc>0))return;const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();
