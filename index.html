@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>PCP · Vitalbor (teste)</title>
+<title>PCP · Vitalbor</title>
 <script>
 /* ===================== LIGAR À NUVEM (Supabase) =====================
    O mesmo projeto do validador. A chave aqui é a "publishable": ela é pública por natureza,
@@ -12,10 +12,10 @@
    NUNCA cole aqui a chave secreta (service_role ou sb_secret_...) nem a chave da Omie. */
 const SB_URL = 'https://vdcnnptqlkyuobwmbptr.supabase.co';
 const SB_KEY = 'sb_publishable_kJMuV9x8g8ApiV_9bUPrWQ_OczjJeiC';
-// endereço de teste: aviso no topo e faturamento desligado nesta página
-const MODO_TESTE = true;
-// onde a conferência e o faturamento acontecem
-const URL_VALIDADOR = 'https://validadordenotafiscalvitalbor.vercel.app';
+// true = endereço de teste: aviso no topo e faturamento desligado nesta página
+const MODO_TESTE = false;
+// onde a conferência e o faturamento acontecem ('/' = o validador, no mesmo endereço)
+const URL_VALIDADOR = '/';
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1337,7 +1337,7 @@ body.sem-fab .fab-wrap{display:none}
   <div class="grupo" data-area="validador">
    <button type="button" class="pai" data-pai="validador" aria-expanded="false" aria-controls="sub-validador"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2.2 2.2L15.5 12"/></svg><span>Validador de nota</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
    <div class="subs" id="sub-validador">
-    <a class="sub-a" href="https://validadordenotafiscalvitalbor.vercel.app" target="_blank" rel="noopener"><span>Abrir o validador</span><small>nova aba</small></a>
+    <a class="sub-a" href="/"><span>Abrir o validador</span></a>
    </div>
   </div>
  </nav>
@@ -1972,7 +1972,7 @@ function kpisPedidos(){let ab=0,n=0,p=0,f=0;const sA=new Set(),sN=new Set(),sP=n
  kpis([['Em aberto',ab,'cx',plural(sA.size,'pedido','pedidos')],['Falta fabricar, sem OP',n,'cx',plural(sN.size,'pedido','pedidos')],['Em produção',p,'cx',plural(sP.size,'pedido','pedidos')],['Prontos para faturar',f,'cx',plural(sF.size,'pedido','pedidos')]])}
 
 // faturar é no validador oficial: ele confere com o pedido do cliente e fatura o pedido inteiro na Omie
-const linkValidador=tam=>`<a class="btn${tam?' '+tam:''}" href="${esc(typeof URL_VALIDADOR!='undefined'?URL_VALIDADOR:'#')}" target="_blank" rel="noopener">${IC.send}Faturar no validador</a>`;
+const linkValidador=tam=>{const u=typeof URL_VALIDADOR!='undefined'?URL_VALIDADOR:'/',fora=/^https?:/.test(u);return`<a class="btn${tam?' '+tam:''}" href="${esc(u)}"${fora?' target="_blank" rel="noopener"':''}>${IC.send}Faturar no validador</a>`};
 
 /* ---------- PCP: programação das injetoras ---------- */
 // sem injetoras no cadastro da peça não dá para dizer que o molde nunca rodou
