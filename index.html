@@ -1315,6 +1315,7 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
    <button type="button" class="pai" data-pai="pedidos" aria-expanded="false" aria-controls="sub-pedidos"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.6 5h12.8L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></svg><span>Pedidos</span><i class="nb" id="nb-pedidos"></i><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
    <div class="subs" id="sub-pedidos">
     <button type="button" data-v="pedidos-todos"><span>Todos os pedidos</span><i class="nb" id="nb-pedidos-todos"></i></button>
+    <button type="button" id="t6" class="hide" onclick="tab(6)"><span>Pedidos na Omie</span></button>
     <button type="button" data-v="pedidos-falta"><span>Falta fabricar</span><i class="nb" id="nb-pedidos-falta"></i></button>
     <button type="button" data-v="pedidos-prod"><span>Em produção</span><i class="nb" id="nb-pedidos-prod"></i></button>
    </div>
@@ -1346,7 +1347,6 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
   <div class="grupo" data-area="validador">
    <button type="button" class="pai" data-pai="validador" aria-expanded="false" aria-controls="sub-validador"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14.5 2.2 2.2L15.5 12"/></svg><span>Validador de nota</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
    <div class="subs" id="sub-validador">
-    <button type="button" id="t6" class="hide" onclick="tab(6)"><span>Pedidos na Omie</span></button>
     <button type="button" id="t1" onclick="tab(1)"><span>Validar nota</span></button>
     <button type="button" id="t2" onclick="tab(2)"><span>Histórico</span></button>
     <button type="button" id="t3" onclick="tab(3)"><span>Cadastros</span></button>
@@ -2037,8 +2037,11 @@ const omNumBR=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:3});
 function omCxTxt(pc,pcCx){pc=omN(pc);if(!isFinite(pc))pc=0;pcCx=omN(pcCx);
  if(!(pcCx>0))return omNumBR(pc)+' pç';const ch=Math.floor(pc/pcCx+1e-9),re=Math.round((pc-ch*pcCx)*1000)/1000;
  return ch?omNumBR(ch)+' cx'+(re?' + '+omNumBR(re)+' pç':''):omNumBR(re)+' pç'}
-// f.peca(descrição) → {cod, mp}; f.pcCx(descrição) → peças por caixa (0 = sem cadastro)
-function omItensCartao(pv,f){return(Array.isArray(pv&&pv.det)?pv.det:[]).map(d=>{const p=d&&d.produto||{},ds=String(p.descricao||'').trim(),pz=f.peca(ds)||{},pcCx=omN(f.pcCx(ds)),mp=pz.mp||'';
+// f.peca(texto) → {cod, mp}; f.pcCx(texto) → peças por caixa (0 = sem cadastro)
+// A peça e a MP vêm do CÓDIGO do produto na Omie ("PBA-75 EPDM"); a descrição é texto livre e pode enganar
+// ("PBA 75/85MM"). A descrição só vale quando o código não diz qual é a peça (ex.: "000123").
+function omBase(p,f){const c=String(p&&p.codigo||'').trim();return c&&(f.peca(c)||{}).cod?c:String(p&&p.descricao||'').trim()}
+function omItensCartao(pv,f){return(Array.isArray(pv&&pv.det)?pv.det:[]).map(d=>{const p=d&&d.produto||{},ds=String(p.descricao||'').trim(),base=omBase(p,f),pz=f.peca(base)||{},pcCx=omN(f.pcCx(base)),mp=pz.mp||'';
  const cod=pz.cod||String(p.codigo||'').trim()||ds,txt=omCxTxt(p.quantidade,pcCx)+' '+cod+(mp&&!cod.toUpperCase().includes(mp)?' '+mp:'');
  return{txt,cod,mp,semCx:!(pcCx>0)}})}
 // L = [{p, r}] com r = omResumo(p); nome(etapa) → nome da etapa na Omie
@@ -2251,7 +2254,7 @@ function pl(t){return String(t||'').split(/\r?\n/).map(l=>l.split(/;|\t/).map(x=
 let prods=ld('vn_prod',[]),trs=ld('vn_trs',[]),edi=-1;
 const key=r=>nt(r.c)+'|'+nt(r.p)+'|'+(r.m||'');
 
-const kind=s=>{s=nt(s);const m=s.match(/(\d{2,3})\s*MM/)||s.match(/\b(\d{2,3})\b/);return{t:/COLETOR|\bCOL\b/.test(s)?'COL':/DEFOFO|\bDEF\b/.test(s)?'DEFOFO':/\bPBA\b/.test(s)?'PBA':'',z:m?m[1]:'',m:mat(s)}};
+const kind=s=>{s=nt(s);const m=s.match(/(\d{2,3})(?:\/\d{2,3})?\s*MM/)||s.match(/\b(\d{2,3})\b/);return{t:/COLETOR|\bCOL\b/.test(s)?'COL':/DEFOFO|\bDEF\b/.test(s)?'DEFOFO':/\bPBA\b/.test(s)?'PBA':'',z:m?m[1]:'',m:mat(s)}};
 function findProd(d,cl){const k=kind(d);if(k.t=='COL'){if(k.m=='EPDM')return'colepdm';k.m='NBR'}const c=prods.filter(r=>{const q=kind(r.p);return(k.t&&q.t==k.t&&q.z==k.z)||like(d,r.p)}),mm=c.filter(r=>!k.m||!r.m||r.m==k.m);
  if(!k.m&&new Set(mm.map(r=>r.m||'')).size>1)return'amb';
  return mm.find(r=>r.c&&like(r.c,cl))||mm.find(r=>!r.c)||null}
@@ -2698,7 +2701,7 @@ function omAbrir(cod){const p=OM.ped.find(x=>(x.cabecalho||{}).codigo_pedido==co
  $('odet').innerHTML=`<div class="dr-h"><div><p class="hint">${esc(omNomeCli(r.cli)||'Cliente '+r.cli)}</p><h2>Pedido ${esc(r.num)}</h2><div class="dr-tags">${omTag(r)}${r.prev?`<span class="tag">Previsão ${fmt(r.prev)}</span>`:''}</div></div><button class="btn ghost ic" onclick="omFechar()" aria-label="Fechar">${IC.x}</button></div>
  <div class="dr-b">
   <dl class="meta"><div><dt>Pedido do cliente</dt><dd>${esc(r.pcli)||'—'}</dd></div><div><dt>CNPJ</dt><dd>${esc(c.cnpj_cpf)||'—'}</dd></div><div><dt>Cidade</dt><dd>${c.cidade?esc(omCidade(c.cidade))+' - '+esc(c.estado):'—'}</dd></div><div><dt>Parcelas</dt><dd>${par.length?plural(par.length,'parcela','parcelas')+', 1ª em '+fmt(omData(par[0].data_vencimento)):'—'}</dd></div><div><dt>Transportadora</dt><dd>${tr?esc(tr.razao_social||tr.nome_fantasia):fr.codigo_transportadora?'…':'—'}</dd></div><div><dt>Volumes e peso</dt><dd>${fr.quantidade_volumes?esc(fr.quantidade_volumes)+' vol.':'—'}${fr.peso_bruto?' · '+esc(omKg(fr.peso_bruto))+' kg':''}</dd></div></dl>
-  <div class="tbl" style="margin-top:16px"><table><thead><tr><th>Descrição</th><th class="r">Peças</th><th class="r">Caixas</th><th class="r">Unit.</th><th class="r">Total</th></tr></thead><tbody>${(p.det||[]).map(d=>{const q=d.produto||{},cx=cxInfo(q.descricao||'',omN(q.quantidade));return`<tr><td>${esc(q.descricao)}${q.codigo?`<small class="hint">${esc(q.codigo)}</small>`:''}</td><td class="r">${omN(q.quantidade).toLocaleString('pt-BR')}</td><td class="r">${cx.st=='ok'?cx.vol+' cx':'<span class="hint">—</span>'}</td><td class="r">${brl(omN(q.valor_unitario))}</td><td class="r">${brl(omN(q.valor_total))}</td></tr>`}).join('')}</tbody></table></div>
+  <div class="tbl" style="margin-top:16px"><table><thead><tr><th>Descrição</th><th class="r">Peças</th><th class="r">Caixas</th><th class="r">Unit.</th><th class="r">Total</th></tr></thead><tbody>${(p.det||[]).map(d=>{const q=d.produto||{},cx=cxInfo(omBase(q,OM_F),omN(q.quantidade));return`<tr><td>${esc(q.descricao)}${q.codigo?`<small class="hint">${esc(q.codigo)}</small>`:''}</td><td class="r">${omN(q.quantidade).toLocaleString('pt-BR')}</td><td class="r">${cx.st=='ok'?cx.vol+' cx':'<span class="hint">—</span>'}</td><td class="r">${brl(omN(q.valor_unitario))}</td><td class="r">${brl(omN(q.valor_total))}</td></tr>`}).join('')}</tbody></table></div>
   <dl class="meta" style="margin-top:16px"><div><dt>Mercadorias</dt><dd>${v('valor_mercadorias')}</dd></div><div><dt>IPI</dt><dd>${v('valor_ipi')}</dd></div><div><dt>ICMS</dt><dd>${v('valor_icms')}</dd></div><div><dt>Total do pedido</dt><dd>${brl(r.valor)}</dd></div></dl>
   ${p.informacoes_adicionais&&p.informacoes_adicionais.dados_adicionais_nf?`<h3 class="sub">Informações para a nota</h3><p class="hint">${esc(p.informacoes_adicionais.dados_adicionais_nf)}</p>`:''}
   <div class="rowb" style="margin-top:20px">${r.fat||r.canc?'':`<button class="btn" onclick="omConferir(${Number(cod)})">${IC.chk}Conferir com o pedido do cliente</button><button class="btn sec" id="ovalid" onclick="omChecar(${Number(cod)})">Checar na Omie se pode faturar</button>`}<button class="btn ghost" onclick="omBruto(this,${Number(cod)})">${IC.eye}Ver dados da Omie</button></div>
@@ -2814,8 +2817,10 @@ function unicoArea(a){const b=document.body;if(b.dataset.area===a)return;b.datas
  $('pcpRaiz').classList.toggle('hide',a!=='pcp');$('pcpCamada').classList.toggle('hide',a!=='pcp');
  if(a==='pcp'){delete b.dataset.p;[1,2,3,4,5,6].forEach(k=>{$('p'+k).classList.add('hide');const t=$('t'+k);t.classList.remove('on');t.removeAttribute('aria-current')})}
  if(window.PCP)window.PCP.navEstado()}
+// grupo do menu da tela do validador que está aberta: Pedidos na Omie fica em Pedidos
+function unicoGrupo(){return document.body.dataset.p==='6'?'pedidos':'validador'}
 const tabValidador=tab;
-tab=function(n){unicoArea('validador');tabValidador(n);if(window.PCP)window.PCP.grupo('validador',true)};
+tab=function(n){unicoArea('validador');tabValidador(n);if(window.PCP)window.PCP.grupo(unicoGrupo(),true)};
 function unicoIr(h){const n=SLUG.indexOf(h);if(n>0){tab(n);return true}if(window.PCP&&window.PCP.vistas.includes(h)){window.PCP.entrar(h);return true}return false}
 function unicoPadrao(){if(NV.eu&&NV.eu.papel==='pcp')window.PCP.entrar('pcp-prog');else tab(1)}
 window.addEventListener('hashchange',()=>unicoIr(location.hash.slice(1)));
@@ -2830,7 +2835,8 @@ const ICP={"doc": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0
 function normNome(s){return String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim()}
 
 // "PBA 50MM - EPDM" → PBA-50 EPDM; "COLETOR-150" → COL-150 NBR (coletor sem MP é NBR, como no validador)
-function pecaDoNome(nome){const s=normNome(nome),m=s.match(/(\d{2,3})\s*MM/)||s.match(/(?:^|[^\d])(\d{2,3})(?!\d)/);
+// "PBA 75/85MM" → PBA-75: vale o primeiro número (é o código que a Omie dá para esse produto)
+function pecaDoNome(nome){const s=normNome(nome),m=s.match(/(\d{2,3})(?:\/\d{2,3})?\s*MM/)||s.match(/(?:^|[^\d])(\d{2,3})(?!\d)/);
  const t=/COLETOR|\bCOL\b/.test(s)?'COL':/DEFOFO|\bDEF\b/.test(s)?'DEFOFO':/\bPBA\b/.test(s)?'PBA':'',z=m?m[1]:'';
  const mp=/EPDM/.test(s)?'EPDM':/NBR/.test(s)?'NBR':t=='COL'?'NBR':'';
  return t&&z?{cod:t+'-'+z,mp}:{cod:'',mp:''}}
@@ -2844,6 +2850,19 @@ function chaveDe(origem,nome,mp,ctx){const n=normNome(nome),mpF=normNome(mp),d=c
  const p=pecaDoNome(n);if(p.cod&&ctx.codigos&&ctx.codigos.has(p.cod))return junta(p.cod,mpF||p.mp,'nome');
  return{k:null,como:null}}
 
+// código do produto na Omie → peça + MP. A MP é a última palavra: "PBA-75 EPDM", "DEF-200-EPDM", "COL-150 NBR"
+function pecaDoCodigo(cod){const m=normNome(cod).match(/^(.+?)[\s_-]+(EPDM|NBR|SBR|SILICONE|VITON|FKM|NEOPRENE)$/);return m?{cod:m[1].trim(),mp:m[2]}:{cod:'',mp:''}}
+
+// item de pedido da Omie → chave. O CÓDIGO do produto diz a peça e a MP; a descrição é texto livre
+// ("ANEL DE BORRACHA JEI PBA 75/85MM - EPDM" é o código "PBA-75 EPDM"). Ordem: ligação manual pelo código,
+// código que existe na embalagem, ligação manual ou nome pela descrição, nome do código. A MP do código vence.
+// nome = o que aparece para ligar no Cadastro (o código, quando tem); desc = o que aparece nas telas
+function chaveOmie(prod,ctx){const desc=String(prod&&prod.descricao||'').trim(),cod=String(prod&&prod.codigo||'').trim(),pc=pecaDoCodigo(cod),nome=cod||desc,com=r=>Object.assign(r,{nome,desc});
+ if(cod){if(ctx.depara&&ctx.depara.has('omie|'+normNome(cod)))return com(chaveDe('omie',cod,pc.mp,ctx));
+  if(pc.cod&&ctx.codigos&&ctx.codigos.has(pc.cod))return com({k:pc.cod+'|'+pc.mp,como:'codigo'})}
+ const r=chaveDe('omie',desc,pc.mp,ctx);if(r.k||!cod)return com(r);
+ return com(chaveDe('omie',cod,pc.mp,ctx))}
+
 // dd/mm/aaaa → aaaa-mm-dd
 function dataISO(s){const m=String(s||'').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:/^\d{4}-\d{2}-\d{2}/.test(String(s||''))?String(s).slice(0,10):''}
 const numBR=v=>{if(typeof v=='number')return v;const s=String(v??'').trim();return parseFloat(/,/.test(s)?s.replace(/\./g,'').replace(',','.'):s)};
@@ -2854,8 +2873,8 @@ function pedidosDaOmie(pvs,ctx){const out=[];
   if(ic.faturado==='S'||ic.cancelado==='S'||(+etapa||0)>=60)continue;
   const itens=[],semChave=[];
   (Array.isArray(pv.det)?pv.det:[]).forEach((d,i)=>{const p=d&&d.produto||{},ide=d&&d.ide||{},desc=String(p.descricao||'').trim(),pc=Math.round(numBR(p.quantidade)||0);
-   if(!(pc>0))return;const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveDe('omie',desc,'',ctx);
-   if(r.k)itens.push({k:r.k,pc,fat:0,item,desc});else semChave.push({desc,pc,item})});
+   if(!(pc>0))return;const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();
+   if(r.k)itens.push({k:r.k,pc,fat:0,item,desc,cod});else semChave.push({desc,nome:r.nome,cod,pc,item})});
   out.push({num:String(c.numero_pedido??''),cod:c.codigo_pedido,cliCod:c.codigo_cliente,cli:ctx.cliente?ctx.cliente(c.codigo_cliente):'',prev:dataISO(c.data_previsao),etapa,itens,semChave,fechado:false})}
  return out}
 
@@ -2965,7 +2984,7 @@ function faturadosDaOmie(pvs,ctx){const lim=somaDias(hojeISO(),-30),out=[];
  for(const pv of pvs||[]){const c=pv.cabecalho||{},ic=pv.infoCadastro||{};if(ic.faturado!=='S'||ic.cancelado==='S')continue;
   const dia=dataISO(ic.dFat)||dataISO(ic.dAlt)||dataISO(c.data_previsao);if(!dia||dia<lim)continue;
   const itens=[],semChave=[];(Array.isArray(pv.det)?pv.det:[]).forEach((d,i)=>{const p=d&&d.produto||{},desc=String(p.descricao||'').trim(),pc=Math.round(numBR(p.quantidade)||0);if(!(pc>0))return;
-   const r=chaveDe('omie',desc,'',ctx);if(r.k)itens.push({k:r.k,pc,fat:pc,item:String((d.ide||{}).codigo_item??i+1),desc});else semChave.push({desc,pc})});
+   const r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();if(r.k)itens.push({k:r.k,pc,fat:pc,item:String((d.ide||{}).codigo_item??i+1),desc,cod});else semChave.push({desc,nome:r.nome,cod,pc})});
   out.push({num:String(c.numero_pedido??''),cod:c.codigo_pedido,cliCod:c.codigo_cliente,cli:ctx.cliente?ctx.cliente(c.codigo_cliente):'',prev:dataISO(c.data_previsao),dataFat:dia,etapa:String(c.etapa??''),itens,semChave,fechado:true})}
  return out.sort((a,b)=>a.dataFat<b.dataFat?1:-1)}
 function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseInt(cfg.turnos_dia)||3));
@@ -2999,7 +3018,7 @@ function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseIn
  S.movs=(RAW.est&&RAW.est.movs)||[]}
 
 // quantos nomes diferentes ficaram sem ligação (um nome pode aparecer em vários pedidos ou lançamentos)
-function nSemLiga(){const s=new Set();SEMLIGA.omie.forEach(x=>s.add('omie|'+normNome(x.desc)));SEMLIGA.plan.forEach(x=>s.add('planilha|'+normNome(x.peca)));SEMLIGA.emb.forEach(x=>s.add('embalagem|'+normNome(x.codigo_peca)));return s.size}
+function nSemLiga(){const s=new Set();SEMLIGA.omie.forEach(x=>s.add('omie|'+normNome(x.nome||x.desc)));SEMLIGA.plan.forEach(x=>s.add('planilha|'+normNome(x.peca)));SEMLIGA.emb.forEach(x=>s.add('embalagem|'+normNome(x.codigo_peca)));return s.size}
 /* ---------- barra das fontes: de onde veio cada número e de quando ---------- */
 function fontesBarra(){const el=$('fontes');if(!el)return;
  const item=f=>{const st=f.erro?'er':f.msg?'in':f.em?'ok':'in',tx=f.erro?'não carregou':f.msg?f.msg:f.em?'lido às '+hora(f.em):'carregando';
@@ -3072,11 +3091,14 @@ function calcular(){
  return C={R,livre};
 }
 const partes=its=>({F:its.filter(x=>x.est>0),P:its.filter(x=>x.prod>0),N:its.filter(x=>x.sem>0)});
+// itens do pedido cujo nome não tem ligação com uma peça: ficam fora da conta, então o pedido não pode passar por pronto
+const semLig=p=>(p.semChave||[]).length;
 function situacoes(){const m=new Map();for(const p of abertas()){const pt=partes(C.R.get(p.num));m.set(p.num,['N','P','F'].filter(k=>pt[k].length))}return m}
 function bate(p,q){return!q||nt(p.num+' '+p.cli+' '+p.itens.map(i=>nomeK(i.k)).join(' ')).includes(q)}
 function sitPed(p){if(p.fechado)return['Faturado','verde'];const pt=partes(C.R.get(p.num));
- if(pt.F.length&&(pt.N.length||pt.P.length))return['Parte pronta','laranja'];if(pt.F.length)return['Pronto para faturar','laranja'];
- if(pt.P.length&&pt.N.length)return['Em produção, parte sem OP','azul'];if(pt.P.length)return['Em produção','azul'];return['Falta fabricar','cinza']}
+ if(pt.F.length&&(pt.N.length||pt.P.length||semLig(p)))return['Parte pronta','laranja'];if(pt.F.length)return['Pronto para faturar','laranja'];
+ if(pt.P.length&&pt.N.length)return['Em produção, parte sem OP','azul'];if(pt.P.length)return['Em produção','azul'];
+ if(!pt.N.length&&semLig(p))return['Peças sem ligação','cinza'];return['Falta fabricar','cinza']}
 // barra do pedido: faturado, pronto na embalagem, em produção e sem OP, em caixas
 function segPed(p,its){let t=0,f=0,e=0,o=0,n=0,pt=0,pf=0,pe=0,po=0,pn=0;p.itens.forEach((it,i)=>{const x=its&&its[i],fa=Math.min(it.fat,it.pc);t+=caixas(it.pc,it.k);f+=caixas(fa,it.k);pt+=it.pc;pf+=fa;
   if(x){e+=caixas(x.est,it.k);o+=caixas(x.prod,it.k);n+=caixas(x.sem,it.k);pe+=x.est;po+=x.prod;pn+=x.sem}});
@@ -3179,10 +3201,13 @@ function cartao(c,idx){const p=c.p,q=x=>c.part==='P'?x.prod:x.sem,lk=(v,cor,txt)
  const L=[c.part==='N'&&c.temP?lk('pedidos-prod','az','Parte em produção'):'',c.part==='P'&&c.temN?lk('pedidos-falta','ci','Parte sem OP'):'',c.temF?lk('faturar-para','','Parte pronta em Faturar'):''].filter(Boolean);
  return`<article class="cartao" data-ped="${esc(p.num)}" style="--i:${idx}"><h3><button type="button" class="c-abrir" data-abrir="${esc(p.num)}" aria-label="Abrir o pedido ${esc(p.num)} de ${esc(p.cli)}">${esc(p.cli)}</button></h3><div class="c-meta"><span class="c-num">${esc(p.num)}</span></div><ul class="c-itens">${itens}</ul>`+
   (L.length?`<div class="c-pe">${L.join('')}</div>`:'')+`</article>`}
-function renderPedidos(){const part=vista==='pedidos-falta'?'N':'P',q=nt($('busca').value).trim(),L=[];let prontos=0;
- for(const p of abertas()){const pt=partes(C.R.get(p.num));if(!pt.N.length&&!pt.P.length){prontos++;continue}if(!pt[part].length||!bate(p,q))continue;
+function renderPedidos(){const part=vista==='pedidos-falta'?'N':'P',q=nt($('busca').value).trim(),L=[];let prontos=0,semL=0;
+ for(const p of abertas()){const pt=partes(C.R.get(p.num));if(semLig(p))semL++;
+  // "tudo embalado" só quando tem caixa na embalagem e nenhum item ficou sem ligação
+  if(!pt.N.length&&!pt.P.length){if(pt.F.length&&!semLig(p))prontos++;continue}if(!pt[part].length||!bate(p,q))continue;
   L.push({p,part,itens:pt[part],temN:pt.N.length>0,temP:pt.P.length>0,temF:pt.F.length>0})}
- $('ctrlE').innerHTML=prontos?`<p class="nota-v sem">${esc(plural(prontos,'pedido já está','pedidos já estão'))} com tudo embalado e só ${prontos===1?'aparece':'aparecem'} em <button type="button" class="lk" data-ir="faturar-para">Faturar</button>.</p>`:'';
+ $('ctrlE').innerHTML=(prontos?`<p class="nota-v sem">${esc(plural(prontos,'pedido já está','pedidos já estão'))} com tudo embalado e só ${prontos===1?'aparece':'aparecem'} em <button type="button" class="lk" data-ir="faturar-para">Faturar</button>.</p>`:'')+
+  (semL?`<p class="nota-v sem">${esc(plural(semL,'pedido tem','pedidos têm'))} peça sem ligação. Essas peças ficam fora da conta até alguém ligar o nome em <button type="button" class="lk" data-ir="pcp-cad">Cadastro do PCP</button>.</p>`:'');
  $('grade').innerHTML=L.map(cartao).join('')||`<div class="vazio"><b>${q?'Nada com essa busca.':part==='N'?'Nada falta fabricar sem OP.':'Nenhum pedido com OP aberta.'}</b><span>${part==='N'?'Tudo o que os pedidos precisam está na embalagem ou em alguma OP.':'Quando sair uma OP para um pedido, ele aparece aqui com o andamento da planilha.'}</span></div>`}
 function kpisPedidos(){let ab=0,n=0,p=0,f=0;const sA=new Set(),sN=new Set(),sP=new Set(),sF=new Set();
  for(const pd of abertas()){sA.add(pd.num);for(const x of C.R.get(pd.num)){ab+=caixas(x.saldo,x.k);if(x.sem){n+=caixas(x.sem,x.k);sN.add(pd.num)}if(x.prod){p+=caixas(x.prod,x.k);sP.add(pd.num)}if(x.est){f+=caixas(x.est,x.k);sF.add(pd.num)}}}
@@ -3405,7 +3430,8 @@ function renderNav(){let nF=0,nP=0,nPed=0,nFat=0;
  nb('nb-faturar',nFat,false,nFat+' pedidos com caixas para faturar');nb('nb-faturar-para',nFat,false,nFat+' pedidos com caixas para faturar')}
 function navEstado(){
  // no arquivo único, com o validador na tela, nenhuma tela do PCP fica marcada no menu: quem marca é o validador
- const fora=!!window.UNICO&&document.body.dataset.area!=='pcp',a=fora?'validador':VIS[vista].a;
+ // (o grupo dela é o do validador ou, para Pedidos na Omie, Pedidos)
+ const fora=!!window.UNICO&&document.body.dataset.area!=='pcp',a=fora?(window.unicoGrupo?window.unicoGrupo():'validador'):VIS[vista].a;
  document.querySelectorAll('#nav .grupo').forEach(g=>{const ar=g.dataset.area,ab=abertos.has(ar),pai=g.querySelector('.pai');g.classList.toggle('aberto',ab);pai.setAttribute('aria-expanded',String(ab));pai.classList.toggle('ativo',ar===a)});
  const mv=VIS[vista].m||vista;document.querySelectorAll('#pcpAbas [data-aba]').forEach(b=>{const on=b.dataset.aba===vista;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
  document.querySelectorAll('#nav [data-v]').forEach(b=>{const on=!fora&&b.dataset.v===mv;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
@@ -3676,7 +3702,7 @@ if(!window.UNICO){
 let abaCad='',rascNome={},rascPeca={},rascCfg=null,filtroPeca='',EVT=null,evtErro='';
 const ABAS_CAD=[['nomes','Nomes das peças'],['pecas','Peças'],['param','Injetoras e turnos'],['diag','Diagnóstico']];
 const ORIGEM={omie:'Omie',planilha:'Planilha de produção',embalagem:'Controle de Embalagem'};
-const COLUNA={omie:'descrição do item no pedido',planilha:'coluna PEÇAS',embalagem:'código da peça'};
+const COLUNA={omie:'código do produto',planilha:'coluna PEÇAS',embalagem:'código da peça'};
 const COL_MP={planilha:'coluna MATERIA',embalagem:'material da caixa'};
 const temRascunho=()=>Object.keys(rascPeca).length>0||cfgSujo()||Object.values(rascNome).some(d=>d.sujo);
 async function recarregarPcp(){try{await lerPcp()}catch(e){toast(msgErro(e),'er',8000)}montarS();render()}
@@ -3705,7 +3731,7 @@ function renderCad(){if(!$('cadCorpo'))return;if(!abaCad)abaCad=nSemLiga()?'nome
 function nomesFontes(){const M=new Map(),pega=(o,nome)=>{const n=normNome(nome);if(!n)return null;const id=o+'|'+n;let x=M.get(id);
   if(!x){x={id,o,nome:n,orig:String(nome).trim(),n:0,pc:0,cx:0,peds:new Set(),mps:new Set(),falhas:0,semMp:0,r:null};M.set(id,x)}return x};
  const conta=(x,r)=>{if(!r.k)x.falhas++;if(!x.r||(!x.r.k&&r.k))x.r=r};
- for(const p of S.peds)if(!p.fechado)for(const it of p.itens.concat(p.semChave||[])){const x=pega('omie',it.desc);if(!x)continue;x.n++;x.pc+=it.pc||0;x.peds.add(p.num);conta(x,chaveDe('omie',it.desc,'',CTX))}
+ for(const p of S.peds)if(!p.fechado)for(const it of p.itens.concat(p.semChave||[])){const x=pega('omie',it.cod||it.desc);if(!x)continue;if(it.cod&&it.desc&&!x.desc)x.desc=it.desc;x.n++;x.pc+=it.pc||0;x.peds.add(p.num);conta(x,chaveOmie({codigo:it.cod,descricao:it.desc},CTX))}
  for(const l of RAW.prod&&RAW.prod.linhas||[]){const x=pega('planilha',l.peca);if(!x)continue;x.n++;x.pc+=l.producao||0;const mp=normNome(l.materia);if(mp)x.mps.add(mp);else x.semMp++;conta(x,chaveDe('planilha',l.peca,l.materia,CTX))}
  for(const s of RAW.est&&RAW.est.saldo||[]){const x=pega('embalagem',s.codigo_peca);if(!x)continue;x.n++;x.cx+=s.caixas||0;x.pc+=s.pecas||0;const mp=normNome(s.material);if(mp)x.mps.add(mp);else x.semMp++;conta(x,chaveDe('embalagem',s.codigo_peca,s.material,CTX))}
  return[...M.values()]}
@@ -3715,11 +3741,13 @@ function ondeTxt(x){const mps=[...x.mps].join(', ');
  if(x.o==='omie')return`${plural(x.peds.size,'pedido','pedidos')}: ${[...x.peds].slice(0,5).join(', ')}${x.peds.size>5?' e outros':''}; ${fmt(x.pc)} pç`;
  if(x.o==='planilha')return`${plural(x.n,'lançamento','lançamentos')}, ${fmt(x.pc)} pç${mps?'; MATERIA '+mps:''}`;
  return`saldo de ${fmt(x.cx)} cx${mps?'; material '+mps:''}`}
+// peça e MP que o nome sugere: na Omie, pelo código do produto ("PBA-75 EPDM"); nas outras fontes, pelo nome
+const pecaSug=x=>{const c=x.o==='omie'?pecaDoCodigo(x.nome):{cod:''};return c.cod?c:pecaDoNome(x.nome)};
 function porqueTxt(x){if(x.o==='embalagem')return'Este código não está no cadastro de peças do Controle de Embalagem.';
  if(x.r&&x.r.k)return`O nome foi reconhecido, mas ${plural(x.falhas,'lançamento está','lançamentos estão')} sem MP na ${COL_MP[x.o]||'fonte'}.`;
- const pd=pecaDoNome(x.nome);return pd.cod?`O nome parece ser ${pd.cod}, mas esse código não existe no Controle de Embalagem.`:'O nome não bate com nenhum código de peça do Controle de Embalagem.'}
+ const pd=pecaSug(x);return pd.cod?`O nome parece ser ${pd.cod}, mas esse código não existe no Controle de Embalagem.`:'O nome não bate com nenhum código de peça do Controle de Embalagem.'}
 // os dois campos (peça e MP) de uma linha que liga um nome; o rascunho guarda o que a pessoa já escolheu
-function camposNome(x){const d=rascNome[x.id]||{},pd=pecaDoNome(x.nome),cods=codigosPeca(),mps=mpsConhecidas();
+function camposNome(x){const d=rascNome[x.id]||{},pd=pecaSug(x),cods=codigosPeca(),mps=mpsConhecidas();
  const sugP=x.r&&x.r.k?x.r.k.split('|')[0]:cods.includes(pd.cod)?pd.cod:'',sugM=x.o==='omie'?(x.r&&x.r.k?x.r.k.split('|')[1]:pd.mp):'';
  const peca=d.peca!=null?d.peca:sugP,mp=d.mp!=null?d.mp:sugM;
  const opP=`<option value="">Escolha a peça</option>`+cods.map(c=>`<option value="${esc(c)}"${c===peca?' selected':''}>${esc(c)}</option>`).join('');
@@ -3729,7 +3757,7 @@ function cadNomes(){const L=nomesFontes(),sem=L.filter(x=>x.falhas>0).sort((a,b)
   auto=L.filter(x=>!x.falhas&&x.r&&x.r.como==='nome').sort((a,b)=>a.o.localeCompare(b.o)||porNum(a.nome,b.nome)),
   dp=RAW.pcp.depara.slice().sort((a,b)=>a.origem.localeCompare(b.origem)||porNum(a.nome,b.nome)),visto=new Set(L.map(x=>x.id));
  const semH=sem.length?`<div class="tbl"><table class="t-nomes"><thead><tr><th>Nome como aparece</th><th>Onde aparece</th><th>${PODE?'É a peça':'Por que ficou fora'}</th>${PODE?'<th class="r"><span class="sr">Ação</span></th>':''}</tr></thead><tbody>`+
-   sem.map(x=>`<tr class="sem-liga" data-dp-linha="${esc(x.id)}"><td><b>${esc(x.orig)}</b><small class="hint">${esc(ORIGEM[x.o])}, ${esc(COLUNA[x.o])}</small></td><td>${esc(ondeTxt(x))}<small class="hint er">${esc(porqueTxt(x))}</small></td>`+
+   sem.map(x=>`<tr class="sem-liga" data-dp-linha="${esc(x.id)}"><td><b>${esc(x.orig)}</b>${x.desc&&x.desc!==x.orig?`<small class="hint">${esc(x.desc)}</small>`:''}<small class="hint">${esc(ORIGEM[x.o])}, ${esc(x.o==='omie'&&!x.desc?'descrição do item no pedido':COLUNA[x.o])}</small></td><td>${esc(ondeTxt(x))}<small class="hint er">${esc(porqueTxt(x))}</small></td>`+
     (PODE?`<td>${camposNome(x)}</td><td class="acts"><button type="button" class="btn sm" data-dp-ligar="${esc(x.id)}">Ligar</button></td>`:`<td><span class="hint">${esc(porqueTxt(x))}</span></td>`)+`</tr>`).join('')+`</tbody></table></div>`
   :`<div class="vazio-m">${IC.ok}<span><b>Nenhum nome sem ligação.</b> Todo item de pedido, lançamento da planilha e caixa da embalagem lido agora conta na peça certa.</span></div>`;
  const autoH=auto.length?`<details class="cad-det"><summary><b>Reconhecidos pelo nome</b><span>${esc(plural(auto.length,'nome','nomes'))}. Confira: se algum estiver errado, corrija e ele passa a valer como você disser.</span></summary><div class="tbl"><table class="t-nomes"><thead><tr><th>Nome como aparece</th><th>Onde aparece</th><th>Conta como</th>${PODE?'<th class="r"><span class="sr">Ação</span></th>':''}</tr></thead><tbody>`+
@@ -3891,7 +3919,8 @@ $('cadAbas').addEventListener('keydown',e=>{const k=e.key;if(!['ArrowRight','Arr
 
 window.PCP={vistas:Object.keys(VIS),entrar:v=>ir(v),navEstado,grupo:(a,ab)=>{if(ab)abertos.add(a);else abertos.delete(a);navEstado()}};
 })();
-// primeira tela: a do endereço (#) ou, sem endereço, a do perfil
+// Pedidos começa aberto no menu; primeira tela: a do endereço (#) ou, sem endereço, a do perfil
+window.PCP.grupo('pedidos',true);
 if(!unicoIr(HASH0))unicoPadrao();
 </script>
 
