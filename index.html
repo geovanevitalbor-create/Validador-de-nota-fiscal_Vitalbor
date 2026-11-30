@@ -1189,6 +1189,8 @@ body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) .btn,body.ocupado :where(#pc
 
 :where(#pcpRaiz,#pcpCamada,#printArea) .tbl tr.sem-liga td{background:color-mix(in oklab,var(--erb) 60%,transparent)}
 :where(#pcpRaiz,#pcpCamada,#printArea) .tp-it span.er{color:var(--er)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .cartao .c-sit{margin:7px 0 6px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .c-itens .hl.er{background:var(--erb);color:var(--er)}
 
 
 :where(#pcpRaiz,#pcpCamada,#printArea) .cad-abas{margin-bottom:14px}
@@ -1381,7 +1383,7 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
 
   <section id="v-pedidos">
    <div data-sub="pedidos-todos">
-    <div class="tbl"><table class="todos"><thead><tr><th>Pedido</th><th>Previsão</th><th>Itens</th><th>Andamento</th><th>Situação</th><th class="r"><span class="sr">Ações</span></th></tr></thead><tbody id="tTodos"></tbody></table></div>
+    <div class="grade" id="tTodos"></div>
     <p class="leg-seg"><i class="sw f"></i>Faturado<i class="sw p"></i>Pronto na embalagem<i class="sw o"></i>Em produção<i class="sw s"></i>Sem OP</p>
    </div>
    <div data-sub="pedidos-falta pedidos-prod" class="hide"><div class="grade" id="grade"></div></div>
@@ -3093,6 +3095,8 @@ function calcular(){
 const partes=its=>({F:its.filter(x=>x.est>0),P:its.filter(x=>x.prod>0),N:its.filter(x=>x.sem>0)});
 // itens do pedido cujo nome não tem ligação com uma peça: ficam fora da conta, então o pedido não pode passar por pronto
 const semLig=p=>(p.semChave||[]).length;
+// item da Omie sem ligação: aparece como peça + MP do código ("PBA-75 EPDM"); sem código que diga a peça, pela descrição
+const nomeOmie=x=>{const c=pecaDoCodigo(x.cod);return c.cod?c.cod+' '+c.mp:x.desc||x.cod||''};
 function situacoes(){const m=new Map();for(const p of abertas()){const pt=partes(C.R.get(p.num));m.set(p.num,['N','P','F'].filter(k=>pt[k].length))}return m}
 function bate(p,q){return!q||nt(p.num+' '+p.cli+' '+p.itens.map(i=>nomeK(i.k)).join(' ')).includes(q)}
 function sitPed(p){if(p.fechado)return['Faturado','verde'];const pt=partes(C.R.get(p.num));
@@ -3185,14 +3189,16 @@ function renderTodos(){const q=nt($('busca').value).trim();
  const L=S.peds.slice().sort((a,b)=>(a.fechado?1:0)-(b.fechado?1:0)||(a.fechado?porNum(b.num,a.num):prevOu(a)<prevOu(b)?-1:prevOu(a)>prevOu(b)?1:porNum(a.num,b.num)));
  $('ctrlE').innerHTML=chips(FILTROS.map(([k,nm])=>[k,nm,L.filter(p=>noFiltro(p,k)).length]),filtroPed,'fped');
  const V=L.filter(p=>noFiltro(p,filtroPed)&&bate(p,q));
- $('tTodos').innerHTML=V.map((p,i)=>{const its=p.fechado?null:C.R.get(p.num),sg=segPed(p,its),st=sitPed(p),pt=its?partes(its):{F:[],P:[],N:[]},at=p.fechado?0:entre(p.prev,S.dia);
-  return`<tr data-ped="${esc(p.num)}" style="--i:${i}"><td><button type="button" class="c-abrir tp-cli" data-abrir="${esc(p.num)}">${esc(p.cli)}</button><small class="hint">Pedido ${esc(p.num)}</small></td>`+
-   `<td>${dm(p.prev)}${at>0?`<small class="hint er">atrasado ${esc(plural(at,'dia','dias'))}</small>`:''}</td>`+
-   `<td class="tp-it">${p.itens.map(it=>`<span>${esc(cxTxt(it.pc,it.k))} ${esc(nomeK(it.k))}</span>`).join('')}${(p.semChave||[]).map(x=>`<span class="er" title="Sem ligação com uma peça: fica fora da conta">${esc(fmt(x.pc))} pç ${esc(x.desc)}</span>`).join('')}</td>`+
-   `<td class="tp-and">${sg.html}<small class="hint">Fabricado ${esc(fmt1(sg.f+sg.e))} de ${esc(fmt1(sg.t))} ${sg.u}</small></td>`+
-   `<td><span class="pill p-${st[1]}">${esc(st[0])}</span></td>`+
-   `<td class="acts">${pt.F.length&&!pt.N.length&&!pt.P.length&&!(p.semChave||[]).length?linkValidador('sm'):''}</td></tr>`}).join('')||
-  `<tr><td colspan="6" class="empty">${q?'Nada com essa busca.':'Nenhum pedido neste filtro.'}</td></tr>`}
+ // cartões no formato de Pedidos na Omie: cliente, nº, situação do PCP e cada item em caixas + peça + MP
+ $('tTodos').innerHTML=V.map((p,i)=>{const its=p.fechado?null:C.R.get(p.num),st=sitPed(p),pt=its?partes(its):{F:[],P:[],N:[]},at=p.fechado?0:entre(p.prev,S.dia),fe=p.fechado?' class="feito"':'';
+  const itens=p.itens.map(it=>`<li${fe}><span class="hl">${esc(cxTxt(it.pc,it.k))} ${esc(nomeK(it.k))}</span></li>`).join('')+
+   (p.semChave||[]).map(x=>`<li${fe}><span class="hl er" title="${esc(x.desc)}: sem ligação com uma peça, fica fora da conta">${esc(fmt(x.pc))} pç ${esc(nomeOmie(x))}</span></li>`).join('');
+  const pronto=pt.F.length&&!pt.N.length&&!pt.P.length&&!semLig(p);
+  return`<article class="cartao" data-ped="${esc(p.num)}" style="--i:${i}"><h3><button type="button" class="c-abrir" data-abrir="${esc(p.num)}" aria-label="Abrir o pedido ${esc(p.num)} de ${esc(p.cli)}">${esc(p.cli)}</button></h3>`+
+   `<div class="c-meta"><span class="c-num">${esc(p.num)}</span><span>${p.fechado?'faturado '+dm(p.dataFat):p.prev?'previsão '+dm(p.prev):'sem previsão'}</span>${at>0?`<span class="pill mini p-vermelho semdot">atrasado ${esc(plural(at,'dia','dias'))}</span>`:''}</div>`+
+   `<div class="c-sit"><span class="pill mini p-${st[1]}">${esc(st[0])}</span></div><ul class="c-itens">${itens||'<li class="feito">Sem itens</li>'}</ul>`+
+   (pronto?`<div class="c-pe">${linkValidador('sm')}</div>`:'')+`</article>`}).join('')||
+  `<div class="vazio"><b>${q?'Nada com essa busca.':'Nenhum pedido neste filtro.'}</b></div>`}
 function opLinha(o,prev){const pl=planOP(o),pr=produzido(o),pct=Math.min(100,Math.round(pr/pl*100)),a=atrasoPed(o,prev),cor=situ(o)[1],cls=a||cor==='vermelho'?' atr':cor==='amarelo'?' wa':'';
  return`<span class="c-op"><b>OP ${esc(o.num)}</b>${barra('card-'+o.num+'-'+prev,pct)}<span>${pct}%</span></span><span class="c-op2${cls}">${esc(opTxt(o))}${a?', atrasa '+esc(plural(a,'dia','dias')):''}</span>`}
 function cartao(c,idx){const p=c.p,q=x=>c.part==='P'?x.prod:x.sem,lk=(v,cor,txt)=>`<button type="button" class="c-tb" data-ir="${v}" data-marca="${esc(p.num)}"><i class="cdot ${cor}"></i>${txt}</button>`;
@@ -3377,13 +3383,13 @@ function kpisPcp(){const run=MAQS.filter(m=>rodandoEm(m)).length,par=paradas().l
 /* ---------- Faturar: o que já está embalado ---------- */
 function restoTxt(x){const r=[];if(x.prod)r.push(`${esc(cxTxt(x.prod,x.k)+' '+nomeK(x.k))}<span class="hint">em produção, OP ${esc(x.op.num)}</span>`);if(x.sem)r.push(`${esc(cxTxt(x.sem,x.k)+' '+nomeK(x.k))}<span class="hint">sem OP</span>`);return r}
 function renderFaturar(){const q=nt($('busca').value).trim(),L=abertas().filter(p=>partes(C.R.get(p.num)).F.length&&bate(p,q));
- $('fLista').innerHTML=L.map((p,i)=>{const its=C.R.get(p.num),pt=partes(its),resto=its.flatMap(restoTxt).concat((p.semChave||[]).map(x=>`${esc(fmt(x.pc)+' pç '+x.desc)}<span class="hint er">sem ligação com uma peça</span>`)),atraso=entre(p.prev,S.dia);
+ $('fLista').innerHTML=L.map((p,i)=>{const its=C.R.get(p.num),pt=partes(its),resto=its.flatMap(restoTxt).concat((p.semChave||[]).map(x=>`${esc(fmt(x.pc)+' pç '+nomeOmie(x))}<span class="hint er">sem ligação com uma peça</span>`)),atraso=entre(p.prev,S.dia);
   return`<article class="frow" data-ped="${esc(p.num)}" style="--i:${i}"><div class="frow-q"><h3><button type="button" class="c-abrir" data-abrir="${esc(p.num)}" aria-label="Abrir o pedido ${esc(p.num)} de ${esc(p.cli)}">${esc(p.cli)}</button></h3><div class="c-meta"><span class="c-num">${esc(p.num)}</span><span>previsão ${dm(p.prev)}</span>${atraso>0?`<span class="pill mini p-vermelho semdot">atrasado ${esc(plural(atraso,'dia','dias'))}</span>`:''}</div></div>`+
    `<div class="frow-i"><small>Pronto na embalagem</small><ul>${pt.F.map(x=>`<li><b>${esc(cxTxt(x.est,x.k))}</b> ${esc(nomeK(x.k))}</li>`).join('')}</ul></div>`+
    `<div class="frow-r"><small>Ainda não pronto</small>${resto.length?`<ul>${resto.map(r=>`<li>${r}</li>`).join('')}</ul>`:'<p>Nada. O pedido pode sair inteiro.</p>'}</div>`+
    `<div class="frow-a">${resto.length?'<p class="hint">Faturar parcial entra na próxima fase. Por enquanto o validador fatura o pedido inteiro.</p>':linkValidador('')}</div></article>`}).join('')||
   `<div class="vazio"><b>${q?'Nada com essa busca.':'Nada embalado para faturar agora.'}</b><span>Quando a embalagem guardar caixas de um pedido, ele aparece aqui.</span></div>`;
- $('tNfs').innerHTML=S.peds.filter(p=>p.fechado&&bate(p,q)).map((p,i)=>`<tr style="--i:${i}"><td>${dm(p.dataFat)}</td><td><b>${esc(p.num)}</b></td><td>${esc(p.cli)}</td><td>${p.itens.map(x=>esc(cxTxt(x.pc,x.k)+' '+nomeK(x.k))).concat((p.semChave||[]).map(x=>esc(fmt(x.pc)+' pç '+x.desc))).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nenhum pedido faturado nos últimos 30 dias.</td></tr>'}
+ $('tNfs').innerHTML=S.peds.filter(p=>p.fechado&&bate(p,q)).map((p,i)=>`<tr style="--i:${i}"><td>${dm(p.dataFat)}</td><td><b>${esc(p.num)}</b></td><td>${esc(p.cli)}</td><td>${p.itens.map(x=>esc(cxTxt(x.pc,x.k)+' '+nomeK(x.k))).concat((p.semChave||[]).map(x=>esc(fmt(x.pc)+' pç '+nomeOmie(x)))).join('<br>')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nenhum pedido faturado nos últimos 30 dias.</td></tr>'}
 function kpisFat(){let f=0,nAt=0,nPar=0,n=0;for(const p of abertas()){const pt=partes(C.R.get(p.num));if(!pt.F.length)continue;n++;f+=pt.F.reduce((s,x)=>s+caixas(x.est,x.k),0);if(entre(p.prev,S.dia)>0)nAt++;if(pt.P.length||pt.N.length)nPar++}
  const mes=S.dia.slice(0,7),doMes=S.peds.filter(p=>p.fechado&&String(p.dataFat).slice(0,7)===mes),cxMes=doMes.reduce((s,p)=>s+p.itens.reduce((t,i)=>t+caixas(i.pc,i.k),0),0);
  kpis([['Para faturar',f,'cx',plural(n,'pedido','pedidos')],['Previsão já passou',nAt,'',nAt?'fature esses primeiro':'nenhum atrasado',nAt>0],
@@ -3467,7 +3473,7 @@ function abrir(num,manter){const p=S.peds.find(x=>x.num===num);if(!p)return;
  `<div class="dr-b"><div class="dr-and">${sg.html}<p><b>Fabricado ${esc(fmt1(sg.f+sg.e))} de ${esc(fmt1(sg.t))} ${sg.u}:</b> ${esc(fmt1(sg.f))} faturadas, ${esc(fmt1(sg.e))} na embalagem, ${esc(fmt1(sg.o))} em produção e ${esc(fmt1(sg.n))} sem OP.</p></div>`+
  `<div class="tbl"><table><thead><tr><th>Peça e MP</th><th class="r">Pedido</th><th class="r">Faturado</th><th class="r">Na embalagem</th><th>Em produção</th><th class="r">Sem OP</th></tr></thead><tbody>`+
  lin.map(x=>`<tr><td><b>${esc(nomeK(x.k))}</b></td><td class="r">${esc(cxTxt(x.pc,x.k))}</td><td class="r">${x.fat?esc(cxTxt(x.fat,x.k)):'—'}</td><td class="r">${x.est?esc(cxTxt(x.est,x.k)):'—'}</td><td>${x.prod?esc(cxTxt(x.prod,x.k))+`<small class="hint">OP ${esc(x.op.num)}, ${esc(opTxt(x.op))}. <button type="button" class="lk" data-reimprimir="${esc(x.op.num)}">Reimprimir a ficha</button></small>`:'—'}</td><td class="r">${x.sem?esc(cxTxt(x.sem,x.k)):'—'}</td></tr>`).join('')+
- (p.semChave||[]).map(x=>`<tr class="sem-liga"><td><b>${esc(x.desc)}</b><small class="hint er">sem ligação com uma peça: fica fora da conta. <button type="button" class="lk" data-ir="pcp-cad">Ligar o nome</button></small></td><td class="r">${fmt(x.pc)} pç</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td></tr>`).join('')+
+ (p.semChave||[]).map(x=>`<tr class="sem-liga"><td><b>${esc(nomeOmie(x))}</b>${x.cod&&nomeOmie(x)!==x.desc?`<small class="hint">${esc(x.desc)}</small>`:''}<small class="hint er">sem ligação com uma peça: fica fora da conta. <button type="button" class="lk" data-ir="pcp-cad">Ligar o nome</button></small></td><td class="r">${fmt(x.pc)} pç</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td></tr>`).join('')+
  `</tbody></table></div><p class="hint como">"Na embalagem" é o que o Controle de Embalagem já tem e fica reservado para este pedido. A reserva segue a previsão: o pedido mais antigo pega primeiro.</p>`+
  (p.fechado?'':`<div class="rowb">${pt.F.length&&!resto?linkValidador(''):''}${pt.N.length&&PODE?`<button type="button" class="btn sec" data-gerar-op>${IC.plus}Gerar OP do que falta</button>`:''}</div>`)+`</div>`;
  if(!manter){d.classList.add('on');$('dscrim').classList.add('on')}}
