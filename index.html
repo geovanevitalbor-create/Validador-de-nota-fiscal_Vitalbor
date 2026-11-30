@@ -1351,14 +1351,19 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
    <div class="subs" id="sub-validador">
     <button type="button" id="t1" onclick="tab(1)"><span>Validar nota</span></button>
     <button type="button" id="t2" onclick="tab(2)"><span>Histórico</span></button>
-    <button type="button" id="t3" onclick="tab(3)"><span>Cadastros</span></button>
     <button type="button" id="t4" onclick="tab(4)"><span>Cotação</span></button>
     <button type="button" id="t5" onclick="tab(5)"><span>Gestão de pedidos</span></button>
    </div>
   </div>
+  <div class="grupo" data-area="config">
+   <button type="button" class="pai" data-pai="config" aria-expanded="false" aria-controls="sub-config"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Configuração</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+   <div class="subs" id="sub-config">
+    <button type="button" id="t3" onclick="tab(3)"><span>Cadastros</span></button>
+    <button type="button" id="cfgMenu" onclick="sideClose();cfgOpen()"><span>Configurações gerais</span></button>
+   </div>
+  </div>
  </nav>
  <div class="side-foot">
-  <button onclick="cfgOpen()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configurações</button>
   <button id="thb" onclick="themeCycle()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/></svg>Tema escuro</button>
   <div class="store">Os dados ficam salvos neste navegador. <a href="#" onclick="cfgOpen('bk1');return false">Fazer cópia de segurança</a></div>
  </div>
@@ -2819,8 +2824,8 @@ function unicoArea(a){const b=document.body;if(b.dataset.area===a)return;b.datas
  $('pcpRaiz').classList.toggle('hide',a!=='pcp');$('pcpCamada').classList.toggle('hide',a!=='pcp');
  if(a==='pcp'){delete b.dataset.p;[1,2,3,4,5,6].forEach(k=>{$('p'+k).classList.add('hide');const t=$('t'+k);t.classList.remove('on');t.removeAttribute('aria-current')})}
  if(window.PCP)window.PCP.navEstado()}
-// grupo do menu da tela do validador que está aberta: Pedidos na Omie fica em Pedidos
-function unicoGrupo(){return document.body.dataset.p==='6'?'pedidos':'validador'}
+// grupo do menu da tela do validador que está aberta: Pedidos na Omie fica em Pedidos; Cadastros, em Configuração
+function unicoGrupo(){const p=document.body.dataset.p;return p==='6'?'pedidos':p==='3'?'config':'validador'}
 const tabValidador=tab;
 tab=function(n){unicoArea('validador');tabValidador(n);if(window.PCP)window.PCP.grupo(unicoGrupo(),true)};
 function unicoIr(h){const n=SLUG.indexOf(h);if(n>0){tab(n);return true}if(window.PCP&&window.PCP.vistas.includes(h)){window.PCP.entrar(h);return true}return false}
@@ -2989,6 +2994,11 @@ function faturadosDaOmie(pvs,ctx){const lim=somaDias(hojeISO(),-30),out=[];
    const r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();if(r.k)itens.push({k:r.k,pc,fat:pc,item:String((d.ide||{}).codigo_item??i+1),desc,cod});else semChave.push({desc,nome:r.nome,cod,pc})});
   out.push({num:String(c.numero_pedido??''),cod:c.codigo_pedido,cliCod:c.codigo_cliente,cli:ctx.cliente?ctx.cliente(c.codigo_cliente):'',prev:dataISO(c.data_previsao),dataFat:dia,etapa:String(c.etapa??''),itens,semChave,fechado:true})}
  return out.sort((a,b)=>a.dataFat<b.dataFat?1:-1)}
+// cadastro de caixas do validador (só existe no arquivo único: cxs é do validador) → peça e peças por caixa.
+// Vale quando a embalagem não diz as peças por caixa (ela não respondeu ou a peça não tem quantidade padrão).
+function caixasValidador(){const m=new Map();if(typeof cxs==='undefined'||!Array.isArray(cxs))return m;
+ for(const r of cxs){const nome=normNome(r&&r.p),pc=pecaDoNome(nome).cod||(/\s/.test(nome)?'':nome),q=parseInt(String(r&&r.q||'').replace(/\D/g,''),10)||0;if(pc&&q>0&&!m.has(pc))m.set(pc,q)}
+ return m}
 function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseInt(cfg.turnos_dia)||3));
  // turnos em uso: A, A e B, ou A, B e C, na ordem do horário de início
  const letras=['A','B','C'].slice(0,nT);TURNOS_CFG=(Array.isArray(cfg.turnos)&&cfg.turnos.length?cfg.turnos:[{t:'A',ini:'06:00'},{t:'B',ini:'14:00'},{t:'C',ini:'22:00'}]).filter(x=>x&&letras.includes(x.t)&&/^\d{2}:\d{2}$/.test(x.ini)).sort((a,b)=>a.ini<b.ini?-1:1);
@@ -2996,13 +3006,19 @@ function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseIn
  TURNOS=TURNOS_CFG.map(x=>x.t);JANELA=5*TURNOS.length;EFP=Number(cfg.eficiencia)||.85;DIAS_ANTES=cfg.dias_antes==null?1:Number(cfg.dias_antes);
  const ag=turnoAtual(new Date(),TURNOS_CFG,nT);S.dia=ag.dia;S.turno=ag.turno;
  // códigos e nomes sempre comparados do mesmo jeito: maiúsculas, sem acento, espaços únicos
- const pecasEmb=RAW.est&&RAW.est.pecas||[],padrao=new Map(pecasEmb.map(p=>[normNome(p.codigo),Number(p.qtd_padrao)||0]));
- CTX={codigos:new Set(pecasEmb.map(p=>normNome(p.codigo))),depara:new Map(RAW.pcp.depara.map(d=>[d.origem+'|'+normNome(d.nome),{peca:d.peca,mp:d.mp}])),cliente:nomeCli};
+ const pecasEmb=RAW.est&&RAW.est.pecas||[],padrao=new Map(pecasEmb.map(p=>[normNome(p.codigo),Number(p.qtd_padrao)||0])),cxVal=caixasValidador();
+ // peças conhecidas: as da embalagem, as do cadastro do PCP, as que o código do produto da Omie diz ("PBA-75 EPDM")
+ // e, no arquivo único, as do cadastro de caixas do validador. Assim os pedidos ligam mesmo sem a embalagem;
+ // estoque e peças por caixa continuam vindo dela quando ela responde.
+ const cods=new Set(pecasEmb.map(p=>normNome(p.codigo)));RAW.pcp.cadastro.forEach(c=>{if(c.peca)cods.add(normNome(c.peca))});
+ (RAW.pvs||[]).forEach(pv=>(pv&&Array.isArray(pv.det)?pv.det:[]).forEach(d=>{const c=pecaDoCodigo(d&&d.produto&&d.produto.codigo).cod;if(c)cods.add(c)}));
+ cxVal.forEach((q,c)=>cods.add(c));
+ CTX={codigos:cods,depara:new Map(RAW.pcp.depara.map(d=>[d.origem+'|'+normNome(d.nome),{peca:d.peca,mp:d.mp}])),cliente:nomeCli};
  SEMLIGA={omie:[],plan:[],emb:[]};
  S.est={};(RAW.est&&RAW.est.saldo||[]).forEach(s=>{const r=chaveDe('embalagem',s.codigo_peca,s.material,CTX);if(r.k)S.est[r.k]=(S.est[r.k]||0)+s.pecas;else SEMLIGA.emb.push(s)});
  const ab=pedidosDaOmie(RAW.pvs,CTX);ab.forEach(p=>p.semChave.forEach(x=>SEMLIGA.omie.push(Object.assign({num:p.num},x))));
  S.peds=ab.concat(faturadosDaOmie(RAW.pvs,CTX));
- PECAS={};const add=k=>{if(!k||PECAS[k])return;const pc=k.split('|')[0];PECAS[k]={cx:padrao.get(pc)||0,turno:0,maqs:[],molde:pc,cad:false}};
+ PECAS={};const add=k=>{if(!k||PECAS[k])return;const pc=k.split('|')[0];PECAS[k]={cx:padrao.get(pc)||cxVal.get(pc)||0,turno:0,maqs:[],molde:pc,cad:false}};
  RAW.pcp.cadastro.filter(c=>c.ativo!==false).forEach(c=>{const k=normNome(c.peca)+'|'+normNome(c.mp);add(k);Object.assign(PECAS[k],{turno:Number(c.pecas_turno)||0,maqs:(c.injetoras||[]).map(normNome),molde:normNome(c.molde||c.peca),cad:true})});
  Object.keys(S.est).forEach(add);ab.forEach(p=>p.itens.forEach(i=>add(i.k)));
  S.ops=montarOps(RAW.pcp.ops,RAW.pcp.itens,ab,ts=>turnoDe(ts,TURNOS_CFG,nT));S.ops.forEach(o=>{add(o.k);if(!PECAS[o.k].cx&&o.pcCx)PECAS[o.k].cx=o.pcCx});
@@ -3454,7 +3470,8 @@ function render(){if(primeiraCarga){fontesBarra();return}const ant=entrada?{}:le
  animarBarras(ant);if(entrada){entrar();entrada=false}}
 function mostrar(v){
  // arquivo único: a primeira tela do PCP liga o PCP (lê as fontes) e qualquer tela dele tira o validador da frente
- if(window.UNICO){if(!iniciado){iniciarApp(v);return}window.unicoArea('pcp')}
+ // voltando do validador, remonta: o que mudou lá (Cadastros › Peças por caixa) já vale aqui, sem esperar a próxima leitura
+ if(window.UNICO){if(!iniciado){iniciarApp(v);return}const voltou=document.body.dataset.area!=='pcp';window.unicoArea('pcp');if(voltou&&!primeiraCarga)montarS()}
  vista=resolver(v);const a=VIS[vista].a;abertos.add(a);
  for(const ar of AREAS)$('v-'+ar).classList.toggle('hide',ar!==a);
  document.querySelectorAll('[data-sub]').forEach(d=>d.classList.toggle('hide',!d.dataset.sub.split(' ').includes(vista)));
@@ -3510,7 +3527,8 @@ let gruposOP=[];
 function dlgOP(kSel){calcular();gruposOP=faltas();if(!gruposOP.length){toast('Nada sem OP agora.');return}
  const html=`<p>Junta por peça + MP o que os pedidos precisam e não tem caixa na embalagem nem OP. A OP sai em caixas cheias; dá para mudar. Ela vai para o PCP sem injetora, e lá você escolhe a máquina.</p><div class="ops-novas">`+gruposOP.map((x,j)=>{
   const cxs=cxDe(x.k)?Math.ceil(caixas(x.pc,x.k)-1e-9):0,ab=S.ops.filter(o=>o.k===x.k&&aberta(o)),um=x.peds.length===1;
-  if(!cxs)return`<div class="opn"><span class="opn-t"><b>${esc(nomeK(x.k))}</b><small class="er">falta ${esc(fmt(x.pc))} pç, mas a peça não tem peças por caixa no Controle de Embalagem. Cadastre lá para gerar a OP.</small></span></div>`;
+  // no arquivo único as peças por caixa também vêm de Cadastros › Peças por caixa (validador), que funciona mesmo com a embalagem desligada
+  if(!cxs)return`<div class="opn"><span class="opn-t"><b>${esc(nomeK(x.k))}</b><small class="er">falta ${esc(fmt(x.pc))} pç, mas a peça não tem peças por caixa ${window.UNICO?'cadastradas. Cadastre em Cadastros › Peças por caixa (ou no Controle de Embalagem) para gerar a OP.':'no Controle de Embalagem. Cadastre lá para gerar a OP.'}</small></span></div>`;
   return`<div class="opn"><input type="checkbox" id="g${j}" data-g="${j}"${(!kSel||kSel===x.k)?' checked':''} aria-label="Gerar OP de ${esc(nomeK(x.k))}"><label class="opn-t" for="g${j}"><b>${esc(nomeK(x.k))}</b><small>falta ${esc(cxTxt(x.pc,x.k))} para ${um?'o pedido':'os pedidos'} ${esc(x.peds.map(q=>q.num).join(', '))}</small></label>`+
    `<span class="opn-q"><input type="number" min="1" value="${cxs}" data-q="${j}" aria-label="Caixas da OP de ${esc(nomeK(x.k))}"> cx</span>`+
    (ab.length?`<p class="opn-j">Já tem a OP ${esc(ab.map(o=>o.num).join(', '))} aberta desta peça. Esta será a próxima OP, depois dela.</p>`:'')+(semCap({k:x.k})?'<p class="opn-j">Sem capacidade no cadastro do PCP: a OP sai, mas a previsão de término não vale até cadastrar.</p>':'')+`</div>`}).join('')+`</div>`;
