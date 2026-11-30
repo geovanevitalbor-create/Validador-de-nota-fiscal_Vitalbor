@@ -1299,6 +1299,45 @@ body.sem-fab :where(#pcpRaiz,#pcpCamada,#printArea) .fab-wrap{display:none}
 :where(#pcpRaiz,#pcpCamada,#printArea) .tl-b.pau{padding:4px 6px}
 
 
+:where(#pcpRaiz,#pcpCamada,#printArea) #estAgora{--mp-epdm:#d4a62a;--mp-nbr:#47a06c;--mp-sbr:#4d82d1;--mp-outra:#8a8da6;--mp-epdm-h:#9a7200;--mp-nbr-h:#2f7d4f;--mp-sbr-h:#2f62b5;--mp-outra-h:#5f627c}
+:where(#pcpRaiz,#pcpCamada,#printArea) .mp-epdm{--c:var(--mp-epdm);--ch:var(--mp-epdm-h)}:where(#pcpRaiz,#pcpCamada,#printArea) .mp-nbr{--c:var(--mp-nbr);--ch:var(--mp-nbr-h)}:where(#pcpRaiz,#pcpCamada,#printArea) .mp-sbr{--c:var(--mp-sbr);--ch:var(--mp-sbr-h)}:where(#pcpRaiz,#pcpCamada,#printArea) .mp-outra{--c:var(--mp-outra);--ch:var(--mp-outra-h)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-painel{background:var(--side-bg);color:var(--side-strong);border-radius:var(--r-painel);overflow:hidden;box-shadow:var(--sh2)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-topo{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:stretch;padding:22px 24px 8px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tot{display:flex;flex-direction:column;justify-content:center;min-width:132px;padding-right:26px;border-right:1px solid var(--side-line)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tot b{font-size:64px;line-height:.95;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tot span{color:var(--side-fg);font-weight:600;margin-top:8px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-mps{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-mp{background:var(--side-card);border-radius:12px;border-left:4px solid var(--c);padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-mp>span{color:var(--c);font-weight:800;font-size:13px;letter-spacing:.03em}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-mp>div{display:flex;align-items:baseline;gap:8px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-mp b{font-size:36px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-mp small{color:var(--side-muted);font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tam{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0;padding:8px 24px 16px;color:var(--side-fg);font-size:14px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tam b{color:var(--side-strong);font-weight:800;font-variant-numeric:tabular-nums}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tam .est-av{color:#ffb27a;font-weight:600}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams{display:flex;gap:2px;overflow-x:auto;background:color-mix(in oklab,var(--side-bg),#000 30%);padding:0 12px;scrollbar-width:thin}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams button{all:unset;cursor:pointer;padding:14px 14px 11px;color:var(--side-muted);font-weight:800;letter-spacing:.02em;border-bottom:3px solid transparent;white-space:nowrap}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams button span{font-weight:700;margin-left:3px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams button:hover{color:var(--side-strong)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams button[aria-selected=true]{color:var(--side-strong);border-bottom-color:var(--accent)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams button[aria-selected=true] span{color:var(--accent)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-fams button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-dica{margin:12px 2px 8px;font-size:12.5px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th{background:var(--side-bg);color:#fff;text-align:center;padding:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th:first-child{text-align:left}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th.mp-epdm,:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th.mp-nbr,:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th.mp-sbr,:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th.mp-outra{background:var(--ch)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th button{all:unset;cursor:pointer;display:block;box-sizing:border-box;width:100%;padding:11px 16px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th[aria-sort=ascending] button::after{content:" \25B2";font-size:9px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl thead th[aria-sort=descending] button::after{content:" \25BC";font-size:9px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.c{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.mp-epdm,:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.mp-nbr,:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.mp-sbr,:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.mp-outra{background:color-mix(in oklab,var(--c) 13%,var(--card));color:color-mix(in oklab,var(--ch),var(--tx) 20%)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.z{color:var(--faint);font-weight:500}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td.est-tt{background:var(--sunk2);font-weight:800}
+:where(#pcpRaiz,#pcpCamada,#printArea) .est-tbl td small.hint{display:block}
+@media (max-width:640px){:where(#pcpRaiz,#pcpCamada,#printArea) .est-tot{border-right:0;padding-right:0}:where(#pcpRaiz,#pcpCamada,#printArea) .est-tot b{font-size:52px}:where(#pcpRaiz,#pcpCamada,#printArea) .est-topo{padding:18px 16px 6px}:where(#pcpRaiz,#pcpCamada,#printArea) .est-tam{padding:6px 16px 14px}}
+
+
 /* ===================== arquivo único: validador + PCP ===================== */
 body:has(#side.open) #fab{opacity:0;pointer-events:none}
 
@@ -1342,7 +1381,7 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
   <div class="grupo" data-area="estoque">
    <button type="button" class="pai" data-pai="estoque" aria-expanded="false" aria-controls="sub-estoque"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 7.5 12 3 3.5 7.5v9L12 21l8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>Estoque da embalagem</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
    <div class="subs" id="sub-estoque">
-    <button type="button" data-v="estoque-saldo"><span>Saldo</span></button>
+    <button type="button" data-v="estoque-saldo"><span>Estoque agora</span></button>
     <button type="button" data-v="estoque-mov"><span>Movimentações</span></button>
    </div>
   </div>
@@ -1424,8 +1463,8 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
     <p class="nota-v">Enquanto o molde está em manutenção, nenhuma OP dele roda e elas ficam no fim da fila da injetora. A previsão das OPs conta a partir da volta prevista; se a data passar e o molde não voltar, a conta empurra a volta para o próximo turno até você mudar a data.</p>
    </div>
    <div data-sub="pcp-ops" class="hide">
-    <div class="tbl"><table class="ops"><thead><tr><th>OP</th><th>Peça e MP</th><th>Injetora</th><th>Pedidos</th><th>Fabricado (planilha)</th><th class="r">Saldo</th><th>Situação</th><th class="r"><span class="sr">Ações</span></th></tr></thead><tbody id="tOps"></tbody></table></div>
-    <p class="nota-v">Fabricado é a soma da planilha de produção para a OP. Saldo é o planejado menos o fabricado. A ficha pode ser reimpressa com o saldo ou com o total da OP.</p>
+    <div class="tbl"><table class="ops"><thead><tr><th>OP</th><th>Peça e MP</th><th>Injetora</th><th>Pedidos</th><th class="r">Total do pedido</th><th>Produzido (planilha)</th><th class="r">Saldo a fabricar</th><th>Situação</th><th class="r"><span class="sr">Ações</span></th></tr></thead><tbody id="tOps"></tbody></table></div>
+    <p class="nota-v">Total do pedido é o que os pedidos da OP pedem dessa peça. Produzido é a soma da planilha de produção para a OP. Saldo a fabricar é o total do pedido menos o produzido; como a OP sai em caixas cheias, ela pode ter um pouco mais que o pedido. A ficha pode ser reimpressa com o saldo ou com o total da OP.</p>
    </div>
    <div data-sub="pcp-nec" class="hide">
     <p class="nota-v">Itens com a mesma peça + MP viram uma OP, com o nº de cada pedido. Se a peça já tem OP aberta, sai a próxima OP, que entra na fila depois dela. A OP nova vai para a Programação sem injetora.</p>
@@ -1448,7 +1487,7 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
   </section>
 
   <section id="v-estoque" class="hide">
-   <div data-sub="estoque-saldo"><p class="nota-v">Caixas que entraram menos as que saíram. Peça produzida que ainda não foi embalada não conta como estoque.</p><div class="tbl"><table><thead><tr><th>Peça e MP</th><th class="r">Na embalagem</th><th class="r">Reservado para pedidos</th><th class="r">Livre</th><th class="r">Em OP, falta produzir</th></tr></thead><tbody id="tEst"></tbody></table></div></div>
+   <div data-sub="estoque-saldo"><div id="estAgora"></div></div>
    <div data-sub="estoque-mov" class="hide"><p class="nota-v">As 200 movimentações mais recentes. Saída é a caixa bipada com o número da nota.</p><div class="tbl"><table><thead><tr><th>Quando</th><th>Tipo</th><th>Peça e MP</th><th class="r">Caixas</th><th>Nota ou origem</th></tr></thead><tbody id="tMov"></tbody></table></div></div>
   </section>
  
@@ -2859,14 +2898,17 @@ function normNome(s){return String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,''
 
 // "PBA 50MM - EPDM" → PBA-50 EPDM; "COLETOR-150" → COL-150 NBR (coletor sem MP é NBR, como no validador)
 // "PBA 75/85MM" → PBA-75: vale o primeiro número (é o código que a Omie dá para esse produto)
+// DEFOFO e DEF são a mesma peça: o nome é DEF-N, como no código da Omie e na embalagem ("DEFOFO-100" do cadastro e da planilha vira DEF-100)
 function pecaDoNome(nome){const s=normNome(nome),m=s.match(/(\d{2,3})(?:\/\d{2,3})?\s*MM/)||s.match(/(?:^|[^\d])(\d{2,3})(?!\d)/);
- const t=/COLETOR|\bCOL\b/.test(s)?'COL':/DEFOFO|\bDEF\b/.test(s)?'DEFOFO':/\bPBA\b/.test(s)?'PBA':'',z=m?m[1]:'';
+ const t=/COLETOR|\bCOL\b/.test(s)?'COL':/DEFOFO|\bDEF\b/.test(s)?'DEF':/\bPBA\b/.test(s)?'PBA':'',z=m?m[1]:'';
  const mp=/EPDM/.test(s)?'EPDM':/NBR/.test(s)?'NBR':t=='COL'?'NBR':'';
  return t&&z?{cod:t+'-'+z,mp}:{cod:'',mp:''}}
 
 // nome numa fonte → chave da peça. ctx.depara: Map('origem|NOME' → {peca, mp}); ctx.codigos: códigos da embalagem
+// MP é a borracha base: a embalagem guarda a dureza junto ("NBR - 50"), e pedidos e OPs não. "NBR - 50", "NBR 70" e "nbr" viram NBR.
+function mpBase(m){const s=normNome(m),x=s.match(/\b(EPDM|NBR|SBR|SILICONE|VITON|FKM|NEOPRENE)\b/);return x?x[1]:s}
 function chaveDe(origem,nome,mp,ctx){const n=normNome(nome),mpF=normNome(mp),d=ctx.depara&&ctx.depara.get(origem+'|'+n);
- const junta=(p,m,como)=>m?{k:normNome(p)+'|'+m,como}:{k:null,como:null};
+ const junta=(p,m,como)=>(m=mpBase(m))?{k:normNome(p)+'|'+m,como}:{k:null,como:null};
  // a MP da coluna da fonte vence; a do de-para só vale quando a coluna vem vazia (a Omie não tem coluna de MP)
  if(d)return junta(d.peca,mpF||normNome(d.mp)||pecaDoNome(n).mp,'depara');
  if(ctx.codigos&&ctx.codigos.has(n))return junta(n,mpF,'codigo');
@@ -2917,12 +2959,15 @@ function montarOps(rows,itens,peds,fmtDesde){const porId=new Map();(itens||[]).f
   const st=r.situacao==='encerrada'?'concluida':r.situacao;
   return{id:r.id,num:r.num,k:r.peca+'|'+r.mp,cxs:r.caixas,pcCx:r.pecas_caixa,maq:r.injetora||null,seq:Number(r.ordem),st,ini:String(r.inicio||'').slice(0,10),
    fim:r.encerrada_em?String(r.encerrada_em).slice(0,10):null,motivoFim:r.encerrada_motivo||'',emb:0,vinc,
+   // total do pedido: peças dos pedidos que a OP cobre (gravadas quando a OP foi gerada); a OP sai em caixas cheias e pode ter mais
+   totPed:(porId.get(r.id)||[]).reduce((s,i)=>s+(Number(i.pecas)||0),0),
    pausa:r.situacao==='pausada'?{motivo:r.pausa_motivo||'',obs:r.pausa_obs||'',desde:r.pausa_desde&&fmtDesde?fmtDesde(r.pausa_desde):''}:null,criadaPor:r.criada_por||''}})}
 
 // produção da planilha → OP: a OP aberta mais antiga da mesma peça + MP, a partir do início dela, até completar
 // linhas: [{data, datahora, k, pc}]; ops: [{num, k, ini, plan, st, fim}]
 function alocarProducao(linhas,ops){const L=(linhas||[]).slice().sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:String(a.datahora).localeCompare(String(b.datahora)));
- const O=(ops||[]).filter(o=>o.st!=='cancelada').slice().sort((a,b)=>String(a.num).localeCompare(String(b.num),'pt-BR',{numeric:true}));
+ // "a OP aberta mais antiga" = a de início mais antigo (o PCP pode corrigir o início); empate pelo número
+ const O=(ops||[]).filter(o=>o.st!=='cancelada').slice().sort((a,b)=>String(a.ini||'').localeCompare(String(b.ini||''))||String(a.num).localeCompare(String(b.num),'pt-BR',{numeric:true}));
  const saldo=new Map(O.map(o=>[o.num,Math.max(0,o.plan||0)])),porOp=new Map(),out=[];
  for(const l of L){let r=Math.max(0,l.pc||0);const partes=[];
   for(const o of O){if(!r)break;if(o.k!==l.k||o.ini>l.data||(o.fim&&l.data>o.fim))continue;const s=saldo.get(o.num);if(!(s>0))continue;
@@ -3028,9 +3073,13 @@ function faturadosDaOmie(pvs,ctx){const lim=somaDias(hojeISO(),-30),out=[];
  return out.sort((a,b)=>a.dataFat<b.dataFat?1:-1)}
 // cadastro de caixas do validador (só existe no arquivo único: cxs é do validador) → peça e peças por caixa.
 // Vale quando a embalagem não diz as peças por caixa (ela não respondeu ou a peça não tem quantidade padrão).
-function caixasValidador(){const m=new Map();if(typeof cxs==='undefined'||!Array.isArray(cxs))return m;
- for(const r of cxs){const nome=normNome(r&&r.p),pc=pecaDoNome(nome).cod||(/\s/.test(nome)?'':nome),q=parseInt(String(r&&r.q||'').replace(/\D/g,''),10)||0;if(pc&&q>0&&!m.has(pc))m.set(pc,q)}
+// peça → {q: peças por caixa, t: tamanho da caixa, g: peso da peça em g}. null quando não há o cadastro (PCP sozinho).
+function cadastroCaixas(){if(typeof cxs==='undefined'||!Array.isArray(cxs))return null;const m=new Map();
+ for(const r of cxs){const nome=normNome(r&&r.p),pc=pecaDoNome(nome).cod||(/\s/.test(nome)?'':nome);if(!pc)continue;
+  const v={q:parseInt(String(r&&r.q||'').replace(/\D/g,''),10)||0,t:String(r&&r.t||'').trim(),g:parseFloat(String(r&&r.g||'').replace(',','.'))||0},a=m.get(pc);
+  if(!a)m.set(pc,v);else{if(!a.q&&v.q)a.q=v.q;if(!a.t&&v.t)a.t=v.t;if(!a.g&&v.g)a.g=v.g}}
  return m}
+function caixasValidador(){const m=new Map(),c=cadastroCaixas();if(c)c.forEach((v,k)=>{if(v.q>0)m.set(k,v.q)});return m}
 function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseInt(cfg.turnos_dia)||3));
  // turnos em uso: A, A e B, ou A, B e C, na ordem do horário de início
  const letras=['A','B','C'].slice(0,nT);TURNOS_CFG=(Array.isArray(cfg.turnos)&&cfg.turnos.length?cfg.turnos:[{t:'A',ini:'06:00'},{t:'B',ini:'14:00'},{t:'C',ini:'22:00'}]).filter(x=>x&&letras.includes(x.t)&&/^\d{2}:\d{2}$/.test(x.ini)).sort((a,b)=>a.ini<b.ini?-1:1);
@@ -3400,10 +3449,11 @@ const GRUPOS_OP=[['abertas','Abertas',o=>o.st!=='concluida'&&o.st!=='cancelada']
 function renderOps(){const q=nt($('busca').value).trim(),todas=S.ops.slice().sort((a,b)=>porNum(b.num,a.num));
  $('ctrlE').innerHTML=chips(GRUPOS_OP.map(([k,nm,f])=>[k,nm,todas.filter(f).length]),filtroOP,'fop');
  const fn=(GRUPOS_OP.find(g=>g[0]===filtroOP)||GRUPOS_OP[0])[2],V=todas.filter(fn).filter(o=>!q||nt('op '+o.num+' '+nomeK(o.k)+' '+o.vinc.map(v=>v[0]).join(' ')+' '+(o.maq||'')).includes(q));
- $('tOps').innerHTML=V.map((o,i)=>{const plan=planOP(o),fab=produzido(o),sal=Math.max(0,plan-fab),pct=Math.min(100,Math.round(fab/plan*100));
+ $('tOps').innerHTML=V.map((o,i)=>{const plan=planOP(o),fab=produzido(o),tp=o.totPed||0,base=tp||plan,sf=Math.max(0,base-fab),falta=Math.max(0,plan-fab),pct=Math.min(100,Math.round(fab/(base||1)*100));
   return`<tr data-op="${esc(o.num)}" style="--i:${i}"><td><b>OP ${esc(o.num)}</b>${PODE&&cobre(o)?`<button type="button" class="lk hint" data-inicio="${esc(o.num)}" title="Mudar a data de início">início ${dm(o.ini)}</button>`:`<small class="hint">início ${dm(o.ini)}</small>`}</td><td>${esc(nomeK(o.k))}</td><td>${esc(o.maq||'Sem injetora')}</td><td>${pedLinks(o)}</td>`+
-   `<td><div class="pcel"><span>${fmt(fab)} de ${fmt(plan)} pç</span>${barra('ops-'+o.num,pct)}</div></td>`+
-   `<td class="r"><b>${fmt(sal)} pç</b><small class="hint">${sal?esc(cxTxt(sal,o.k)):'nada a produzir'}</small></td>`+
+   `<td class="r"><b>${tp?fmt(tp)+' pç':'sem pedido'}</b><small class="hint">OP: ${fmt(o.cxs)} cx = ${fmt(plan)} pç</small></td>`+
+   `<td><div class="pcel"><span>${fmt(fab)} pç</span>${barra('ops-'+o.num,pct)}</div></td>`+
+   `<td class="r"><b>${fmt(sf)} pç</b><small class="hint">${sf?esc(cxTxt(sf,o.k)):falta?`pedido completo; ${fmt(falta)} pç para fechar as ${fmt(o.cxs)} cx`:'nada a produzir'}</small></td>`+
    `<td>${sitBotao(o)}${o.st==='concluida'||o.st==='cancelada'?`<small class="hint">${esc(o.motivoFim||'')}${o.fim?', '+dm(o.fim):''}</small>`:''}</td>`+
    `<td class="acts"><button type="button" class="btn sec sm" data-reimprimir="${esc(o.num)}">${IC.imp}Reimprimir</button>${PODE&&cobre(o)?`<button type="button" class="btn ghost sm" data-encerrar="${esc(o.num)}">Encerrar</button>`:''}${PODE&&cobre(o)&&!fab?`<button type="button" class="btn ghost sm del" data-cancelar="${esc(o.num)}">Cancelar</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="8" class="empty">${q?'Nada com essa busca.':'Nenhuma OP nesta situação.'}</td></tr>`}
 function necessidade(){const R={},pega=k=>R[k]=R[k]||{k,dem:0,est:0,prod:0,sem:0,peds:new Map(),falta:new Map()},ab=o=>aberta(o)||o.st==='produzida';
@@ -3450,11 +3500,44 @@ function kpisFat(){let f=0,nAt=0,nPar=0,n=0;for(const p of abertas()){const pt=p
 
 /* ---------- Estoque da embalagem (só leitura) ---------- */
 function emOP(k){return S.ops.filter(o=>o.k===k&&cobre(o)).reduce((s,o)=>s+Math.max(0,planOP(o)-produzido(o)),0)}
-function renderEstoque(){const res={};for(const p of abertas())for(const x of C.R.get(p.num))res[x.k]=(res[x.k]||0)+x.est;
- const ks=[...new Set([...Object.keys(S.est),...Object.keys(res)])].sort(porNum);
- $('tEst').innerHTML=ks.map((k,i)=>{const tem=S.est[k]||0,rv=res[k]||0,lv=C.livre[k]||0,op=emOP(k);
-  return`<tr style="--i:${i}"><td><b>${esc(nomeK(k))}</b><small class="hint">${cxDe(k)?fmt(cxDe(k))+' pç por caixa':'sem peças por caixa na embalagem'}</small></td><td class="r">${esc(cxTxt(tem,k))}</td><td class="r">${rv?esc(cxTxt(rv,k)):'—'}</td><td class="r">${lv?esc(cxTxt(lv,k)):'—'}</td><td class="r">${op?fmt(op)+' pç':'—'}</td></tr>`}).join('')+
-  SEMLIGA.emb.map(s=>`<tr class="sem-liga"><td><b>${esc(s.codigo_peca)} ${esc(s.material)}</b><small class="hint er">sem ligação com uma peça</small></td><td class="r">${fmt(s.caixas)} cx</td><td class="r">—</td><td class="r">—</td><td class="r">—</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nada no estoque da embalagem.</td></tr>';
+/* Estoque agora: caixas fechadas por peça (código da embalagem) × MP, no formato da tela da embalagem (pedido do Thiago em 30/11) */
+let estFam='',estOrd={c:'peca',d:1};
+const FAM_ORD=['PBA','COL','DEF'],MP_ORD=['EPDM','NBR','SBR'];
+const famDe=c=>{const m=normNome(c).match(/^[A-Z]+/);return m?m[0]:'OUTRAS'},tamPeca=c=>{const m=normNome(c).match(/(\d+)/);return m?+m[1]:0};
+const ordFam=(a,b)=>{const x=FAM_ORD.indexOf(a),y=FAM_ORD.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b)};
+const ordMP=(a,b)=>{const x=MP_ORD.indexOf(a),y=MP_ORD.indexOf(b);return(x<0?99:x)-(y<0?99:y)||a.localeCompare(b)};
+const mpCls=m=>({EPDM:'epdm',NBR:'nbr',SBR:'sbr'})[m]||'outra';
+function estDados(){const est=RAW.est||{},L=new Map(),fams=new Map(),porMP={},sl=new Set(SEMLIGA.emb.map(s=>normNome(s.codigo_peca)));
+ MP_ORD.forEach(m=>{porMP[m]=0});
+ (est.pecas||[]).forEach(p=>{if(p&&p.codigo&&p.ativo!==false){const f=famDe(p.codigo);if(!fams.has(f))fams.set(f,0)}});
+ (est.saldo||[]).forEach(s=>{const cod=normNome(s.codigo_peca),mp=mpBase(s.material)||'SEM MP',cx=Number(s.caixas)||0;if(!cod||!cx)return;
+  const l=L.get(cod)||{cod,fam:famDe(cod),mp:{},total:0,pecas:0,semLiga:sl.has(cod)};l.mp[mp]=(l.mp[mp]||0)+cx;l.total+=cx;l.pecas+=Number(s.pecas)||0;L.set(cod,l);
+  porMP[mp]=(porMP[mp]||0)+cx;fams.set(l.fam,(fams.get(l.fam)||0)+cx)});
+ const linhas=[...L.values()];return{linhas,total:linhas.reduce((s,l)=>s+l.total,0),porMP,fams,mps:Object.keys(porMP).sort(ordMP)}}
+// caixas por tamanho e peso estimado: peças × peso da peça + caixa vazia, do cadastro de caixas do validador (só no arquivo único)
+function estTamanhos(linhas){const cad=cadastroCaixas();if(!cad)return null;
+ const vazia=(typeof cxp!=='undefined'&&cxp)||{},qp=new Map(((RAW.est||{}).pecas||[]).map(p=>[normNome(p.codigo),Number(p.qtd_padrao)||0]));let g=0,m=0,sem=0,kg=0,semPeso=0;
+ for(const l of linhas){if(l.total<=0)continue;const c=cad.get(l.cod);
+  if(c&&/^g/i.test(c.t))g+=l.total;else if(c&&/^m/i.test(c.t))m+=l.total;else sem+=l.total;
+  const pc=l.pecas>0?l.pecas:l.total*(qp.get(l.cod)||(c&&c.q)||0);
+  if(c&&c.g>0&&pc>0)kg+=(pc*c.g+l.total*(Number(vazia[c.t])||0))/1000;else semPeso+=l.total}
+ return{g,m,sem,kg,semPeso}}
+function renderEstAgora(){const box=$('estAgora');if(!box)return;const D=estDados(),T=estTamanhos(D.linhas),tot=D.total,famsOrd=[...D.fams.keys()].sort(ordFam);
+ if(estFam&&!D.fams.has(estFam))estFam='';
+ const pct=n=>tot>0?Math.round(n/tot*100)+'%':'0%';
+ const tam=T?`<p class="est-tam"><span>Caixa Grande <b>${fmt(T.g)}</b></span><span>Caixa Média <b>${fmt(T.m)}</b></span><span>Peso <b>${fmt(Math.round(T.kg))} kg</b>*</span>${T.sem?`<span class="est-av">${fmt(T.sem)} cx sem tamanho no cadastro</span>`:''}</p>`:'';
+ const V=D.linhas.filter(l=>!estFam||l.fam===estFam).sort((a,b)=>{const c=estOrd.c,nat=ordFam(a.fam,b.fam)||tamPeca(a.cod)-tamPeca(b.cod)||a.cod.localeCompare(b.cod);
+  if(c==='peca')return estOrd.d*nat;const x=c==='total'?a.total:(a.mp[c]||0),y=c==='total'?b.total:(b.mp[c]||0);return estOrd.d*(x-y)||nat});
+ const th=(c,txt,cls)=>`<th class="${cls}" aria-sort="${estOrd.c===c?(estOrd.d>0?'ascending':'descending'):'none'}"><button type="button" data-est-ord="${esc(c)}">${esc(txt)}</button></th>`;
+ box.innerHTML=(tot||D.linhas.length?`<div class="est-painel"><div class="est-topo"><div class="est-tot"><b>${fmt(tot)}</b><span>caixas em estoque</span></div>`+
+   `<div class="est-mps">${D.mps.map(m=>{const n=D.porMP[m]||0;return`<div class="est-mp mp-${mpCls(m)}" data-mp="${esc(m)}"><span>${esc(m)}</span><div><b>${fmt(n)}</b><small>${pct(n)}</small></div></div>`}).join('')}</div></div>${tam}`+
+   `<div class="est-fams" role="tablist" aria-label="Famílias de peça">${['',...famsOrd].map(f=>`<button type="button" role="tab" aria-selected="${estFam===f}" data-est-fam="${esc(f)}">${f?esc(f):'Todas'} <span>${fmt(f?D.fams.get(f):tot)}</span></button>`).join('')}</div></div>`+
+   `<p class="hint est-dica">Clique no cabeçalho de uma coluna para ordenar por ela.${T?' * Peso estimado: peças × peso da peça mais a caixa vazia, de Configuração › Cadastros › Peças por caixa'+(T.semPeso?`; ${fmt(T.semPeso)} cx sem peso cadastrado ficam fora`:'')+'.':''}</p>`+
+   `<div class="tbl est-tbl"><table><thead><tr>${th('peca','Peça','')}${D.mps.map(m=>th(m,m,'mp-'+mpCls(m))).join('')}${th('total','Total','est-tt')}</tr></thead><tbody>`+
+   (V.map(l=>`<tr data-peca="${esc(l.cod)}"><td><b>${esc(l.cod)}</b>${l.semLiga?'<small class="hint er">sem ligação</small>':''}</td>${D.mps.map(m=>{const n=l.mp[m]||0;return`<td class="c mp-${mpCls(m)}${n?'':' z'}">${fmt(n)}</td>`}).join('')}<td class="c est-tt">${fmt(l.total)}</td></tr>`).join('')||`<tr><td colspan="${D.mps.length+2}" class="empty">Nenhuma caixa de ${esc(estFam)} no estoque.</td></tr>`)+
+   `</tbody></table></div>`
+  :`<div class="vazio-m">${IC.info}<span><b>Nada no estoque da embalagem.</b> ${FONTE.emb.erro?'A embalagem não respondeu: veja o aviso acima.':'Quando o Controle de Embalagem responder, as caixas aparecem aqui.'}</span></div>`)}
+function renderEstoque(){renderEstAgora();
  $('tMov').innerHTML=S.movs.slice(0,200).map((m,i)=>`<tr style="--i:${i}"><td>${m.data_hora?esc(new Date(m.data_hora).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})):'—'}</td><td><span class="tag ${m.tipo==='ENTRADA'?'ok':'in'}">${m.tipo==='ENTRADA'?'Entrada':'Saída'}</span></td><td>${esc(m.codigo_peca+' '+m.material)}</td><td class="r">${fmt1(m.qtd_caixas)}</td><td>${m.nota_fiscal?'NF '+esc(m.nota_fiscal):esc(m.origem||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhuma movimentação lida.</td></tr>'}
 function kpisEst(){let tem=0,lv=0,op=0;for(const k in S.est){tem+=caixas(S.est[k]||0,k);lv+=caixas(C.livre[k]||0,k)}for(const k in PECAS)op+=emOP(k);
  kpis([['Na embalagem',tem,'cx','saldo do Controle de Embalagem'],['Reservado para pedidos',tem-lv,'cx','pela previsão de faturamento'],['Livre',lv,'cx','sem pedido esperando'],['Em OP, falta produzir',op,'pç','saldo das OPs abertas']],)}
@@ -3474,7 +3557,7 @@ const VIS={
  'pcp-cad':{a:'pcp',p:'PCP',t:'Cadastro do PCP',s:'Nome de cada peça nos sistemas, capacidade, molde, injetoras e os parâmetros da programação.'},
  'faturar-para':{a:'faturar',p:'Faturar',t:'Para faturar',s:'Pedidos com caixas embaladas e reservadas. A conferência e o faturamento são feitos no validador.'},
  'faturar-feito':{a:'faturar',p:'Faturar',t:'Faturado',s:'Pedidos faturados na Omie nos últimos 30 dias.'},
- 'estoque-saldo':{a:'estoque',p:'Estoque da embalagem',t:'Saldo',s:'Caixas no Controle de Embalagem (só leitura) e o que já está reservado para os pedidos.'},
+ 'estoque-saldo':{a:'estoque',p:'Estoque da embalagem',t:'Estoque agora',s:'Caixas fechadas no estoque, por peça e matéria-prima. Só leitura do Controle de Embalagem.'},
  'estoque-mov':{a:'estoque',p:'Estoque da embalagem',t:'Movimentações',s:'Últimas entradas e saídas bipadas no Controle de Embalagem (só leitura).'},
 };
 const AREAS=['pedidos','pcp','faturar','estoque'],PRIMEIRA={pedidos:'pedidos-todos',pcp:'pcp-prog',faturar:'faturar-para',estoque:'estoque-saldo','pcp-falta':'pcp-nec'};
@@ -3499,7 +3582,7 @@ function renderActs(){const F=faltas().length,b=(attr,ic,txt,sec)=>`<button type
  $('acts').innerHTML=vista==='pedidos-falta'&&F?b('data-gerar-op','plus','Gerar OP do que falta'):
   vista==='pcp-prog'||vista==='pcp-linha'?b('data-sequenciar','sync','Sequenciar pela entrega'):vista==='pcp-nec'&&F?b('data-gerar-op','plus','Gerar OP do que falta'):''}
 function render(){if(primeiraCarga){fontesBarra();return}const ant=entrada?{}:lerBarras();calcular();planejar();renderNav();fontesBarra();const a=VIS[vista].a;
- $('kpis').classList.toggle('hide',vista==='pcp-cad');
+ $('kpis').classList.toggle('hide',vista==='pcp-cad'||vista==='estoque-saldo');
  if(a==='pedidos'){kpisPedidos();if(vista==='pedidos-todos')renderTodos();else renderPedidos()}
  else if(a==='pcp'){kpisPcp();renderPcp();if(vista!=='pcp-ops')$('ctrlE').innerHTML=''}else if(a==='faturar'){kpisFat();renderFaturar();$('ctrlE').innerHTML=''}else{kpisEst();renderEstoque()}
  renderActs();fabEstado();document.querySelectorAll('[data-nota-prog]').forEach(e=>{e.textContent=notaProg()});$('hojeT').textContent='Hoje, '+dm(S.dia)+', turno '+S.turno;
@@ -3732,6 +3815,8 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-distribuir]')){distribuir();return}
  const su=t.closest('[data-sobe]');if(su){mover(su.dataset.sobe,-1);return}
  const de=t.closest('[data-desce]');if(de){mover(de.dataset.desce,1);return}
+ const ef=t.closest('[data-est-fam]');if(ef){estFam=ef.dataset.estFam;renderEstAgora();return}
+ const eo=t.closest('[data-est-ord]');if(eo){const c=eo.dataset.estOrd;estOrd=estOrd.c===c?{c,d:-estOrd.d}:{c,d:c==='peca'?1:-1};renderEstAgora();return}
  const fp=t.closest('[data-fped]');if(fp){filtroPed=fp.dataset.fped;entrada=true;render();return}
  const fo=t.closest('[data-fop]');if(fo){filtroOP=fo.dataset.fop;entrada=true;render();return}
  const irb=t.closest('[data-ir]');if(irb){fecharDet();fecharDlg();if(irb.dataset.cad)abaCad=irb.dataset.cad;if(irb.dataset.fop)filtroOP=irb.dataset.fop;ir(irb.dataset.ir,irb.dataset.marca);return}
