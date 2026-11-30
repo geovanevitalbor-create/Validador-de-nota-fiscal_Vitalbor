@@ -2028,6 +2028,8 @@ function omResumo(pv){pv=pv||{};const c=pv.cabecalho||{},det=Array.isArray(pv.de
  const vt=omN(omPega(T,['valor_total_pedido']));let q=0;det.forEach(d=>{const x=omN(d.produto&&d.produto.quantidade);if(isFinite(x))q+=x});
  return{cod:c.codigo_pedido,num:String(c.numero_pedido??''),cli:c.codigo_cliente,prev:omData(c.data_previsao),etapa:String(c.etapa??''),
   valor:isFinite(vt)?vt:omSoma(det,d=>d.produto&&d.produto.valor_total),itens:det.length,qtd:q,fat:ic.faturado==='S',canc:ic.cancelado==='S',pcli:String(ia.numero_pedido_cliente||'').trim()}}
+// orçamento/proposta na Omie = pedido de venda na etapa "00" (ajuda da Omie). Pedidos na Omie mostra só pedidos (pedido do Thiago em 30/11)
+function omOrc(p){return/^0+$/.test(String(((p&&p.cabecalho)||{}).etapa??'').trim())}
 function omEtapas(j){const out={},pref={};
  const walk=(o,ctx)=>{if(!o||typeof o!='object')return;if(Array.isArray(o)){o.forEach(x=>walk(x,ctx));return}
   const op=o.cDescOperacao||o.descricao_operacao||ctx,cod=o.cCodigo??o.codigo??o.cEtapa??o.cCodEtapa,ds=o.cDescricao||o.descricao||o.cDescEtapa||o.cDescrPadrao||o.descricao_padrao;
@@ -2661,7 +2663,7 @@ async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.
    const par={pagina:p,registros_por_pagina:100,apenas_importado_api:'N'};if(!OM.semData)par.filtrar_por_data_de=omDDMM(de);let d;
    try{d=await NV.omie('produtos/pedido','ListarPedidos',par)}catch(e){if(OM.semData||!/n[ãa]o faz parte|tag|filtrar_por_data/i.test(e.message))throw e;OM.semData=true;p--;continue}
    if(OM.semData&&d&&d.pedido_venda_produto){const lim=omDDMM(de).split('/').reverse().join('-');d.pedido_venda_produto=d.pedido_venda_produto.filter(x=>{const ic=x.infoCadastro||{},c=x.cabecalho||{};return[omData(ic.dAlt),omData(ic.dInc),omData(c.data_previsao)].some(v=>v&&v>=lim)})}
-   if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;if(p==15&&tot>15)OM.erro=`Mostrando os 1.500 pedidos mais recentes de ${d.total_de_registros||'muitos'}. Diminua o período para ver menos.`}
+   if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]).filter(x=>!omOrc(x)));tot=parseInt(d.total_de_paginas)||1;if(p==15&&tot>15)OM.erro=`Mostrando os 1.500 pedidos mais recentes de ${d.total_de_registros||'muitos'}. Diminua o período para ver menos.`}
   OM.ped=L;OM.t=Date.now()}
  catch(e){OM.erro=e.message;if(e.status==401)toast(e.message,'er')}
  finally{OM.carregando=false;OM.pag='';$('obtn').disabled=false;omR();omClientes(OM.ped.map(p=>(p.cabecalho||{}).codigo_cliente))}}
@@ -2874,10 +2876,12 @@ function chaveOmie(prod,ctx){const desc=String(prod&&prod.descricao||'').trim(),
 function dataISO(s){const m=String(s||'').trim().match(/^(\d{2})\/(\d{2})\/(\d{4})/);return m?m[3]+'-'+m[2]+'-'+m[1]:/^\d{4}-\d{2}-\d{2}/.test(String(s||''))?String(s).slice(0,10):''}
 const numBR=v=>{if(typeof v=='number')return v;const s=String(v??'').trim();return parseFloat(/,/.test(s)?s.replace(/\./g,'').replace(',','.'):s)};
 
+// orçamento/proposta na Omie = pedido de venda na etapa "00" (ajuda da Omie). Não é pedido: fica fora do PCP (pedido do Thiago em 30/11)
+function ehOrcamento(pv){return/^0+$/.test(String(((pv&&pv.cabecalho)||{}).etapa??'').trim())}
 // pedidos de venda da Omie → pedidos em aberto, com os itens ligados à peça + MP
 function pedidosDaOmie(pvs,ctx){const out=[];
  for(const pv of pvs||[]){const c=pv.cabecalho||{},ic=pv.infoCadastro||{},etapa=String(c.etapa??'');
-  if(ic.faturado==='S'||ic.cancelado==='S'||(+etapa||0)>=60)continue;
+  if(ic.faturado==='S'||ic.cancelado==='S'||(+etapa||0)>=60||ehOrcamento(pv))continue;
   const itens=[],semChave=[];
   (Array.isArray(pv.det)?pv.det:[]).forEach((d,i)=>{const p=d&&d.produto||{},ide=d&&d.ide||{},desc=String(p.descricao||'').trim(),pc=Math.round(numBR(p.quantidade)||0);
    if(!(pc>0))return;const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();
@@ -2966,7 +2970,7 @@ async function lerOmie(){FONTE.omie.erro='';const de=new Date();de.setDate(de.ge
    try{d=await NV.omie('produtos/pedido','ListarPedidos',par)}catch(e){if(omSemData||!/n[ãa]o faz parte|tag|filtrar_por_data/i.test(e.message))throw e;omSemData=true;p--;continue}
    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;
    if(p==15&&tot>15)FONTE.omie.aviso='Lidos os 1.500 pedidos mais recentes. Pedidos mais antigos que isso não entram.'}
-  RAW.pvs=L;FONTE.omie.em=Date.now();FONTE.omie.msg='';lerClientes()}
+  FONTE.omie.orc=L.filter(ehOrcamento).length;RAW.pvs=L.filter(pv=>!ehOrcamento(pv));FONTE.omie.em=Date.now();FONTE.omie.msg='';lerClientes()}
  catch(e){FONTE.omie.erro=e.message||String(e);FONTE.omie.msg='';throw e}}
 // nomes dos clientes: só na memória, como no validador
 function lerClientes(){const cods=[...new Set(RAW.pvs.filter(pv=>{const ic=pv.infoCadastro||{};return ic.faturado!=='S'&&ic.cancelado!=='S'}).map(pv=>(pv.cabecalho||{}).codigo_cliente).filter(c=>c&&!CLI[c]))];
@@ -3525,7 +3529,9 @@ function imprimirFicha(){const f=document.querySelector('#impPrev .ficha');if(!f
 /* ---------- gerar OP do que falta: uma por peça + MP, com o nº dos pedidos ---------- */
 let gruposOP=[];
 function dlgOP(kSel){calcular();gruposOP=faltas();if(!gruposOP.length){toast('Nada sem OP agora.');return}
- const html=`<p>Junta por peça + MP o que os pedidos precisam e não tem caixa na embalagem nem OP. A OP sai em caixas cheias; dá para mudar. Ela vai para o PCP sem injetora, e lá você escolhe a máquina.</p><div class="ops-novas">`+gruposOP.map((x,j)=>{
+ // sem a leitura da embalagem o estoque é zero para o sistema: o que já está embalado aparece como falta e a OP sairia a mais
+ const semEst=RAW.est?'':'<p class="hint er">O Controle de Embalagem não respondeu: o estoque não entrou na conta, e o que já está embalado aparece como falta. Confira o estoque antes de gerar.</p>';
+ const html=`<p>Junta por peça + MP o que os pedidos precisam e não tem caixa na embalagem nem OP. A OP sai em caixas cheias; dá para mudar. Ela vai para o PCP sem injetora, e lá você escolhe a máquina.</p>${semEst}<div class="ops-novas">`+gruposOP.map((x,j)=>{
   const cxs=cxDe(x.k)?Math.ceil(caixas(x.pc,x.k)-1e-9):0,ab=S.ops.filter(o=>o.k===x.k&&aberta(o)),um=x.peds.length===1;
   // no arquivo único as peças por caixa também vêm de Cadastros › Peças por caixa (validador), que funciona mesmo com a embalagem desligada
   if(!cxs)return`<div class="opn"><span class="opn-t"><b>${esc(nomeK(x.k))}</b><small class="er">falta ${esc(fmt(x.pc))} pç, mas a peça não tem peças por caixa ${window.UNICO?'cadastradas. Cadastre em Cadastros › Peças por caixa (ou no Controle de Embalagem) para gerar a OP.':'no Controle de Embalagem. Cadastre lá para gerar a OP.'}</small></span></div>`;
@@ -3889,7 +3895,7 @@ async function lerEventos(){EVT='lendo';
 function cadDiag(){const est=RAW.est||{},prod=RAW.prod||{},cfg=RAW.pcp.config||{};
  const st=f=>f.erro?`<span class="tag er">não carregou</span><small class="hint er">${esc(f.erro)}</small>`:f.em?`<span class="tag ok">ok</span><small class="hint">lido às ${esc(hora(f.em))}</small>`:'<span class="tag">carregando</span>';
  const semQtd=(est.saldo||[]).filter(s=>s.sem_qtd).length,abertasN=abertas().length,fat=S.peds.filter(p=>p.fechado).length;
- const fontes=[[FONTE.omie,`${fmt(RAW.pvs.length)} pedidos lidos dos últimos 12 meses: ${fmt(abertasN)} em aberto e ${fmt(fat)} faturados nos últimos 30 dias. ${plural(SEMLIGA.omie.length,'item de pedido','itens de pedido')} sem ligação.`],
+ const fontes=[[FONTE.omie,`${fmt(RAW.pvs.length)} pedidos lidos dos últimos 12 meses: ${fmt(abertasN)} em aberto e ${fmt(fat)} faturados nos últimos 30 dias. ${plural(SEMLIGA.omie.length,'item de pedido','itens de pedido')} sem ligação.${FONTE.omie.orc?` ${plural(FONTE.omie.orc,'orçamento (etapa 00) ficou','orçamentos (etapa 00) ficaram')} fora: orçamento não é pedido.`:''}`],
   [FONTE.emb,`${fmt((est.pecas||[]).length)} peças no cadastro da embalagem, ${fmt((est.saldo||[]).length)} com saldo e ${fmt((est.movs||[]).length)} movimentações recentes.${semQtd?` ${plural(semQtd,'saldo','saldos')} sem a quantidade de peças da caixa: contei pelo padrão da peça.`:''}`],
   [FONTE.plan,`${fmt((prod.linhas||[]).length)} lançamentos desde ${prod.linhas&&prod.linhas.length?dm(desdeProducao()):'—'}${prod.ignoradas?`, ${plural(prod.ignoradas,'linha ignorada','linhas ignoradas')} (sem data, peça ou produção)`:''}.`],
   [FONTE.pcp,`${fmt(S.ops.filter(cobre).length)} OPs abertas, ${fmt(RAW.pcp.cadastro.length)} peças cadastradas, ${fmt(RAW.pcp.depara.length)} nomes ligados à mão, ${fmt((cfg.injetoras||[]).length)} injetoras.`]];
