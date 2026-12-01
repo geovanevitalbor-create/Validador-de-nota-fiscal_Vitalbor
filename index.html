@@ -1236,6 +1236,19 @@ body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) .btn,body.ocupado :where(#pc
 :where(#pcpRaiz,#pcpCamada,#printArea) .cad-det>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .cad-det .tbl{margin:0 12px 12px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas input.in-n{width:112px}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-tur{display:flex;gap:6px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-t{display:inline-flex;align-items:center;border:1px solid var(--bd);border-radius:10px;background:var(--card);overflow:hidden}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-t>span{min-width:26px;align-self:stretch;display:grid;place-items:center;padding:0 6px;font-size:12px;font-weight:700;color:var(--mut);background:var(--side-bg,transparent);border-right:1px solid var(--bd)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas .pc-t input.in-n{width:74px;border:0;border-radius:0;background:transparent}
+:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas .pc-t input.in-n:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+:where(#pcpRaiz,#pcpCamada,#printArea) span.pc-t{padding-right:10px;gap:8px;font-variant-numeric:tabular-nums}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-sug{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-variant-numeric:tabular-nums}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-sug span{display:inline-flex;align-items:baseline;gap:5px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-sug span small{font-size:11.5px;font-weight:700;color:var(--mut)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-sug span i{font-style:normal;color:var(--mut)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .pc-sug>small{color:var(--mut);font-size:12.5px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .nota-v.er{color:var(--p-vermelho-fg);border:1px solid color-mix(in oklab,var(--p-vermelho-fg) 40%,transparent);background:color-mix(in oklab,var(--p-vermelho-fg) 8%,transparent);border-radius:10px;padding:10px 12px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas input.in-m{width:130px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .pc-inj{display:flex;flex-wrap:wrap;gap:4px 12px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .pc-inj label{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;cursor:pointer}
@@ -1274,7 +1287,7 @@ body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) .btn,body.ocupado :where(#pc
 :where(#pcpRaiz,#pcpCamada,#printArea) .cad-av li{display:flex;gap:8px;align-items:flex-start;padding:9px 12px;border-radius:var(--r-campo);background:var(--wab);color:var(--wa);font-size:13.5px;line-height:1.45}
 :where(#pcpRaiz,#pcpCamada,#printArea) .cad-av svg{width:16px;height:16px;flex:none;margin-top:2px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .aviso.in{background:var(--tint);border:1px solid var(--bd);color:var(--hl-fg)}
-@media (max-width:760px){:where(#pcpRaiz,#pcpCamada,#printArea) .tur-l{grid-template-columns:1fr}:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas input.in-n,:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas input.in-m{width:100%}:where(#pcpRaiz,#pcpCamada,#printArea) .dp-c select{flex-basis:100%}}
+@media (max-width:760px){:where(#pcpRaiz,#pcpCamada,#printArea) .tur-l{grid-template-columns:1fr}:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas input.in-n,:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas input.in-m{width:100%}:where(#pcpRaiz,#pcpCamada,#printArea) .pc-tur{flex-wrap:wrap}:where(#pcpRaiz,#pcpCamada,#printArea) .t-pecas .pc-t input.in-n{width:64px}:where(#pcpRaiz,#pcpCamada,#printArea) .dp-c select{flex-basis:100%}}
 
 
 #printArea{display:none}
@@ -3035,6 +3048,14 @@ function turnoAtual(agora,turnos,n){const T=(turnos||[]).slice(0,n||3).slice().s
  if(atual)return{dia:isoLocal(agora),turno:atual.t};
  const ontem=new Date(agora.getFullYear(),agora.getMonth(),agora.getDate()-1);return{dia:isoLocal(ontem),turno:T[T.length-1].t}}
 function turnoDe(ts,turnos,n){const d=new Date(ts);if(isNaN(d))return'';const x=turnoAtual(d,turnos,n),p=x.dia.split('-');return p[2]+'/'+p[1]+' '+x.turno}
+// peças por turno A, B e C (pedido do Thiago em 01/12/2026): cada turno faz um número diferente da mesma peça.
+// TURNO da planilha → A, B ou C: "A", "turno B", "1º", "3° TURNO". O que não diz o turno fica em branco.
+function letraTurno(v){const s=normNome(v).replace(/^TURNO\s*/,'').replace(/\s*TURNO$/,'').trim();if(/^[ABC]$/.test(s))return s;const m=s.match(/^([123])\s*[ºª°O]?$/);return m?'ABC'[m[1]-1]:''}
+// capacidade da peça no turno t: o número daquele turno; turno em branco usa o número geral do cadastro (a média); 0 = não roda nesse turno
+const numOuNulo=v=>v==null||v===''||!(Number(v)>=0)?null:Number(v);
+function capTurno(p,t){if(!p||!(p.turno>0))return 0;const v=p.turnos?p.turnos[t]:null;return v==null?p.turno:v}
+// quantos turnos seguidos uma OP precisa para fazer `resto` peças; cap(i) = o que dá para fazer no i-ésimo turno a partir do início
+function turnosPara(resto,cap,max=5000){if(!(resto>0))return 1;let n=0;while(resto>1e-9&&n<max){resto-=Math.max(0,Number(cap(n))||0);n++}return Math.max(1,n)}
 
 /* ===================== CARGA: Omie, embalagem, planilha e banco do PCP =====================
    Tudo que vem de fora passa por aqui. As fontes são só lidas; o PCP grava pelo banco (funções RPC).
@@ -3153,7 +3174,7 @@ function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseIn
  const ab=pedidosDaOmie(RAW.pvs,CTX);ab.forEach(p=>p.semChave.forEach(x=>SEMLIGA.omie.push(Object.assign({num:p.num},x))));
  S.peds=ab.concat(faturadosDaOmie(RAW.pvs,CTX));
  PECAS={};const add=k=>{if(!k||PECAS[k])return;const pc=k.split('|')[0];PECAS[k]={cx:padrao.get(pc)||cxVal.get(pc)||0,turno:0,maqs:[],molde:pc,cad:false}};
- RAW.pcp.cadastro.filter(c=>c.ativo!==false).forEach(c=>{const k=normNome(c.peca)+'|'+normNome(c.mp);add(k);Object.assign(PECAS[k],{turno:Number(c.pecas_turno)||0,maqs:(c.injetoras||[]).map(normNome),molde:normNome(c.molde||c.peca),cad:true})});
+ RAW.pcp.cadastro.filter(c=>c.ativo!==false).forEach(c=>{const k=normNome(c.peca)+'|'+normNome(c.mp);add(k);Object.assign(PECAS[k],{turno:Number(c.pecas_turno)||0,turnos:{A:numOuNulo(c.pecas_turno_a),B:numOuNulo(c.pecas_turno_b),C:numOuNulo(c.pecas_turno_c)},maqs:(c.injetoras||[]).map(normNome),molde:normNome(c.molde||c.peca),cad:true})});
  Object.keys(S.est).forEach(add);ab.forEach(p=>p.itens.forEach(i=>add(i.k)));
  S.ops=montarOps(RAW.pcp.ops,RAW.pcp.itens,ab,ts=>turnoDe(ts,TURNOS_CFG,nT));S.ops.forEach(o=>{add(o.k);if(!PECAS[o.k].cx&&o.pcCx)PECAS[o.k].cx=o.pcCx});
  const linhas=[];(RAW.prod&&RAW.prod.linhas||[]).forEach(l=>{const r=chaveDe('planilha',l.peca,l.materia,CTX);
@@ -3271,9 +3292,10 @@ const rodandoEm=m=>S.ops.find(o=>o.maq===m&&o.st==='produzindo')||null;
 const semMaq=()=>S.ops.filter(o=>!o.maq&&aberta(o)).sort((a,b)=>a.seq-b.seq);
 const slot=i=>{const n=TURNOS.length,j=TURNOS.indexOf(S.turno)+i;return{dia:somaDias(S.dia,Math.floor(j/n)),turno:TURNOS[((j%n)+n)%n]}};
 const slotTxt=s=>dm(s.dia)+' '+s.turno;
-const planOP=o=>o.cxs*(o.pcCx||cxDe(o.k)),capOP=o=>{const p=PECAS[o.k];return p&&p.turno>0?p.turno:0},semCap=o=>!capOP(o);
+const planOP=o=>o.cxs*(o.pcCx||cxDe(o.k)),capOP=o=>{const p=PECAS[o.k];return p&&p.turno>0&&TURNOS.some(t=>capTurno(p,t)>0)?p.turno:0},semCap=o=>!capOP(o);
 // sem capacidade no cadastro, a OP conta como 1 turno e a tela avisa que a previsão daquela fila não vale
-const turnosOP=o=>{const c=capOP(o);return c?Math.max(1,Math.ceil((planOP(o)-produzido(o))/(c*EFP)-1e-9)):1};
+// turnos que a OP precisa a partir do turno `de` (0 = agora): cada turno faz o número dele (A, B ou C) × eficiência
+const turnosOP=(o,de=0)=>{if(!capOP(o))return 1;const p=PECAS[o.k];return turnosPara(planOP(o)-produzido(o),i=>capTurno(p,slot(de+i).turno)*EFP)};
 // em qual turno, contando de agora, o molde volta da manutenção (null se está disponível)
 const voltaIdx=mol=>{const m=S.moldes[mol];return m?entre(S.dia,m.volta.dia)*TURNOS.length+TURNOS.indexOf(m.volta.turno)-TURNOS.indexOf(S.turno):null};
 // turno em que a OP do molde pode começar: na volta prevista e nunca antes do próximo turno, mesmo se a data já passou
@@ -3287,7 +3309,7 @@ function planejar(){
  const R=new Map();
  // OP pausada sai da programação; OP com molde em manutenção só começa quando o molde volta
  for(const m of MAQS){let t=0;filaDe(m).forEach((o,i)=>{let ini=t,espera=null;const vi=esperaIdx(molde(o.k));if(vi!=null&&vi>ini){espera={de:ini,ate:vi-1};ini=vi}
-  const n=turnosOP(o),fim=slot(ini+n-1),pr=precisa.get(o.num);R.set(o.num,{de:ini,n,fim,i,espera,precisa:pr?pr.d:null,peds:pr?pr.peds:[],folga:pr?entre(fim.dia,pr.d):null});t=ini+n})}
+  const n=turnosOP(o,ini),fim=slot(ini+n-1),pr=precisa.get(o.num);R.set(o.num,{de:ini,n,fim,i,espera,precisa:pr?pr.d:null,peds:pr?pr.peds:[],folga:pr?entre(fim.dia,pr.d):null});t=ini+n})}
  for(const o of S.ops)if(aberta(o)&&!R.has(o.num)){const pr=precisa.get(o.num);R.set(o.num,{de:null,n:turnosOP(o),fim:null,i:null,espera:null,precisa:pr?pr.d:null,peds:pr?pr.peds:[],folga:null})}
  const conf=[],bars=MAQS.flatMap(m=>filaDe(m).map(o=>{const r=R.get(o.num);return{o,m,de:r.de,ate:r.de+r.n-1}}));
  for(let a=0;a<bars.length;a++)for(let b=a+1;b<bars.length;b++){const x=bars[a],y=bars[b];
@@ -3393,7 +3415,7 @@ function linhaTempo(){
    // cada barra é um botão: clicando, abre a situação da OP
    h+=`<button type="button" class="tl-b ${cls}${emConf(o.num)?' mol':''}" data-sit="${esc(o.num)}" style="grid-row:${row};grid-column:${pl.de+2}/span ${span};--r:${r}" title="OP ${esc(o.num)}, ${esc(nomeK(o.k))}, ${sit}, termina ${esc(slotTxt(pl.fim))}. Clique para mudar a situação." aria-label="OP ${esc(o.num)}, ${esc(nomeK(o.k))}, ${sit} na ${esc(m)}, termina ${esc(slotTxt(pl.fim))}. Mudar a situação"><b>${o.st==='produzindo'?'<em class="vivo" aria-hidden="true"></em>':''}${span>1?'OP ':''}${esc(o.num)}</b><span>${esc(span>1?nomeK(o.k):molde(o.k))}</span>${pl.de+pl.n>JANELA?'<i aria-hidden="true">›</i>':''}</button>`}
   // pausada fica fora da fila e não empurra as outras OPs: a barra só mostra quantos turnos ela ainda precisa, a partir de agora
-  let t=0;for(const o of pz){const n=turnosOP(o);if(t>=JANELA)break;const span=Math.min(n,JANELA-t),mot=o.pausa&&o.pausa.motivo?o.pausa.motivo.toLowerCase():'sem motivo',desde=o.pausa&&o.pausa.desde?' desde '+o.pausa.desde:'';
+  let t=0;for(const o of pz){const n=turnosOP(o,t);if(t>=JANELA)break;const span=Math.min(n,JANELA-t),mot=o.pausa&&o.pausa.motivo?o.pausa.motivo.toLowerCase():'sem motivo',desde=o.pausa&&o.pausa.desde?' desde '+o.pausa.desde:'';
    h+=`<button type="button" class="tl-b pau" data-sit="${esc(o.num)}" style="grid-row:${row+1};grid-column:${t+2}/span ${span};--r:${r}" title="OP ${esc(o.num)}, ${esc(nomeK(o.k))}, pausada${esc(desde)}: ${esc(mot)}. Ainda precisa de ${esc(plural(n,'turno','turnos'))}. Fica fora da fila e não empurra as outras OPs. Clique para retomar ou mudar a situação." aria-label="OP ${esc(o.num)}, ${esc(nomeK(o.k))}, pausada na ${esc(m)}: ${esc(mot)}. Ainda precisa de ${esc(plural(n,'turno','turnos'))}. Retomar ou mudar a situação"><b>${span>1?'OP ':''}${esc(o.num)}</b><span>${esc(span>2?'pausada: '+mot:'pausada')}</span>${t+n>JANELA?'<i aria-hidden="true">›</i>':''}</button>`;t+=n}}
  return h+'</div>'}
 // botão da situação: clicando, muda Rodando, Na fila, Pausada e o molde
@@ -3430,7 +3452,7 @@ function cartaoMaq(m,idx){const f=filaDe(m),run=rodandoEm(m),pz=S.ops.filter(o=>
  return`<article class="maq m-${est[0]}" data-maq-card="${esc(m)}" style="--i:${idx}"><header class="maq-h"><h3><span class="maq-n">${esc(m)}</span><span class="est e-${est[0]}">${est[1]}</span></h3>`+
   `<p class="maq-f">${fatos.map(t=>`<span>${esc(t)}</span>`).join('')}${pz.length&&f.length?`<span class="wa">${esc(plural(pz.length,'pausada','pausadas'))}</span>`:''}</p></header>${corpo}</article>`}
 // término previsto se a OP entrar no fim da fila da injetora m (a mesma conta da programação)
-function fimSe(o,m){const t=filaDe(m).reduce((s,x)=>{const pl=P.R.get(x.num);return Math.max(s,pl.de+pl.n)},0),vi=esperaIdx(molde(o.k)),ini=vi!=null&&vi>t?vi:t,i=ini+turnosOP(o)-1;return{i,fim:slot(i)}}
+function fimSe(o,m){const t=filaDe(m).reduce((s,x)=>{const pl=P.R.get(x.num);return Math.max(s,pl.de+pl.n)},0),vi=esperaIdx(molde(o.k)),ini=vi!=null&&vi>t?vi:t,i=ini+turnosOP(o,ini)-1;return{i,fim:slot(i)}}
 function selMaqPrev(o){if(!PODE)return'<span class="hint">Sem injetora</span>';const pl=P.R.get(o.num);return`<select data-maq="${esc(o.num)}" aria-label="Injetora da OP ${esc(o.num)}"><option value="">Escolha a injetora</option>${MAQS.map(m=>{const f=fimSe(o,m).fim,late=pl.precisa&&entre(f.dia,pl.precisa)<0;return`<option value="${esc(m)}">${esc(m)}, termina ${slotTxt(f)}${late?', atrasa':''}${nuncaRodou(o.k,m)?' (molde nunca rodou)':''}</option>`}).join('')}</select>`}
 function blocoSemMaq(sm){return`<article class="maq m-sem" data-maq-card="sem"><header class="maq-h"><h3><span class="maq-n">Sem injetora</span><span class="est e-sem">${esc(plural(sm.length,'OP','OPs'))}</span></h3><p class="maq-f"><span>Escolha a injetora de cada OP. Ela entra no fim da fila da máquina.</span></p>${PODE?`<button type="button" class="btn sec sm" data-distribuir>${IC.board}Distribuir nas injetoras</button>`:''}</header><ul class="mq">`+
  sm.map(o=>{const pl=P.R.get(o.num),pv=PECAS[o.k].maqs.filter(m=>MAQS.includes(m)).map(m=>({m,...fimSe(o,m)})).sort((a,b)=>a.i-b.i);
@@ -3733,10 +3755,10 @@ async function sequenciar(){calcular();planejar();const mud=[];
  for(const[m,nums]of mud){if(!await rpc('pcp_op_ordem',{p_injetora:m,p_nums:nums},{semRecarregar:true}))break}
  await lerPcp();montarS();render();const atr=S.ops.filter(ativa).filter(atrasa);
  toast(`Fila refeita pela data em que cada pedido precisa da peça, sem parar o que já está rodando. ${atr.length?'Ainda atrasa: '+atr.map(o=>'OP '+o.num).join(', ')+'. Para resolver, só parando a OP da frente ou mudando de injetora.':'Nenhuma OP atrasa pedido.'}`,atr.length?'':'ok',8000)}
-async function distribuir(){calcular();planejar();const plano=[],sem=[],carga={};MAQS.forEach(m=>carga[m]=filaDe(m).reduce((s,x)=>s+turnosOP(x),0));
+async function distribuir(){calcular();planejar();const plano=[],sem=[],carga={};MAQS.forEach(m=>carga[m]=filaDe(m).reduce((s,x)=>s+turnosOP(x,s),0));
  for(const o of semMaq().sort(porPrazo)){const mesma=S.ops.find(x=>x!==o&&x.maq&&ativa(x)&&molde(x.k)===molde(o.k)),pode=(PECAS[o.k]&&PECAS[o.k].maqs||[]).filter(m=>MAQS.includes(m));
   // se o molde já está programado numa injetora, a OP vai para a mesma, depois dele; senão, para a injetora onde o molde já rodou que fica livre antes
-  const m=mesma?mesma.maq:pode.slice().sort((a,b)=>carga[a]-carga[b])[0];if(!m){sem.push(o.num);continue}carga[m]+=turnosOP(o);plano.push([o.num,m,!!mesma])}
+  const m=mesma?mesma.maq:pode.slice().sort((a,b)=>carga[a]-carga[b])[0];if(!m){sem.push(o.num);continue}carga[m]+=turnosOP(o,carga[m]);plano.push([o.num,m,!!mesma])}
  const feitas=[];for(const[num,m,mesma]of plano){if(!await rpc('pcp_op_injetora',{p_num:num,p_injetora:m},{semRecarregar:true}))break;feitas.push(`OP ${num} na ${m}${mesma?' (o molde já está lá)':''}`)}
  await lerPcp();montarS();render();
  toast((feitas.length?'Distribuídas: '+feitas.join('; ')+'.':'Nada distribuído.')+(sem.length?` Sem injetora cadastrada para o molde: ${sem.map(n=>'OP '+n).join(', ')}. Escolha a máquina à mão ou cadastre as injetoras da peça.`:''),sem.length?'':'ok',9000)}
@@ -3988,47 +4010,68 @@ async function desfazerNome(id){const i=id.indexOf('|'),o=id.slice(0,i),nome=id.
 /* ---------- 2) peças: molde, injetoras e peças por turno ---------- */
 // o valor de peças previstas por turno que mais se repete na planilha (turno inteiro se repete; turno pela metade varia)
 let SUG_DE=null,SUG=new Map();
-function sugestao(k){if(SUG_DE!==S.prod){SUG_DE=S.prod;SUG=new Map();const g=new Map();
-  for(const l of S.prod||[]){if(!(l.prevista>0))continue;let x=g.get(l.k);if(!x)g.set(l.k,x={n:{},m:{},t:0});x.t++;x.n[l.prevista]=(x.n[l.prevista]||0)+1;const q=normNome(l.maq);if(q)x.m[q]=(x.m[q]||0)+1}
-  for(const[kk,x]of g){const top=Object.entries(x.n).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0];SUG.set(kk,{turno:Number(top[0]),vezes:top[1],n:x.t,maqs:Object.entries(x.m).sort((a,b)=>b[1]-a[1]).map(y=>y[0])})}}
+// sugestão da planilha: o "Nº de peças prevista" que mais se repete, no geral e em cada turno (A, B, C)
+function sugestao(k){if(SUG_DE!==S.prod){SUG_DE=S.prod;SUG=new Map();const g=new Map(),top=o=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]||b[0]-a[0])[0];return e?{v:Number(e[0]),vezes:e[1]}:null};
+  for(const l of S.prod||[]){if(!(l.prevista>0))continue;let x=g.get(l.k);if(!x)g.set(l.k,x={n:{},m:{},t:0,por:{}});x.t++;x.n[l.prevista]=(x.n[l.prevista]||0)+1;
+   const lt=letraTurno(l.turno);if(lt){const y=x.por[lt]||(x.por[lt]={});y[l.prevista]=(y[l.prevista]||0)+1}const q=normNome(l.maq);if(q)x.m[q]=(x.m[q]||0)+1}
+  for(const[kk,x]of g){const t=top(x.n);SUG.set(kk,{turno:t.v,vezes:t.vezes,n:x.t,por:{A:top(x.por.A||{}),B:top(x.por.B||{}),C:top(x.por.C||{})},maqs:Object.entries(x.m).sort((a,b)=>b[1]-a[1]).map(y=>y[0])})}}
  return SUG.get(k)||null}
+// valor de um turno na tela: o número do turno; cadastro antigo (um número só) mostra esse número em todos os turnos
+const efetivo=(x,t)=>{const v=x.v.turnos?x.v.turnos[t]:null;return v!=null?v:x.v.turno>0?x.v.turno:null};
+const sugTurno=(x,t)=>x.sug?(x.sug.por[t]?x.sug.por[t].v:x.sug.turno):null;
+const listaTurnos=()=>TURNOS.length>1?'turnos '+TURNOS.slice(0,-1).join(', ')+' e '+TURNOS[TURNOS.length-1]:'turno '+TURNOS[0];
+// o banco guarda as peças por turno? (o 03_turnos.sql cria pcp_cadastro_versao). null = ainda não sei
+let bancoTurnos=null,bancoTurnosPerguntando=false;
+async function conferirBancoTurnos(){if(bancoTurnos!==null||bancoTurnosPerguntando||!PODE)return;bancoTurnosPerguntando=true;
+ try{const{data,error}=await NV.sb.rpc('pcp_cadastro_versao');if(!error)bancoTurnos=Number(data)>=2;else if(/could not find the function|PGRST202|does not exist/i.test((error.message||'')+' '+(error.code||'')))bancoTurnos=false}
+ catch(e){/* sem rede: pergunta de novo na próxima vez; o Salvar confere a resposta do banco */}
+ finally{bancoTurnosPerguntando=false}if(bancoTurnos===false&&abaCad==='pecas')renderCad()}
 const injCad=()=>{const c=RAW.pcp.config||{};return(c.injetoras&&c.injetoras.length?c.injetoras:MAQS).map(normNome)};
 function linhasPecas(){const cad=new Map(RAW.pcp.cadastro.map(c=>[normNome(c.peca)+'|'+normNome(c.mp),c])),us=new Set(pecasUsadas());
  // peças cadastradas, com pedido ou OP, com saldo na embalagem ou produzidas na planilha nos últimos dias
  return[...new Set([...cad.keys(),...us,...Object.keys(S.est),...(S.prod||[]).map(l=>l.k)])].sort(porNum).map(k=>{const c=cad.get(k)||null,
-  base={molde:c?normNome(c.molde):'',turno:c?Number(c.pecas_turno)||0:0,maqs:c?(c.injetoras||[]).map(normNome):[],ativo:c?c.ativo!==false:true},v=Object.assign({},base,rascPeca[k]||{});
+  base={molde:c?normNome(c.molde):'',turno:c?Number(c.pecas_turno)||0:0,turnos:{A:c?numOuNulo(c.pecas_turno_a):null,B:c?numOuNulo(c.pecas_turno_b):null,C:c?numOuNulo(c.pecas_turno_c):null},maqs:c?(c.injetoras||[]).map(normNome):[],ativo:c?c.ativo!==false:true},v=Object.assign({},base,rascPeca[k]||{});
   return{k,c,base,v,usada:us.has(k),falta:us.has(k)&&!(c&&c.ativo!==false&&Number(c.pecas_turno)>0),sug:sugestao(k)}})}
-function cadPecas(){const L=linhasPecas(),nF=L.filter(x=>x.falta).length,nC=L.filter(x=>x.c).length;
+function cadPecas(){const L=linhasPecas(),nF=L.filter(x=>x.falta).length,nC=L.filter(x=>x.c).length;conferirBancoTurnos();
  if(!filtroPeca)filtroPeca=nF?'falta':'todas';
  const V=L.filter(x=>filtroPeca==='falta'?x.falta:filtroPeca==='cad'?!!x.c:true),inj=injCad();
  const linha=x=>{const peca=x.k.split('|')[0],maqs=[...new Set([...inj,...x.v.maqs])],ed=PODE;
   const injH=maqs.length?maqs.map(m=>ed?`<label class="chk"><input type="checkbox" data-pc-maq="${esc(x.k)}" value="${esc(m)}"${x.v.maqs.includes(m)?' checked':''}>${esc(m)}</label>`:x.v.maqs.includes(m)?`<span class="tag">${esc(m)}</span>`:'').join(''):'<span class="hint">cadastre as injetoras primeiro</span>';
   return`<tr data-pc-linha="${esc(x.k)}"${rascPeca[x.k]?' class="sujo"':''}><td><b>${esc(nomeK(x.k))}</b><small class="hint${x.falta?' er':''}">${x.falta?'tem pedido ou OP e está sem capacidade':x.usada?'com pedido ou OP aberta':'sem pedido agora'}${cxDe(x.k)?'':', sem peças por caixa na embalagem'}</small></td>`+
    `<td>${ed?`<input class="in-m" data-pc-molde="${esc(x.k)}" value="${esc(x.v.molde)}" placeholder="${esc(peca)}" aria-label="Molde de ${esc(nomeK(x.k))}" autocomplete="off">`:esc(x.v.molde||peca)}</td>`+
-   `<td>${ed?`<input class="in-n" type="number" min="1" step="1" inputmode="numeric" data-pc-turno="${esc(x.k)}" value="${x.v.turno||''}" placeholder="${x.sug?esc(String(x.sug.turno)):''}" aria-label="Peças por turno de ${esc(nomeK(x.k))}">`:x.v.turno?fmt(x.v.turno):'—'}</td>`+
+   `<td><div class="pc-tur">${TURNOS.map(t=>{const val=efetivo(x,t),sg=sugTurno(x,t);return ed?`<label class="pc-t"><span aria-hidden="true">${t}</span><input class="in-n" type="number" min="0" step="1" inputmode="numeric" data-pc-turno="${esc(x.k)}" data-t="${t}" value="${val==null?'':val}" placeholder="${sg?esc(String(sg)):''}" aria-label="Peças por turno de ${esc(nomeK(x.k))} no turno ${t}"></label>`:`<span class="pc-t"><span>${t}</span>${val==null?'—':fmt(val)}</span>`}).join('')}</div></td>`+
    `<td><div class="pc-inj">${injH}</div></td>`+
-   `<td>${x.sug?`<b>${fmt(x.sug.turno)}</b> pç por turno<small class="hint">aparece em ${x.sug.vezes} de ${plural(x.sug.n,'lançamento','lançamentos')}${x.sug.maqs.length?'; rodou na '+esc(x.sug.maqs.join(', ')):''}</small>`:'<span class="hint">sem lançamento recente</span>'}</td>`+
+   `<td>${x.sug?`<div class="pc-sug">${TURNOS.map(t=>{const sg=x.sug.por[t];return`<span><small>${t}</small>${sg?`<b>${fmt(sg.v)}</b>`:'<i title="sem lançamento neste turno">—</i>'}</span>`}).join('')}<small>pç por turno</small></div><small class="hint">o que mais se repete em ${plural(x.sug.n,'lançamento','lançamentos')}${x.sug.maqs.length?'; rodou na '+esc(x.sug.maqs.join(', ')):''}</small>`:'<span class="hint">sem lançamento recente</span>'}</td>`+
    `<td class="c">${x.c?(ed?`<input type="checkbox" data-pc-ativo="${esc(x.k)}"${x.v.ativo?' checked':''} aria-label="${esc(nomeK(x.k))} ativa">`:x.v.ativo?'sim':'não'):'<span class="hint">nova</span>'}</td></tr>`};
- return`<p class="nota-v">A previsão de término de cada OP usa as peças por turno daqui, com a eficiência do cadastro. O molde junta peças que usam a mesma ferramenta: um molde só roda em uma injetora por vez. Sem molde, vale o código da peça.</p>`+
+ return(bancoTurnos===false?`<p class="nota-v er" role="alert"><b>O banco ainda não guarda as peças por turno.</b> Rode o arquivo 03_turnos.sql no Supabase (SQL Editor › New query › colar › Run) e clique em Atualizar. Até lá, o Salvar fica travado para não perder os números.</p>`:'')+
+ `<p class="nota-v">Cada turno faz o seu número: a previsão de término de cada OP anda turno a turno com as peças por turno daqui (${listaTurnos()}), vezes a eficiência do cadastro. 0 quer dizer que a peça não roda naquele turno. O molde junta peças que usam a mesma ferramenta: um molde só roda em uma injetora por vez. Sem molde, vale o código da peça.</p>`+
   chips([['falta','Sem capacidade',nF],['cad','Cadastradas',nC],['todas','Todas',L.length]],filtroPeca,'fpc')+
   `<div class="tbl"><table class="t-pecas"><thead><tr><th>Peça e MP</th><th>Molde</th><th>Peças por turno</th><th>Injetoras onde roda</th><th>Na planilha</th><th class="c">Ativa</th></tr></thead><tbody>`+
   (V.map(linha).join('')||`<tr><td colspan="6" class="empty">${filtroPeca==='falta'?'Todas as peças com pedido ou OP têm capacidade.':'Nenhuma peça neste filtro.'}</td></tr>`)+`</tbody></table></div>`+
   (PODE?`<div class="cad-barra" id="pcBarra">${barraPecas()}</div>`:'')}
-function barraPecas(){const n=Object.keys(rascPeca).length,temSug=linhasPecas().some(x=>x.sug&&!(x.v.turno>0));
- return`<button type="button" class="btn sec sm" data-pc-preencher${temSug?'':' disabled'} title="Preenche só o que está em branco, com o valor que mais aparece na planilha">${IC.sync}Preencher pela planilha</button><span class="cad-n" aria-live="polite">${n?esc(plural(n,'peça alterada','peças alteradas'))+', ainda não salvas':'Nada alterado'}</span><button type="button" class="btn ghost sm" data-pc-descartar${n?'':' disabled'}>Descartar</button><button type="button" class="btn sm" data-pc-salvar${n?'':' disabled'}>${IC.save}Salvar</button>`}
+function barraPecas(){const n=Object.keys(rascPeca).length,temSug=linhasPecas().some(x=>x.sug&&TURNOS.some(t=>efetivo(x,t)==null)),trava=bancoTurnos===false;
+ return`<button type="button" class="btn sec sm" data-pc-preencher${temSug?'':' disabled'} title="Preenche só o que está em branco, com o valor que mais aparece na planilha">${IC.sync}Preencher pela planilha</button><span class="cad-n" aria-live="polite">${n?esc(plural(n,'peça alterada','peças alteradas'))+', ainda não salvas':'Nada alterado'}</span><button type="button" class="btn ghost sm" data-pc-descartar${n?'':' disabled'}>Descartar</button><button type="button" class="btn sm" data-pc-salvar${n&&!trava?'':' disabled'}${trava?' title="Falta rodar o 03_turnos.sql no Supabase"':''}>${IC.save}Salvar</button>`}
 function mexePeca(k,campo,valor){const x=linhasPecas().find(y=>y.k===k);if(!x)return;const d=Object.assign({},rascPeca[k]||{});d[campo]=valor;
- const v=Object.assign({},x.base,d),igual=v.molde===x.base.molde&&v.turno===x.base.turno&&v.ativo===x.base.ativo&&v.maqs.slice().sort().join()===x.base.maqs.slice().sort().join();
+ const v=Object.assign({},x.base,d),mesmosTurnos=TURNOS.every(t=>efetivo({v},t)===efetivo({v:x.base},t)),
+  igual=v.molde===x.base.molde&&mesmosTurnos&&v.ativo===x.base.ativo&&v.maqs.slice().sort().join()===x.base.maqs.slice().sort().join();
  if(igual)delete rascPeca[k];else rascPeca[k]=d;const tr=document.querySelector(`[data-pc-linha="${CSS.escape(k)}"]`);if(tr)tr.classList.toggle('sujo',!igual);if($('pcBarra'))$('pcBarra').innerHTML=barraPecas()}
 function preencherPecas(){let n=0;const inj=injCad();
- for(const x of linhasPecas()){if(!x.sug||x.v.turno>0)continue;const d=Object.assign({},rascPeca[x.k]||{},{turno:x.sug.turno});
+ for(const x of linhasPecas()){if(!x.sug||!TURNOS.some(t=>efetivo(x,t)==null))continue;const tt={};for(const t of['A','B','C'])tt[t]=efetivo(x,t);
+  for(const t of TURNOS)if(tt[t]==null)tt[t]=sugTurno(x,t);const d=Object.assign({},rascPeca[x.k]||{},{turnos:tt});
   if(!x.v.maqs.length&&x.sug.maqs.length){const m=inj.length?x.sug.maqs.filter(q=>inj.includes(q)):x.sug.maqs;if(m.length)d.maqs=m}
   rascPeca[x.k]=d;n++}
- renderCad();toast(n?`Preenchidas ${plural(n,'peça','peças')} com o valor que mais aparece na planilha. Confira antes de salvar.`:'Nada para preencher: as peças em branco não têm lançamento recente na planilha.',n?'ok':'',7000)}
+ renderCad();toast(n?`Preenchidas ${plural(n,'peça','peças')} com o número que mais aparece na planilha em cada turno. Confira antes de salvar.`:'Nada para preencher: as peças em branco não têm lançamento recente na planilha.',n?'ok':'',7000)}
 async function salvarPecas(){const L=linhasPecas().filter(x=>rascPeca[x.k]);if(!L.length)return;
- const ruim=L.filter(x=>!(x.v.turno>0));if(ruim.length){toast(`Informe as peças por turno de ${ruim.map(x=>nomeK(x.k)).join(', ')}.`,'er',8000);return}
- const p=L.map(x=>{const[peca,mp]=x.k.split('|');return{peca,mp,molde:x.v.molde||peca,injetoras:x.v.maqs,pecas_turno:Math.round(x.v.turno),ativo:x.v.ativo}});
- const r=await rpc('pcp_cadastro_salvar',{p},{semRecarregar:true});if(!r)return;rascPeca={};await recarregarPcp();
- toast(`${plural(p.length,'peça salva','peças salvas')}. A previsão de término já usa os novos números.`,'ok',6000)}
+ if(bancoTurnos===false){toast('Falta rodar o 03_turnos.sql no Supabase: o banco ainda não guarda as peças por turno.','er',8000);return}
+ const falta=L.filter(x=>TURNOS.some(t=>efetivo(x,t)==null)),zero=L.filter(x=>!falta.includes(x)&&!TURNOS.some(t=>efetivo(x,t)>0));
+ if(falta.length){toast(`Informe as peças por turno (${listaTurnos()}) de ${falta.map(x=>nomeK(x.k)).join(', ')}. Use 0 no turno em que a peça não roda.`,'er',9000);return}
+ if(zero.length){toast(`${zero.map(x=>nomeK(x.k)).join(', ')}: pelo menos um turno precisa fazer peças.`,'er',8000);return}
+ const p=L.map(x=>{const[peca,mp]=x.k.split('|'),roda=TURNOS.map(t=>efetivo(x,t)).filter(v=>v>0),o={peca,mp,molde:x.v.molde||peca,injetoras:x.v.maqs,pecas_turno:Math.round(roda.reduce((a,b)=>a+b,0)/roda.length)};
+  // turno fora de uso (ex.: 2 turnos por dia) fica com o número que já estava no banco
+  for(const t of['A','B','C']){const v=TURNOS.includes(t)?efetivo(x,t):x.base.turnos[t];o['pecas_turno_'+t.toLowerCase()]=v==null?null:Math.round(v)}o.ativo=x.v.ativo;return o});
+ const r=await rpc('pcp_cadastro_salvar',{p},{semRecarregar:true});if(!r)return;rascPeca={};
+ if(!r.turnos){bancoTurnos=false;await recarregarPcp();toast('O banco gravou só o número geral de cada peça: falta rodar o 03_turnos.sql no Supabase. Rode e salve de novo.','er',10000);return}
+ await recarregarPcp();toast(`${plural(p.length,'peça salva','peças salvas')}. A previsão de término já usa os novos números.`,'ok',6000)}
 
 /* ---------- 3) injetoras e turnos ---------- */
 function cfgBase(){const c=RAW.pcp.config||{},T=Array.isArray(c.turnos)?c.turnos:[],ini=t=>{const x=T.find(y=>y&&y.t===t);return x&&x.ini||{A:'06:00',B:'14:00',C:'22:00'}[t]};
@@ -4115,7 +4158,8 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.matches('[data-cfg-ini]')){mexeCfg(v=>{v.ini[t.dataset.cfgIni]=t.value});barraCfg()}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.matches('[data-pc-molde]')){mexePeca(t.dataset.pcMolde,'molde',normNome(t.value));return}
- if(t.matches('[data-pc-turno]')){const n=parseInt(t.value,10);mexePeca(t.dataset.pcTurno,'turno',n>0?n:0);return}
+ if(t.matches('[data-pc-turno]')){const k=t.dataset.pcTurno,x=linhasPecas().find(y=>y.k===k);if(!x)return;const n=parseInt(t.value,10),tt={};
+  for(const l of['A','B','C'])tt[l]=efetivo(x,l);tt[t.dataset.t]=t.value.trim()===''||!(n>=0)?null:n;mexePeca(k,'turnos',tt);return}
  if(t.matches('[data-cfg-ini]')){mexeCfg(v=>{v.ini[t.dataset.cfgIni]=t.value});barraCfg();return}
  if(t.id==='cfgEf'){const n=parseInt(t.value,10);mexeCfg(v=>{v.ef=isNaN(n)?0:n});barraCfg();return}
  if(t.id==='cfgDias'){const n=parseInt(t.value,10);mexeCfg(v=>{v.dias=isNaN(n)?-1:n});const u=t.parentNode.querySelector('i');if(u)u.textContent=n===1?'dia':'dias';barraCfg()}});
