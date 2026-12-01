@@ -485,6 +485,21 @@ details.raw pre{margin:8px 0 0;max-height:200px;overflow:auto;white-space:pre-wr
 .c-itens{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px;font-size:13.5px;line-height:1.35}
 .c-itens .hl{background:var(--hl-bg);color:var(--hl-fg);border-radius:6px;padding:2px 6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .c-itens li.feito{color:var(--mut);text-decoration:line-through}
+/* sobra do faturamento parcial (0 ou 1 pç): guardada abaixo dos itens; o botão abre e fecha sem abrir o pedido */
+.c-sobras[hidden],.col-sobras[hidden],#ob tr[hidden]{display:none}
+.c-itens li.sobra{color:var(--mut)}
+.c-mais,.ob-sobras-bt{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:28px;margin:-2px 0 0;padding:2px 8px 2px 4px;border:0;border-radius:8px;background:transparent;color:var(--mut);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:color .15s,background-color .15s}
+.c-mais::before,.ob-sobras-bt::before,.col-sobras-bt::before{content:'';width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.c-mais[aria-expanded=true]::before,.ob-sobras-bt[aria-expanded=true]::before,.col-sobras-bt[aria-expanded=true]::before{transform:translateY(1px) rotate(-135deg)}
+.c-mais:hover,.ob-sobras-bt:hover{color:var(--accent-text);background:var(--accent-tint)}
+.c-mais:focus-visible,.ob-sobras-bt:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.c-sobras{margin-top:-4px}
+.col-sobras{display:grid;gap:10px}
+.col-sobras-bt{font-size:13px}
+.col-sobras-bt::before{flex:none;margin:0 3px 0 2px}
+.ob-sobras td{padding-top:10px;padding-bottom:10px}
+#ob tr.ob-sobra td{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.c-mais::before,.ob-sobras-bt::before,.col-sobras-bt::before{transition:none}}
 .vazio{display:grid;justify-items:start;gap:12px;flex:1;padding:26px 22px;border:1.5px dashed var(--bds);border-radius:var(--r-painel);color:var(--mut);background:var(--card)}
 
 /* cotação */
@@ -2062,10 +2077,16 @@ function omMapa(pv,cli,tr,extra){pv=pv||{};extra=extra||{};const c=pv.cabecalho|
   volumes:omN(fr.quantidade_volumes)>0?omQt(fr.quantidade_volumes):'',peso:omKg(fr.peso_bruto),pesoL:omKg(fr.peso_liquido),
   transp:String((tr&&(tr.razao_social||tr.nome_fantasia))||'').trim(),infCpl:inf,
   itens:det.map(d=>{const p=d.produto||{},q=omN(p.quantidade),u=omN(p.valor_unitario),t=omN(p.valor_total);return[String(p.descricao||'').trim(),omQt(q),omUn(u),omMo(isFinite(t)?t:q*u)].join(';')}).join('\n')}}
+// Faturamento parcial: o pedido de origem fica com 0 ou 1 pç nos itens já faturados (pedido do Thiago em 01/12/2026).
+// Item com até 1 pç é sobra, não pedido: o cartão guarda atrás de "Ver itens de faturamento parcial".
+// A mesma regra está em ehSobraParcial (oficial/src/dados.js), que tira a sobra da conta do PCP.
+const OM_SOBRA_MAX=1;
+function omSobra(d){const q=Math.round(omN(d&&d.produto&&d.produto.quantidade)||0);return!(q>OM_SOBRA_MAX)}
 function omResumo(pv){pv=pv||{};const c=pv.cabecalho||{},det=Array.isArray(pv.det)?pv.det:[],T=pv.total_pedido||{},ic=pv.infoCadastro||{},ia=pv.informacoes_adicionais||{};
- const vt=omN(omPega(T,['valor_total_pedido']));let q=0;det.forEach(d=>{const x=omN(d.produto&&d.produto.quantidade);if(isFinite(x))q+=x});
+ const vt=omN(omPega(T,['valor_total_pedido']));let q=0,qr=0,sob=0;det.forEach(d=>{const x=omN(d.produto&&d.produto.quantidade),s=omSobra(d);if(s)sob++;if(isFinite(x)){q+=x;if(!s)qr+=x}});
  return{cod:c.codigo_pedido,num:String(c.numero_pedido??''),cli:c.codigo_cliente,prev:omData(c.data_previsao),etapa:String(c.etapa??''),
-  valor:isFinite(vt)?vt:omSoma(det,d=>d.produto&&d.produto.valor_total),itens:det.length,qtd:q,fat:ic.faturado==='S',canc:ic.cancelado==='S',pcli:String(ia.numero_pedido_cliente||'').trim()}}
+  valor:isFinite(vt)?vt:omSoma(det,d=>d.produto&&d.produto.valor_total),itens:det.length,qtd:q,sobras:sob,qtdReal:qr,soSobras:det.length>0&&sob===det.length,
+  fat:ic.faturado==='S',canc:ic.cancelado==='S',pcli:String(ia.numero_pedido_cliente||'').trim()}}
 // etapas em aberto da Omie: 01 a 59 (00 é orçamento; 60 em diante, faturado). Sem a lista de etapas da Omie, as de sempre.
 const OM_ABERTAS=['10','20','30','40','50'];
 function omEtapasAbertas(et){const c=Object.keys(et||{}).filter(k=>/^\d+$/.test(k)&&+k>0&&+k<60).sort();return c.length?c:OM_ABERTAS.slice()}
@@ -2099,7 +2120,7 @@ function omCxTxt(pc,pcCx){pc=omN(pc);if(!isFinite(pc))pc=0;pcCx=omN(pcCx);
 function omBase(p,f){const c=String(p&&p.codigo||'').trim();return c&&(f.peca(c)||{}).cod?c:String(p&&p.descricao||'').trim()}
 function omItensCartao(pv,f){return(Array.isArray(pv&&pv.det)?pv.det:[]).map(d=>{const p=d&&d.produto||{},ds=String(p.descricao||'').trim(),base=omBase(p,f),pz=f.peca(base)||{},pcCx=omN(f.pcCx(base)),mp=pz.mp||'';
  const cod=pz.cod||String(p.codigo||'').trim()||ds,txt=omCxTxt(p.quantidade,pcCx)+' '+cod+(mp&&!cod.toUpperCase().includes(mp)?' '+mp:'');
- return{txt,cod,mp,semCx:!(pcCx>0)}})}
+ return{txt,cod,mp,semCx:!(pcCx>0),sobra:omSobra(d)}})}
 // L = [{p, r}] com r = omResumo(p); nome(etapa) → nome da etapa na Omie
 function omQuadro(L,nome){const col={},fechada=k=>k=='canc'||(+k||0)>=60;
  // orçamento (00) fica na primeira coluna, como "Pedido de Venda + Orçamento" no kanban da Omie
@@ -2736,7 +2757,7 @@ function omTag(r){return r.canc?'<span class="tag er">Cancelado</span>':r.fat||r
 function omR(){if(!$('ob'))return;const u=omUi(),sel=$('oe'),cur=sel.value||u.e,ets=[...new Set(OM.ped.map(p=>String((p.cabecalho||{}).etapa||'')).filter(Boolean))].sort();
  sel.innerHTML=[['ab','Em aberto'],['50','Prontos para faturar ('+omEtNome('50')+')'],['todos','Pedidos e orçamentos']].concat(ets.map(c=>[c,omEtNome(c)])).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');sel.value=[...sel.options].some(o=>o.value==cur)?cur:'ab';
  if(sel.value!=u.e)sv('vn_omie_ui',Object.assign(u,{e:sel.value}));
- const L=omLinhas(),A=OM.ped.map(omResumo).filter(r=>!r.fat&&!r.canc&&r.etapa!='60'&&r.etapa!='00'),hj=hoje();
+ const L=omLinhas(),A=OM.ped.map(omResumo).filter(r=>!r.fat&&!r.canc&&r.etapa!='60'&&r.etapa!='00'&&!r.soSobras),hj=hoje();
  $('omk').innerHTML=[['Pedidos em aberto',A.length],['Prontos para faturar',A.filter(r=>r.etapa=='50').length],['Previsão vencida',A.filter(r=>r.prev&&r.prev<hj).length],['Valor em aberto',brl(A.reduce((s,r)=>s+(r.valor||0),0))]].map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('');
  $('oinfo').innerHTML=OM.pag?`<span class="lines"><i></i><i></i><i></i></span> ${esc(OM.pag)}`:OM.erro?`<span class="note er">${IC.er}<span>${esc(OM.erro)}</span></span>`:OM.t?`${plural(L.length,'pedido','pedidos')} na lista: pedidos de venda e orçamentos em aberto, de qualquer data. Atualizado às ${new Date(OM.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}.`:'';
  const v=u.v=='lista'?'lista':'quadro';$('oquadro').classList.toggle('hide',v!='quadro');$('olista').classList.toggle('hide',v!='lista');
@@ -2744,8 +2765,10 @@ function omR(){if(!$('ob'))return;const u=omUi(),sel=$('oe'),cur=sel.value||u.e,
  const vazio=OM.carregando?'Carregando…':OM.erro?'Não foi possível carregar os pedidos.':OM.t?(OM.ped.length?'Nenhum pedido com esses filtros.':'Nenhum pedido de venda no período.'):'';
  if(v=='quadro'){omQuadroR(L,vazio);$('ob').innerHTML='';return}
  $('oqnota').classList.add('hide');$('oquadro').innerHTML='';
- $('ob').innerHTML=L.map(({r,late})=>{const nm=omNomeCli(r.cli),c=omCli[r.cli];return`<tr${OMC&&OMC.cod==r.cod?' class="sel"':''}><td class="${late?'late':''}">${r.prev?fmt(r.prev):'—'}${late?'<small>previsão vencida</small>':''}</td><td><b>${esc(r.num)}</b>${r.pcli?`<small class="hint">Cliente: ${esc(r.pcli)}</small>`:''}</td><td>${nm?esc(nm):`<span class="hint">Cliente ${esc(r.cli)}</span>`}${c&&c.estado?`<small class="hint">${esc(omCidade(c.cidade))} - ${esc(c.estado)}</small>`:''}</td><td>${omTag(r)}</td><td class="r">${r.itens}<small class="hint">${r.qtd.toLocaleString('pt-BR')} pç</small></td><td class="r">${brl(r.valor)}</td><td class="acts"><button class="btn ghost sm" onclick="omAbrir(${Number(r.cod)})">Abrir</button>${r.fat||r.canc?'':`<button class="btn sec sm" onclick="omConferir(${Number(r.cod)})">Conferir</button>`}</td></tr>`}).join('')
-  ||`<tr><td colspan="7" class="empty">${vazio}</td></tr>`}
+ const V=L.filter(x=>!x.r.soSobras),S=L.filter(x=>x.r.soSobras),ab=!!(OM.aberto&&OM.aberto.lista);
+ const linha=({r,late},sob)=>{const nm=omNomeCli(r.cli),c=omCli[r.cli];return`<tr class="${[OMC&&OMC.cod==r.cod?'sel':'',sob?'ob-sobra':''].join(' ').trim()}"${sob?` id="obs-${Number(r.cod)}" data-grupo="obs"${ab?'':' hidden'}`:''}><td class="${late?'late':''}">${r.prev?fmt(r.prev):'—'}${late?'<small>previsão vencida</small>':''}</td><td><b>${esc(r.num)}</b>${r.pcli?`<small class="hint">Cliente: ${esc(r.pcli)}</small>`:''}</td><td>${nm?esc(nm):`<span class="hint">Cliente ${esc(r.cli)}</span>`}${c&&c.estado?`<small class="hint">${esc(omCidade(c.cidade))} - ${esc(c.estado)}</small>`:''}</td><td>${omTag(r)}</td><td class="r">${sob?r.itens:r.itens-r.sobras}<small class="hint">${(sob?r.qtd:r.qtdReal).toLocaleString('pt-BR')} pç</small>${r.sobras&&!sob?`<small class="hint">e ${r.sobras} de faturamento parcial</small>`:''}</td><td class="r">${brl(r.valor)}</td><td class="acts"><button class="btn ghost sm" onclick="omAbrir(${Number(r.cod)})">Abrir</button>${r.fat||r.canc?'':`<button class="btn sec sm" onclick="omConferir(${Number(r.cod)})">Conferir</button>`}</td></tr>`};
+ $('ob').innerHTML=(V.map(x=>linha(x)).join('')||(S.length?'':`<tr><td colspan="7" class="empty">${vazio}</td></tr>`))+
+  (S.length?`<tr class="ob-sobras"><td colspan="7"><button type="button" class="ob-sobras-bt" data-n="${S.length}" aria-expanded="${ab}" aria-controls="${S.map(x=>'obs-'+Number(x.r.cod)).join(' ')}" onclick="omAbreFecha(this,'obs','lista',omSobrasColTxt)">${esc(omSobrasColTxt(S.length,ab))}</button></td></tr>${S.map(x=>linha(x,true)).join('')}`:'')}
 function omModo(v){sv('vn_omie_ui',Object.assign(omUi(),{v:v=='lista'?'lista':'quadro'}));omR()}
 
 /* ---------- quadro: cartões por etapa, no visual do Pedidos Vitalbor ---------- */
@@ -2753,11 +2776,26 @@ function omModo(v){sv('vn_omie_ui',Object.assign(omUi(),{v:v=='lista'?'lista':'q
 // Previsão, valor, etapa e transportadora ficam no pedido aberto e na lista.
 const OM_F={peca:d=>{const k=kind(d);return{cod:k.t&&k.z?k.t+'-'+k.z:'',mp:k.m}},pcCx:d=>{const r=cxFind(d);return r?inum(r.q)||0:0}},OM_LIM=30;
 const omPill=(t,cor,n)=>`<span class="pill p-${cor}">${esc(t)}</span>${n==null?'':`<span class="n">${n}</span>`}`;
-function omCartao({p,r}){const its=omItensCartao(p,OM_F),nm=omNomeCli(r.cli),fe=r.fat||r.canc||(+r.etapa||0)>=60,cod=Number(r.cod);
- return{semCx:fe?0:its.filter(i=>i.semCx).length,html:`<article class="cartao${OMC&&OMC.cod==r.cod?' em-uso':''}" data-cod="${cod}" onclick="omAbrir(${cod})"><h3><button type="button" class="c-abrir" aria-label="Abrir o pedido ${esc(r.num)} de ${esc(nm||'cliente '+r.cli)}">${nm?esc(nm):`<span class="c-sem">Cliente ${esc(r.cli)}</span>`}</button></h3><div class="c-meta"><span class="c-num">${esc(r.num)}</span>${r.etapa==='00'?'<span class="pill mini p-cinza semdot">Orçamento</span>':''}${OMC&&OMC.cod==r.cod?'<span class="pill mini p-laranja semdot">na conferência</span>':''}</div><ul class="c-itens">${its.map(i=>`<li${fe?' class="feito"':''}><span${fe?'':' class="hl"'}>${esc(i.txt)}</span></li>`).join('')||'<li class="feito">Sem itens</li>'}</ul></article>`}}
+// Sobra do faturamento parcial (item com 0 ou 1 pç, ver omSobra): fica guardada logo abaixo dos itens, num botão que abre e fecha.
+// Pedido que só tem sobra vai para o fim da coluna, também recolhido. O que está aberto continua aberto quando a lista se atualiza.
+const omSobrasTxt=(n,ab)=>ab?'Esconder itens de faturamento parcial':'Ver '+plural(n,'item','itens')+' de faturamento parcial';
+const omSobrasColTxt=(n,ab)=>ab?'Esconder pedidos só com faturamento parcial':'Ver '+plural(n,'pedido','pedidos')+' só com faturamento parcial';
+function omAbreFecha(bt,alvo,chave,txt){OM.aberto=OM.aberto||{};const ab=!OM.aberto[chave];OM.aberto[chave]=ab;
+ document.querySelectorAll('#'+alvo+',[data-grupo="'+alvo+'"]').forEach(el=>{el.hidden=!ab});
+ bt.setAttribute('aria-expanded',String(ab));bt.textContent=txt(+bt.dataset.n,ab)}
+function omCartao({p,r},soSobras){const its=omItensCartao(p,OM_F),nm=omNomeCli(r.cli),fe=r.fat||r.canc||(+r.etapa||0)>=60,cod=Number(r.cod);
+ // pedido só com sobras: já está no bloco recolhido da coluna, então os itens aparecem direto
+ const reais=soSobras?its:its.filter(i=>!i.sobra),sob=soSobras?[]:its.filter(i=>i.sobra),ab=!!(OM.aberto&&OM.aberto['c'+cod]);
+ const li=(i,sobra)=>`<li${fe?' class="feito"':sobra?' class="sobra"':''}><span${fe||sobra?'':' class="hl"'}>${esc(i.txt)}</span></li>`;
+ return{semCx:fe||soSobras?0:reais.filter(i=>i.semCx).length,html:`<article class="cartao${OMC&&OMC.cod==r.cod?' em-uso':''}" data-cod="${cod}" onclick="omAbrir(${cod})"><h3><button type="button" class="c-abrir" aria-label="Abrir o pedido ${esc(r.num)} de ${esc(nm||'cliente '+r.cli)}">${nm?esc(nm):`<span class="c-sem">Cliente ${esc(r.cli)}</span>`}</button></h3><div class="c-meta"><span class="c-num">${esc(r.num)}</span>${r.etapa==='00'?'<span class="pill mini p-cinza semdot">Orçamento</span>':''}${OMC&&OMC.cod==r.cod?'<span class="pill mini p-laranja semdot">na conferência</span>':''}</div>`+
+  `<ul class="c-itens">${reais.map(i=>li(i,soSobras)).join('')||'<li class="feito">Sem itens</li>'}</ul>`+
+  (sob.length?`<button type="button" class="c-mais" data-n="${sob.length}" aria-expanded="${ab}" aria-controls="cs-${cod}" onclick="event.stopPropagation();omAbreFecha(this,'cs-${cod}','c${cod}',omSobrasTxt)">${esc(omSobrasTxt(sob.length,ab))}</button><ul class="c-itens c-sobras" id="cs-${cod}"${ab?'':' hidden'}>${sob.map(i=>li(i,true)).join('')}</ul>`:'')+`</article>`}}
 function omQuadroR(L,vazio){const Q=omQuadro(L,omEtNome),box=$('oquadro');let semCx=0;OM.verTodos=OM.verTodos||{};
- box.innerHTML=Q.map(c=>{const corta=c.fechada&&!OM.verTodos[c.k]&&c.L.length>OM_LIM,lista=corta?c.L.slice(0,OM_LIM):c.L,cs=lista.map(omCartao);semCx+=cs.reduce((s,x)=>s+x.semCx,0);
-  return`<section class="coluna" data-k="${esc(c.k)}" data-cor="${c.cor}" aria-label="${esc(c.nome)}: ${plural(c.L.length,'pedido','pedidos')}"><header class="col-cab">${omPill(c.nome,c.cor,c.L.length)}</header>${cs.map(x=>x.html).join('')}${corta?`<button type="button" class="col-novo" onclick="OM.verTodos['${esc(c.k)}']=1;omR()">Mostrar mais ${c.L.length-OM_LIM}</button>`:''}</section>`}).join('')
+ box.innerHTML=Q.map(c=>{const V=c.L.filter(x=>!x.r.soSobras),S=c.L.filter(x=>x.r.soSobras),corta=c.fechada&&!OM.verTodos[c.k]&&V.length>OM_LIM,lista=corta?V.slice(0,OM_LIM):V,cs=lista.map(x=>omCartao(x));semCx+=cs.reduce((s,x)=>s+x.semCx,0);
+  const ab=!!(OM.aberto&&OM.aberto['k'+c.k]),id='csc-'+String(c.k).replace(/\W/g,'_');
+  // a contagem da coluna é a mesma da Omie: conta também os pedidos recolhidos no fim
+  return`<section class="coluna" data-k="${esc(c.k)}" data-cor="${c.cor}" aria-label="${esc(c.nome)}: ${plural(c.L.length,'pedido','pedidos')}"><header class="col-cab">${omPill(c.nome,c.cor,c.L.length)}</header>${cs.map(x=>x.html).join('')}${corta?`<button type="button" class="col-novo" onclick="OM.verTodos['${esc(c.k)}']=1;omR()">Mostrar mais ${V.length-OM_LIM}</button>`:''}`+
+   (S.length?`<button type="button" class="col-novo col-sobras-bt" data-n="${S.length}" aria-expanded="${ab}" aria-controls="${id}" onclick="omAbreFecha(this,'${id}','k${esc(c.k)}',omSobrasColTxt)">${esc(omSobrasColTxt(S.length,ab))}</button><div class="col-sobras" id="${id}"${ab?'':' hidden'}>${S.map(x=>omCartao(x,true).html).join('')}</div>`:'')+`</section>`}).join('')
   ||(vazio?`<div class="vazio"><p>${esc(vazio)}</p></div>`:'');
  const n=$('oqnota');n.classList.toggle('hide',!semCx);n.innerHTML=semCx?`${IC.wa}<span>${plural(semCx,'item','itens')} sem peças por caixa no cadastro ${semCx>1?'aparecem':'aparece'} em peças. <a href="#" onclick="tab(3);uiSub('cad','cx');return false">Cadastrar em Cadastros › Peças por caixa</a></span>`:''}
 
@@ -2948,16 +2986,21 @@ function juntarPedidos(a,b){const m=new Map();for(const pv of [...(a||[]),...(b|
 // orçamento/proposta na Omie = pedido de venda na etapa "00" (ajuda da Omie). Não é pedido: fica fora do PCP (pedido do Thiago em 30/11)
 function ehOrcamento(pv){return/^0+$/.test(String(((pv&&pv.cabecalho)||{}).etapa??'').trim())}
 // pedidos de venda da Omie → pedidos em aberto, com os itens ligados à peça + MP
+// Faturamento parcial: o pedido de origem fica com 0 ou 1 pç nos itens já faturados (pedido do Thiago em 01/12/2026).
+// Item com até 1 pç é sobra, não pedido: fica fora da conta do PCP. A mesma regra está em omSobra (src/omie_map.js).
+const SOBRA_PARCIAL_MAX=1;
+function ehSobraParcial(pc){return!(pc>SOBRA_PARCIAL_MAX)}
 function pedidosDaOmie(pvs,ctx){const out=[];
  for(const pv of pvs||[]){const c=pv.cabecalho||{},ic=pv.infoCadastro||{},etapa=String(c.etapa??'');
   // não é pedido em aberto: faturado, cancelado, denegado, encerrado, etapa 60 em diante ou orçamento (o PCP não fabrica orçamento).
   // O encerrado vem no cabeçalho (cabecalho.encerrado): é o pedido fechado sem faturar, como o de origem do faturamento parcial
   if(ic.faturado==='S'||ic.cancelado==='S'||ic.denegado==='S'||c.encerrado==='S'||(+etapa||0)>=60||ehOrcamento(pv))continue;
-  const itens=[],semChave=[];
+  const itens=[],semChave=[];let sobras=0;
   (Array.isArray(pv.det)?pv.det:[]).forEach((d,i)=>{const p=d&&d.produto||{},ide=d&&d.ide||{},desc=String(p.descricao||'').trim(),pc=Math.round(numBR(p.quantidade)||0);
-   if(!(pc>0))return;const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();
+   if(ehSobraParcial(pc)){sobras++;return}const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();
    if(r.k)itens.push({k:r.k,pc,fat:0,item,desc,cod});else semChave.push({desc,nome:r.nome,cod,pc,item})});
-  out.push({num:String(c.numero_pedido??''),cod:c.codigo_pedido,cliCod:c.codigo_cliente,cli:ctx.cliente?ctx.cliente(c.codigo_cliente):'',prev:dataISO(c.data_previsao),etapa,itens,semChave,fechado:false})}
+  if(sobras&&!itens.length&&!semChave.length)continue; // só sobra de faturamento parcial: nada para fabricar
+  out.push({num:String(c.numero_pedido??''),cod:c.codigo_pedido,cliCod:c.codigo_cliente,cli:ctx.cliente?ctx.cliente(c.codigo_cliente):'',prev:dataISO(c.data_previsao),etapa,itens,semChave,sobras,fechado:false})}
  return out}
 
 // OPs do banco → OPs da tela (mesmo formato do protótipo)
@@ -3620,7 +3663,8 @@ function abrir(num,manter){const p=S.peds.find(x=>x.num===num);if(!p)return;
  `<div class="tbl"><table><thead><tr><th>Peça e MP</th><th class="r">Pedido</th><th class="r">Faturado</th><th class="r">Na embalagem</th><th>Em produção</th><th class="r">Sem OP</th></tr></thead><tbody>`+
  lin.map(x=>`<tr><td><b>${esc(nomeK(x.k))}</b></td><td class="r">${esc(cxTxt(x.pc,x.k))}</td><td class="r">${x.fat?esc(cxTxt(x.fat,x.k)):'—'}</td><td class="r">${x.est?esc(cxTxt(x.est,x.k)):'—'}</td><td>${x.prod?esc(cxTxt(x.prod,x.k))+`<small class="hint">OP ${esc(x.op.num)}, ${esc(opTxt(x.op))}. <button type="button" class="lk" data-reimprimir="${esc(x.op.num)}">Reimprimir a ficha</button></small>`:'—'}</td><td class="r">${x.sem?esc(cxTxt(x.sem,x.k)):'—'}</td></tr>`).join('')+
  (p.semChave||[]).map(x=>`<tr class="sem-liga"><td><b>${esc(nomeOmie(x))}</b>${x.cod&&nomeOmie(x)!==x.desc?`<small class="hint">${esc(x.desc)}</small>`:''}<small class="hint er">sem ligação com uma peça: fica fora da conta. <button type="button" class="lk" data-ir="pcp-cad">Ligar o nome</button></small></td><td class="r">${fmt(x.pc)} pç</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td></tr>`).join('')+
- `</tbody></table></div><p class="hint como">"Na embalagem" é o que o Controle de Embalagem já tem e fica reservado para este pedido. A reserva segue a previsão: o pedido mais antigo pega primeiro.</p>`+
+ `</tbody></table></div>`+(p.sobras?`<p class="hint como">${esc(plural(p.sobras,'item','itens'))} com 0 ou 1 pç ${p.sobras>1?'são':'é'} sobra do faturamento parcial e ${p.sobras>1?'ficam':'fica'} fora da conta.</p>`:'')+
+ `<p class="hint como">"Na embalagem" é o que o Controle de Embalagem já tem e fica reservado para este pedido. A reserva segue a previsão: o pedido mais antigo pega primeiro.</p>`+
  (p.fechado?'':`<div class="rowb">${pt.F.length&&!resto?linkValidador(''):''}${pt.N.length&&PODE?`<button type="button" class="btn sec" data-gerar-op>${IC.plus}Gerar OP do que falta</button>`:''}</div>`)+`</div>`;
  if(!manter){d.classList.add('on');$('dscrim').classList.add('on')}}
 function fecharDet(){$('det').classList.remove('on');$('dscrim').classList.remove('on')}
