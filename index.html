@@ -223,6 +223,18 @@ input.n{text-align:right}
 @keyframes cmdIn{from{opacity:0;transform:translateY(-10px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:900px){.cmd{padding-top:72px}.cmd-pe{display:none}}
 
+/* barra de progresso das leituras (Pedidos na Omie e primeira leitura do PCP): o % só sobe; a linha de baixo diz o que está
+   sendo lido e quando a Omie pediu para esperar (pedido do Thiago em 01/12: "uma barra mostrando quantos % está") */
+.carga{display:grid;gap:8px;width:min(620px,100%);padding:14px 16px;border:1px solid var(--bd);border-radius:var(--r-card);background:var(--card);box-shadow:var(--sh1);color:var(--tx);font-size:14px}
+.carga-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.carga-t b{font-weight:700}
+.carga-p{font-weight:780;font-stretch:var(--w-num);font-size:24px;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--accent-text)}
+.carga-b{display:block;height:10px;border-radius:99px;background:var(--sunk2);overflow:hidden}
+.carga-b>i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .45s var(--ease)}
+.carga small{display:block;min-height:1.45em;font-size:12.5px;color:var(--mut)}
+.carga small.wa{color:var(--wa);font-weight:650}
+#oinfo .carga{margin:2px 0 6px}
+
 /* estrutura */
 .main{margin-left:var(--side);min-height:100vh;transition:margin-left .24s var(--ease)}
 .top{display:none}
@@ -510,7 +522,7 @@ details.raw pre{margin:8px 0 0;max-height:200px;overflow:auto;white-space:pre-wr
 .aviso-cx svg{width:18px;height:18px;margin-top:1px;flex:none}
 .aviso-cx a{color:inherit;font-weight:750}
 .quadro{display:flex;gap:14px;overflow-x:auto;align-items:flex-start;padding:2px 2px 12px;scroll-snap-type:x proximity}
-.coluna{flex:1 0 270px;max-width:none;display:grid;gap:10px;align-content:start;background:var(--colbg-cinza);border-radius:var(--r-painel);padding:12px;scroll-snap-align:start;min-height:120px}
+.coluna{flex:1 0 250px;max-width:370px;display:grid;gap:10px;align-content:start;background:var(--colbg-cinza);border-radius:var(--r-painel);padding:12px;scroll-snap-align:start;min-height:120px}
 .coluna[data-cor=azul]{background:var(--colbg-azul)}
 .coluna[data-cor=verde]{background:var(--colbg-verde)}
 .coluna[data-cor=vermelho]{background:var(--colbg-vermelho)}
@@ -1301,9 +1313,9 @@ body.teste :where(#pcpRaiz,#pcpCamada,#printArea) .teste-b{display:flex;align-it
 
 
 :where(#pcpRaiz,#pcpCamada,#printArea) .carregando{display:none}
-body.carregando :where(#pcpRaiz,#pcpCamada,#printArea) .carregando{display:flex;align-items:center;gap:14px;padding:28px 22px;border-radius:var(--r-card);background:var(--card);border:1px solid var(--bd);color:var(--mut)}
+body.carregando :where(#pcpRaiz,#pcpCamada,#printArea) .carregando{display:block;margin:4px 0 18px} 
 body.carregando :where(#pcpRaiz,#pcpCamada,#printArea) .kpis,body.carregando :where(#pcpRaiz,#pcpCamada,#printArea) .ctrl,body.carregando :where(#pcpRaiz,#pcpCamada,#printArea) section{display:none}
-:where(#pcpRaiz,#pcpCamada,#printArea) .carregando p{margin:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .carregando .carga{width:min(720px,100%)}
 body.ocupado:where([data-area=pcp]){cursor:progress}
 body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) .btn,body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) select,body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) .sit-b{pointer-events:none}
 
@@ -1580,7 +1592,7 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
 
   <div class="teste-b" id="testeB" role="note"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.2 3.2 7.6 7.5 9 4.3-1.4 7.5-4.8 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></svg><p><b>Endereço de teste.</b> Os pedidos, o estoque e a produção são os reais e só são lidos. OPs, filas, moldes e cadastro gravados aqui ficam no banco de verdade. O faturamento continua só no validador.</p></div>
   <div class="fontes" id="fontes" aria-live="polite"></div>
-  <div class="carregando" id="carregando"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span><p>Lendo os pedidos da Omie, o estoque da embalagem e a planilha de produção…</p></div>
+  <div class="carregando" id="carregando"></div>
 
   <div class="kpis" id="kpis"></div>
 
@@ -2115,10 +2127,20 @@ function nvVez(chave,n){const f=nvFila[chave]||(nvFila[chave]={no:0,espera:[]});
  return new Promise(ok=>{const vai=()=>{f.no++;ok(()=>{f.no--;const p=f.espera.shift();if(p)p()})};if(f.no<n)vai();else f.espera.push(vai)})}
 const nvOcupada=m=>/requisi[çc][ãa]o desse m[ée]todo sendo executada|(tentar|tente) novamente em alguns instantes/i.test(String(m||''));
 NV.omieEspera=[1200,2500,4000,6000];
-NV.omie=async(endpoint,call,param)=>{const solta=await nvVez(call,1);
- try{for(let i=0;;i++){try{return(await nvFuncao({endpoint,call,param})).dados}
-  catch(e){if(i>=NV.omieEspera.length||!nvOcupada(e.message))throw e;await new Promise(ok=>setTimeout(ok,NV.omieEspera[i]))}}}
+// registro das últimas consultas (tempo e esperas), para saber onde a leitura demora: sai no console depois de cada leitura
+NV.omieLog=[];
+NV.omie=async(endpoint,call,param)=>{const t0=performance.now(),solta=await nvVez(call,1),t1=performance.now();let i=0;
+ const reg=ok=>{NV.omieLog.push({call,etapa:param&&param.etapa,pagina:param&&(param.pagina||param.nPagina),fila:Math.round(t1-t0),ms:Math.round(performance.now()-t1),esperas:i,ok});if(NV.omieLog.length>80)NV.omieLog.shift()};
+ try{for(;;i++){try{const d=(await nvFuncao({endpoint,call,param})).dados;reg(true);return d}
+  catch(e){if(i>=NV.omieEspera.length||!nvOcupada(e.message)){reg(false);throw e}NV.omieEsperas=(NV.omieEsperas||0)+1;
+   // a Omie pediu para esperar: avisa quem estiver mostrando uma barra de progresso
+   try{window.dispatchEvent(new CustomEvent('omie-espera',{detail:{call,tentativa:i+1,de:NV.omieEspera.length,ms:NV.omieEspera[i]}}))}catch(_){}
+   await new Promise(ok=>setTimeout(ok,NV.omieEspera[i]))}}}
  finally{solta()}};
+// resumo de uma leitura no console: quantas consultas, quanto tempo cada uma e quantas vezes a Omie pediu para esperar
+NV.omieResumo=(nome,desde)=>{try{const L=NV.omieLog.slice(desde);if(!L.length)return;const s=x=>(x/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s';
+ console.info(`[Omie] ${nome}: ${L.length} consultas, ${s(L.reduce((a,x)=>a+x.ms+x.fila,0))} somando fila e resposta, ${L.reduce((a,x)=>a+x.esperas,0)} esperas pedidas pela Omie`);
+ console.table(L.map(x=>({consulta:x.call,etapa:x.etapa??'',pagina:x.pagina??'',fila:s(x.fila),resposta:s(x.ms),esperas:x.esperas,ok:x.ok?'sim':'não'})))}catch(_){}};
 NV.faturar=(codigo_pedido,historico_id)=>nvFuncao({acao:'faturar',codigo_pedido,historico_id});
 
 /* ---------- levar para a nuvem o que está só neste navegador ---------- */
@@ -2905,29 +2927,42 @@ async function omParalelo(itens,n,fn){const out=new Array(itens.length);let i=0;
 // uma vez: o padrão passou a ser o filtro do kanban da Omie (todos os pedidos; faturados dos últimos 60 dias)
 {const u=ld('vn_omie_ui',{});if(!u.f2)sv('vn_omie_ui',Object.assign(u,{e:'todos',p:'60',f2:1}))}
 // todos os pedidos em aberto e as propostas, de qualquer data (pedido do Thiago em 30/11): uma leitura por etapa, sem filtro de data
-async function omAbertosLer(){const cods=['00',...omEtapasAbertas(OM.etapas)],falhas=[];OM.pag='Carregando os pedidos em aberto…';omR();
+// barra de progresso da leitura (pedido do Thiago em 01/12): cada parte vale o mesmo (a lista de etapas, cada etapa e, quando
+// entra, a leitura dos últimos 90 dias); dentro da parte contam as páginas. O % mostrado só sobe e fica em 99 até acabar.
+function omProg(feito,total,txt){const p=Math.max(OM.prog?OM.prog.p:0,Math.min(99,Math.max(2,Math.round(feito/Math.max(total,1)*100))));OM.prog={p,txt,wa:false};omProgR()}
+function omEspera(ev){const w=ev.detail||{};if(!OM.carregando||!OM.prog)return;OM.prog={p:OM.prog.p,txt:`A Omie está ocupada com outra consulta. Tentando de novo em ${(w.ms/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} s (${w.tentativa}ª de ${w.de} tentativas)`,wa:true};omProgR()}
+function omProgR(){const el=$('oinfo');if(el&&OM.carregando&&OM.prog)el.innerHTML=omProgH()}
+const omProgH=()=>{const g=OM.prog;return`<span class="carga" role="progressbar" data-carga aria-label="Carregando os pedidos da Omie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.p}" aria-valuetext="${g.p}%: ${esc(g.txt)}"><span class="carga-t"><b>Carregando os pedidos da Omie</b><span class="carga-p">${g.p}%</span></span><span class="carga-b"><i style="width:${g.p}%"></i></span><small${g.wa?' class="wa"':''}>${esc(g.txt)}</small></span>`};
+async function omAbertosLer(etapasOk){const cods=['00',...omEtapasAbertas(OM.etapas)],falhas=[],tot=1+cods.length+(etapasOk?0:1),frac={};
+ const mostra=txt=>omProg(1+Object.values(frac).reduce((s,x)=>s+x,0),tot,txt);mostra('Lendo os pedidos em aberto');
  // uma etapa por vez (a Omie recusa a segunda consulta de pedidos ao mesmo tempo); as páginas de uma etapa vêm uma depois da outra
  const R=await omParalelo(cods,1,async e=>{const L=[];
-  try{for(let p=1,tot=1;p<=tot&&p<=15;p++){const d=await NV.omie('produtos/pedido','ListarPedidos',{pagina:p,registros_por_pagina:100,apenas_importado_api:'N',etapa:e});
-    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1}}
-  catch(x){falhas.push(omEtNome(e)+': '+x.message)}return L});
- return{L:R.flat(),falhas,cods}}
+  try{for(let p=1,tt=1;p<=tt&&p<=15;p++){mostra('Lendo '+omEtNome(e)+(tt>1?`, página ${p} de ${Math.min(tt,15)}`:''));
+    const d=await NV.omie('produtos/pedido','ListarPedidos',{pagina:p,registros_por_pagina:100,apenas_importado_api:'N',etapa:e});
+    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tt=parseInt(d.total_de_paginas)||1;frac[e]=p/Math.min(tt,15)}}
+  catch(x){falhas.push(omEtNome(e)+': '+x.message)}frac[e]=1;return L});
+ return{L:R.flat(),falhas,cods,tot}}
 // as etapas abertas vêm de qualquer data; a leitura dos últimos 90 dias só cobre etapa que não esteja na lista da Omie
-async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.erro='';const dias=90,t0=performance.now();
+async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.erro='';OM.prog=null;const dias=90,t0=performance.now(),esp0=NV.omieEsperas||0;
+ // a Omie pediu para esperar (outra consulta do mesmo tipo rodando): a barra diz, em vez de parecer travada
+ const log0=NV.omieLog?NV.omieLog.length:0;window.addEventListener('omie-espera',omEspera);
+ omProg(.15,7,'Lendo a lista de etapas da Omie');
  const de=new Date();de.setDate(de.getDate()-dias);const L=[];$('obtn').disabled=true;
- try{const etapasOk=await omEtapasCarregar(),ab=await omAbertosLer();
+ try{const etapasOk=await omEtapasCarregar(),ab=await omAbertosLer(etapasOk);
   // com as etapas da Omie, a leitura por etapa já traz todos os em aberto: a dos últimos 90 dias só trazia faturados, que a tela não mostra.
   // Sem a lista de etapas, ela volta como rede de segurança, para não perder pedido de etapa desconhecida (pedido do Thiago em 01/12: estava lento)
   // e também quando alguma etapa não veio: assim os pedidos dela dos últimos 90 dias entram (o aviso diz que entram)
-  for(let p=1,tot=1;(!etapasOk||ab.falhas.length)&&p<=tot&&p<=15;p++){OM.pag=tot>1?`Carregando página ${p} de ${Math.min(tot,15)}…`:'Carregando os pedidos da Omie…';omR();
+  for(let p=1,tot=1;(!etapasOk||ab.falhas.length)&&p<=tot&&p<=15;p++){omProg(ab.tot-1+(p-1)/Math.min(tot,15)+(etapasOk?1:0),ab.tot+(etapasOk?1:0),'Lendo os pedidos dos últimos 90 dias'+(tot>1?`, página ${p} de ${Math.min(tot,15)}`:''));
    const par={pagina:p,registros_por_pagina:100,apenas_importado_api:'N'};if(!OM.semData)par.filtrar_por_data_de=omDDMM(de);let d;
    try{d=await NV.omie('produtos/pedido','ListarPedidos',par)}catch(e){if(OM.semData||!/n[ãa]o faz parte|tag|filtrar_por_data/i.test(e.message))throw e;OM.semData=true;p--;continue}
    if(OM.semData&&d&&d.pedido_venda_produto){const lim=omDDMM(de).split('/').reverse().join('-');d.pedido_venda_produto=d.pedido_venda_produto.filter(x=>{const ic=x.infoCadastro||{},c=x.cabecalho||{};return[omData(ic.dAlt),omData(ic.dInc),omData(c.data_previsao)].some(v=>v&&v>=lim)})}
    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;if(p==15&&tot>15)OM.erro=`Mostrando os 1.500 pedidos mais recentes de ${d.total_de_registros||'muitos'}. Diminua o período para ver menos.`}
-  OM.ped=omJuntar(ab.L,L).filter(omNaCarteira);OM.t=Date.now();OM.ms=performance.now()-t0;
+  OM.ped=omJuntar(ab.L,L).filter(omNaCarteira);OM.t=Date.now();OM.ms=performance.now()-t0;OM.esperas=(NV.omieEsperas||0)-esp0;
   if(ab.falhas.length&&!OM.erro)OM.erro=`Não consegui ler ${ab.falhas.length===ab.cods.length?'os pedidos em aberto de todas as datas':'algumas etapas'} (${ab.falhas.join('; ')}). Os do período estão na lista.`}
  catch(e){OM.erro=e.message;if(e.status==401)toast(e.message,'er')}
- finally{OM.carregando=false;OM.pag='';$('obtn').disabled=false;omR();omClientes(OM.ped.map(p=>(p.cabecalho||{}).codigo_cliente))}}
+ finally{if(OM.prog){OM.prog={p:100,txt:'Pronto',wa:false};omProgR();await new Promise(ok=>setTimeout(ok,280))} // mostra os 100% antes de trocar pela lista
+  window.removeEventListener('omie-espera',omEspera);NV.omieResumo&&NV.omieResumo('Pedidos na Omie',log0);
+  OM.carregando=false;OM.prog=null;$('obtn').disabled=false;omR();omClientes(OM.ped.map(p=>(p.cabecalho||{}).codigo_cliente))}}
 function omLinhas(){const u=omUi(),q=nt($('oq').value),e=$('oe').value||u.e,hj=hoje();
  return OM.ped.map(p=>({p,r:omResumo(p)})).filter(({r})=>{if(e=='ab'&&(r.fat||r.canc||r.etapa=='60'||r.etapa=='70'||r.etapa=='00'))return false;if(e=='50'&&(r.etapa!='50'||r.fat||r.canc))return false;if(e&&!['ab','50','todos'].includes(e)&&r.etapa!=e)return false;
   return!q||nt([r.num,r.pcli,omNomeCli(r.cli),r.cod].join(' ')).includes(q)}).map(x=>Object.assign(x,{late:x.r.prev&&x.r.prev<hj&&!x.r.fat&&!x.r.canc}))
@@ -2939,10 +2974,10 @@ function omR(){if(!$('ob'))return;const u=omUi(),sel=$('oe'),cur=sel.value||u.e,
  if(sel.value!=u.e)sv('vn_omie_ui',Object.assign(u,{e:sel.value}));
  const L=omLinhas(),A=OM.ped.map(omResumo).filter(r=>!r.fat&&!r.canc&&r.etapa!='60'&&!r.soSobras),hj=hoje();
  $('omk').innerHTML=[['Pedidos em aberto',A.length],['Prontos para faturar',A.filter(r=>r.etapa=='50').length],['Previsão vencida',A.filter(r=>r.prev&&r.prev<hj).length],['Valor em aberto',brl(A.reduce((s,r)=>s+(r.valor||0),0))]].map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('');
- $('oinfo').innerHTML=OM.pag?`<span class="lines"><i></i><i></i><i></i></span> ${esc(OM.pag)}`:OM.erro?`<span class="note er">${IC.er}<span>${esc(OM.erro)}</span></span>`:OM.t?`${plural(L.length,'pedido','pedidos')} na lista: pedidos de venda e orçamentos em aberto, de qualquer data. Atualizado às ${new Date(OM.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${OM.ms?', em '+(OM.ms/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' s':''}.`:'';
+ $('oinfo').innerHTML=OM.carregando&&OM.prog?omProgH():OM.erro?`<span class="note er">${IC.er}<span>${esc(OM.erro)}</span></span>`:OM.t?`${plural(L.length,'pedido','pedidos')} na lista: pedidos de venda e orçamentos em aberto, de qualquer data. Atualizado às ${new Date(OM.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${OM.ms?', em '+(OM.ms/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' s':''}${OM.esperas?` (a Omie pediu para esperar ${OM.esperas===1?'1 vez':OM.esperas+' vezes'}, por outra consulta igual em andamento)`:''}.`:'';
  const v=u.v=='lista'?'lista':'quadro';$('oquadro').classList.toggle('hide',v!='quadro');$('olista').classList.toggle('hide',v!='lista');
  document.querySelectorAll('#omodo button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v==v)));
- const vazio=OM.carregando?'Carregando…':OM.erro?'Não foi possível carregar os pedidos.':OM.t?(OM.ped.length?'Nenhum pedido com esses filtros.':'Nenhum pedido de venda no período.'):'';
+ const vazio=OM.carregando?'':OM.erro?'Não foi possível carregar os pedidos.':OM.t?(OM.ped.length?'Nenhum pedido com esses filtros.':'Nenhum pedido de venda no período.'):'';
  if(v=='quadro'){omQuadroR(L,vazio);$('ob').innerHTML='';return}
  $('oqnota').classList.add('hide');$('oquadro').innerHTML='';
  const V=L.filter(x=>!x.r.soSobras),S=L.filter(x=>x.r.soSobras),ab=!!(OM.aberto&&OM.aberto.lista);
@@ -3162,9 +3197,9 @@ const numBR=v=>{if(typeof v=='number')return v;const s=String(v??'').trim();retu
 const ETAPAS_ABERTAS=['10','20','30','40','50'];
 function etapasVistas(pvs){const s=new Set();for(const pv of pvs||[]){const e=String(((pv&&pv.cabecalho)||{}).etapa??'').trim();if(/^\d+$/.test(e)&&+e>0&&+e<60)s.add(e)}return[...s].sort()}
 // etapas em aberto (01 a 59) da lista de etapas da Omie (ListarEtapasFaturamento); o código da operação não conta
-function etapasDaLista(j){const s=new Set(),walk=o=>{if(!o||typeof o!='object')return;if(Array.isArray(o)){o.forEach(walk);return}
+function etapasDaLista(j,nomes){const s=new Set(),walk=o=>{if(!o||typeof o!='object')return;if(Array.isArray(o)){o.forEach(walk);return}
   const cod=o.cCodigo??o.codigo??o.cEtapa??o.cCodEtapa,ds=o.cDescricao||o.descricao||o.cDescEtapa||o.cDescrPadrao||o.descricao_padrao;
-  if(cod!=null&&ds&&!Array.isArray(o.etapas)){const k=String(cod).trim();if(/^\d+$/.test(k)&&+k>0&&+k<60)s.add(k.padStart(2,'0'))}
+  if(cod!=null&&ds&&!Array.isArray(o.etapas)){const k=String(cod).trim();if(/^\d+$/.test(k)&&+k>0&&+k<60){s.add(k.padStart(2,'0'));if(nomes)nomes[k.padStart(2,'0')]=String(ds).trim()}}
   for(const v of Object.values(o))if(v&&typeof v=='object')walk(v)};walk(j);return[...s].sort()}
 // roda as tarefas com no máximo n ao mesmo tempo e devolve os resultados na ordem (o ListarPedidos da Omie só aceita uma por vez)
 async function emParalelo(itens,n,fn){const out=new Array(itens.length);let i=0;const w=async()=>{while(i<itens.length){const j=i++;out[j]=await fn(itens[j],j)}};
@@ -3287,23 +3322,26 @@ let omSemData=false;
 async function lerOmie(){FONTE.omie.erro='';FONTE.omie.aviso='';const t0=performance.now(),de=new Date();de.setDate(de.getDate()-35);let n=0;
  const om=(endpoint,call,param)=>{n++;return NV.omie(endpoint,call,param)};
  try{FONTE.omie.msg='etapas';fontesBarra();let lista=[];
-  try{lista=etapasDaLista(await om('produtos/etapafat','ListarEtapasFaturamento',{pagina:1,registros_por_pagina:100}))}catch{/* sem a lista: etapas de sempre */}
+  const nomes={'00':'Orçamento','50':'Faturar'},nome=e=>nomes[e]||'etapa '+e;let partes=2,feitas=0,pag=0;
+  const prog=txt=>cargaProg('omie',(feitas+pag)/partes,txt),fez=()=>{feitas++;pag=0};prog('lista de etapas');
+  try{lista=etapasDaLista(await om('produtos/etapafat','ListarEtapasFaturamento',{pagina:1,registros_por_pagina:100}),nomes)}catch{/* sem a lista: etapas de sempre */}
+  fez();
   const falhas=[];
   // faturados dos últimos 35 dias (Faturar › Faturado); também mostra etapa em aberto que não esteja na lista
-  const periodo=async()=>{const L=[];for(let p=1,tot=1;p<=tot&&p<=15;p++){const par={pagina:p,registros_por_pagina:100,apenas_importado_api:'N'};if(!omSemData)par.filtrar_por_data_de=ddmm(de);let d;
+  const periodo=async()=>{const L=[];for(let p=1,tot=1;p<=tot&&p<=15;p++){prog('últimos 35 dias'+(tot>1?`, página ${p} de ${Math.min(tot,15)}`:''));const par={pagina:p,registros_por_pagina:100,apenas_importado_api:'N'};if(!omSemData)par.filtrar_por_data_de=ddmm(de);let d;
     try{d=await om('produtos/pedido','ListarPedidos',par)}catch(e){if(omSemData||!/n[ãa]o faz parte|tag|filtrar_por_data/i.test(e.message))throw e;omSemData=true;p--;continue}
-    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;
-    if(p==15&&tot>15)FONTE.omie.aviso='Lidos os 1.500 pedidos mais recentes. Pedidos mais antigos que isso não entram.'}return L};
+    if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;pag=p/Math.min(tot,15);
+    if(p==15&&tot>15)FONTE.omie.aviso='Lidos os 1.500 pedidos mais recentes. Pedidos mais antigos que isso não entram.'}fez();return L};
   // pedidos em aberto de qualquer data: uma leitura por etapa (e uma dos orçamentos, 00), sem filtro de data
   const porEtapa=async e=>{const L=[];
-   try{for(let p=1,tot=1;p<=tot&&p<=15;p++){const d=await om('produtos/pedido','ListarPedidos',{pagina:p,registros_por_pagina:100,apenas_importado_api:'N',etapa:e});
-     if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1}}
-   catch{falhas.push(e)}return L};
-  const etapas=['00',...(lista.length?lista:ETAPAS_ABERTAS)];FONTE.omie.msg='pedidos em aberto';fontesBarra();
+   try{for(let p=1,tot=1;p<=tot&&p<=15;p++){prog(nome(e)+(tot>1?`, página ${p} de ${Math.min(tot,15)}`:''));const d=await om('produtos/pedido','ListarPedidos',{pagina:p,registros_por_pagina:100,apenas_importado_api:'N',etapa:e});
+     if(!d||d.vazio)break;L.push(...(d.pedido_venda_produto||[]));tot=parseInt(d.total_de_paginas)||1;pag=p/Math.min(tot,15)}}
+   catch{falhas.push(e)}fez();return L};
+  const etapas=['00',...(lista.length?lista:ETAPAS_ABERTAS)];FONTE.omie.msg='pedidos em aberto';fontesBarra();partes=2+etapas.length;
   const R=await emParalelo([periodo,...etapas.map(e=>()=>porEtapa(e))],1,f=>f()),P=R[0],A=R.slice(1).flat();
   // etapa em aberto que só apareceu na leitura com data (fora da lista da Omie): lê também, para não perder pedido antigo dela
   const extra=etapasVistas(P).filter(e=>!etapas.includes(e));
-  if(extra.length)A.push(...(await emParalelo(extra,1,porEtapa)).flat());
+  if(extra.length){partes+=extra.length;A.push(...(await emParalelo(extra,1,porEtapa)).flat())}
   if(falhas.length)FONTE.omie.aviso=(FONTE.omie.aviso?FONTE.omie.aviso+' ':'')+`Não consegui ler os pedidos em aberto ${falhas.length>1?'das etapas':'da etapa'} ${falhas.join(', ')}: dessas, entram só os dos últimos 35 dias.`;
   RAW.pvs=juntarPedidos(A,P);FONTE.omie.em=Date.now();FONTE.omie.msg='';FONTE.omie.tempo={ms:performance.now()-t0,n};lerClientes()}
  catch(e){FONTE.omie.erro=e.message||String(e);FONTE.omie.msg='';throw e}}
@@ -3399,10 +3437,34 @@ function fontesBarra(){const el=$('fontes');if(!el)return;
   (erros.length?`<div class="fnt-er">${erros.map(f=>`<p>${IC.wa}<span><b>${esc(f.nome)}:</b> ${esc(f.erro)}${f.em?' Mostrando a leitura das '+esc(hora(f.em))+'.':' Os números que dependem disso podem estar errados.'}</span></p>`).join('')}</div>`:'')+
   (sem&&!primeiraCarga?`<p class="fnt-av">${IC.info}<span>${esc(plural(sem,'nome de peça está','nomes de peça estão'))} sem ligação e ${sem===1?'fica':'ficam'} fora da conta. <button type="button" class="lk" data-ir="pcp-cad" data-cad="nomes">Ligar em Cadastro do PCP</button></span></p>`:'')+
   (FONTE.omie.aviso?`<p class="fnt-av">${IC.info}<span>${esc(FONTE.omie.aviso)}</span></p>`:'')}
-async function carregarTudo(forcar){fontesBarra();
- const pcp=lerPcp().catch(()=>{}),omie=lerOmie().catch(()=>{}),emb=lerEstoque(forcar).catch(()=>{});
- await pcp;fontesBarra();const plan=lerProducao(forcar).catch(()=>{});
- await Promise.all([omie,emb,plan]);primeiraCarga=false;montarS();fontesBarra();document.body.classList.remove('carregando');render()}
+// barra de progresso da primeira leitura (pedido do Thiago em 01/12: "uma barra mostrando quantos % está"): cada fonte vale o mesmo;
+// a Omie conta por parte lida (lista de etapas, últimos 35 dias, cada etapa) e por página. O % só sobe e fica em 99 até tudo terminar.
+const CARGA_PESO={pcp:1,omie:6,emb:1,plan:2}; // a leitura da Omie é a mais lenta (dezenas de segundos); o PCP e o estoque, menos de um segundo
+const CARGA={p:0,f:{},txt:{},wa:''},CARGA_NOME={pcp:'o PCP',omie:'os pedidos da Omie',emb:'o estoque da embalagem',plan:'a planilha de produção'};
+const listaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
+function cargaProg(fonte,frac,txt){if(!document.body.classList.contains('carregando')||!(fonte in CARGA.f))return;
+ CARGA.f[fonte]=Math.max(CARGA.f[fonte],Math.min(1,frac||0));if(txt!==undefined)CARGA.txt[fonte]=txt;if(fonte==='omie')CARGA.wa='';
+ const k=Object.keys(CARGA.f),w=f=>CARGA_PESO[f]||1,t=k.reduce((s,f)=>s+w(f),0);
+ CARGA.p=Math.max(CARGA.p,Math.min(99,Math.max(2,Math.round(k.reduce((s,f)=>s+CARGA.f[f]*w(f),0)/t*100))));cargaR()}
+function cargaEspera(ev){const w=ev.detail||{};if(!document.body.classList.contains('carregando'))return;
+ CARGA.wa=`A Omie está ocupada com outra consulta. Tentando de novo em ${(w.ms/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} s (${w.tentativa}ª de ${w.de} tentativas)`;cargaR()}
+// atualiza no lugar (a barra anda com transição em vez de piscar)
+function cargaR(fim){const el=$('carregando');if(!el)return;const p=fim?100:CARGA.p;
+ const falta=Object.keys(CARGA.f).filter(k=>CARGA.f[k]<1).map(k=>CARGA.txt[k]?`${CARGA_NOME[k]} (${CARGA.txt[k]})`:CARGA_NOME[k]);
+ const txt=fim?'Pronto':CARGA.wa||(falta.length?'Lendo '+listaE(falta):'Montando as filas');
+ let b=el.querySelector('[data-carga]');
+ if(!b){el.innerHTML='<span class="carga" role="progressbar" data-carga aria-label="Carregando o PCP" aria-valuemin="0" aria-valuemax="100"><span class="carga-t"><b>Carregando o PCP</b><span class="carga-p"></span></span><span class="carga-b"><i></i></span><small></small></span>';b=el.firstChild}
+ b.setAttribute('aria-valuenow',p);b.setAttribute('aria-valuetext',p+'%: '+txt);b.querySelector('.carga-p').textContent=p+'%';b.querySelector('.carga-b>i').style.width=p+'%';
+ const s=b.querySelector('small');s.textContent=txt;s.classList.toggle('wa',!!(CARGA.wa&&!fim))}
+async function carregarTudo(forcar){fontesBarra();const ini=document.body.classList.contains('carregando'),log0=NV.omieLog?NV.omieLog.length:0;
+ if(ini){Object.assign(CARGA,{p:0,f:{pcp:0,omie:0,emb:0,plan:0},txt:{},wa:''});cargaProg('pcp',0);window.addEventListener('omie-espera',cargaEspera)}
+ const fim=k=>()=>cargaProg(k,1,'');
+ const pcp=lerPcp().catch(()=>{}).then(fim('pcp')),omie=lerOmie().catch(()=>{}).then(fim('omie')),emb=lerEstoque(forcar).catch(()=>{}).then(fim('emb'));
+ await pcp;fontesBarra();const plan=lerProducao(forcar).catch(()=>{}).then(fim('plan'));
+ await Promise.all([omie,emb,plan]);
+ if(ini){window.removeEventListener('omie-espera',cargaEspera);cargaR(true);await new Promise(ok=>setTimeout(ok,250))} // mostra os 100% antes de abrir as telas
+ primeiraCarga=false;montarS();fontesBarra();document.body.classList.remove('carregando');if(ini)$('carregando').innerHTML='';render();
+ NV.omieResumo&&NV.omieResumo('PCP',log0)}
 // no arquivo único (window.UNICO) o PCP só começa a ler quando alguém abre uma tela dele
 let iniciado=false;
 function iniciarApp(v0){iniciado=true;PODE=['pcp','gestor'].includes(NV.eu&&NV.eu.papel);document.body.dataset.pode=PODE?'1':'0';document.body.classList.add('carregando');
