@@ -2073,9 +2073,9 @@ function omEtapasAbertas(et){const c=Object.keys(et||{}).filter(k=>/^\d+$/.test(
 function omJuntar(a,b){const m=new Map();for(const p of [...(a||[]),...(b||[])]){const k=String(((p&&p.cabecalho)||{}).codigo_pedido??'');if(k&&!m.has(k))m.set(k,p)}return[...m.values()]}
 // orçamento/proposta na Omie = pedido de venda na etapa "00" (ajuda da Omie)
 // Pedidos na Omie mostra só pedido de venda + orçamento em aberto (pedido do Thiago em 30/11):
-// sem faturados (etapa 60 em diante), cancelados, denegados e encerrados
+// sem faturados (etapa 60 em diante), cancelados, denegados e encerrados (a marca de encerrado vem no cabeçalho)
 function omNaCarteira(p){const ic=(p&&p.infoCadastro)||{},c=(p&&p.cabecalho)||{};
- return!(ic.faturado==='S'||ic.cancelado==='S'||ic.denegado==='S'||ic.encerrado==='S'||(+String(c.etapa??'')||0)>=60)}
+ return!(ic.faturado==='S'||ic.cancelado==='S'||ic.denegado==='S'||c.encerrado==='S'||(+String(c.etapa??'')||0)>=60)}
 function omOrc(p){return/^0+$/.test(String(((p&&p.cabecalho)||{}).etapa??'').trim())}
 function omEtapas(j){const out={},pref={};
  const walk=(o,ctx)=>{if(!o||typeof o!='object')return;if(Array.isArray(o)){o.forEach(x=>walk(x,ctx));return}
@@ -2102,7 +2102,8 @@ function omItensCartao(pv,f){return(Array.isArray(pv&&pv.det)?pv.det:[]).map(d=>
  return{txt,cod,mp,semCx:!(pcCx>0)}})}
 // L = [{p, r}] com r = omResumo(p); nome(etapa) → nome da etapa na Omie
 function omQuadro(L,nome){const col={},fechada=k=>k=='canc'||(+k||0)>=60;
- (L||[]).forEach(x=>{const r=x.r,e=String(r.etapa||''),k=r.canc?'canc':r.fat&&(+e||0)<60?'60':e||'—';(col[k]=col[k]||[]).push(x)});
+ // orçamento (00) fica na primeira coluna, como "Pedido de Venda + Orçamento" no kanban da Omie
+ (L||[]).forEach(x=>{const r=x.r,e=String(r.etapa||''),k=r.canc?'canc':r.fat&&(+e||0)<60?'60':e==='00'?'10':e||'—';(col[k]=col[k]||[]).push(x)});
  const ordem=k=>k=='—'?-1:k=='canc'?1e9:(+k||0),porPrev=(a,b)=>(a.r.prev||'9')<(b.r.prev||'9')?-1:(a.r.prev||'9')>(b.r.prev||'9')?1:String(a.r.num).localeCompare(String(b.r.num),'pt-BR',{numeric:true});
  return Object.keys(col).sort((a,b)=>ordem(a)-ordem(b)).map(k=>{const f=fechada(k),Lk=col[k].slice().sort(f?(a,b)=>porPrev(b,a):porPrev);
   return{k,nome:k=='canc'?'Cancelado':k=='—'?'Sem etapa':nome(k),cor:k=='canc'?'vermelho':f?'verde':k=='50'?'azul':'cinza',fechada:f,L:Lk}})}
@@ -2683,7 +2684,7 @@ function bkRestore(inp){const f=inp.files[0];inp.value='';if(!f)return;if(NV.on)
    do cliente e faturamento. Tudo passa pela função "omie" do servidor. */
 var OMC=null; /* pedido da Omie carregado na conferência: {cod,num,cli,snap,mapa,em} */
 var OM={ped:[],etapas:{},t:0,carregando:false,pag:'',erro:''};
-const OM_ET={'00':'Proposta','50':'Faturar','60':'Faturado'},OM_TTL=7*864e5;
+const OM_ET={'00':'Orçamento','50':'Faturar','60':'Faturado'},OM_TTL=7*864e5;
 const omUi=()=>Object.assign({e:'todos',p:'60',v:'quadro'},ld('vn_omie_ui',{})),omCfg=()=>Object.assign({texto:''},ld('vn_omie',{}));
 const omDDMM=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 const dataHora=s=>s?new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'';
@@ -2753,7 +2754,7 @@ function omModo(v){sv('vn_omie_ui',Object.assign(omUi(),{v:v=='lista'?'lista':'q
 const OM_F={peca:d=>{const k=kind(d);return{cod:k.t&&k.z?k.t+'-'+k.z:'',mp:k.m}},pcCx:d=>{const r=cxFind(d);return r?inum(r.q)||0:0}},OM_LIM=30;
 const omPill=(t,cor,n)=>`<span class="pill p-${cor}">${esc(t)}</span>${n==null?'':`<span class="n">${n}</span>`}`;
 function omCartao({p,r}){const its=omItensCartao(p,OM_F),nm=omNomeCli(r.cli),fe=r.fat||r.canc||(+r.etapa||0)>=60,cod=Number(r.cod);
- return{semCx:fe?0:its.filter(i=>i.semCx).length,html:`<article class="cartao${OMC&&OMC.cod==r.cod?' em-uso':''}" data-cod="${cod}" onclick="omAbrir(${cod})"><h3><button type="button" class="c-abrir" aria-label="Abrir o pedido ${esc(r.num)} de ${esc(nm||'cliente '+r.cli)}">${nm?esc(nm):`<span class="c-sem">Cliente ${esc(r.cli)}</span>`}</button></h3><div class="c-meta"><span class="c-num">${esc(r.num)}</span>${OMC&&OMC.cod==r.cod?'<span class="pill mini p-laranja semdot">na conferência</span>':''}</div><ul class="c-itens">${its.map(i=>`<li${fe?' class="feito"':''}><span${fe?'':' class="hl"'}>${esc(i.txt)}</span></li>`).join('')||'<li class="feito">Sem itens</li>'}</ul></article>`}}
+ return{semCx:fe?0:its.filter(i=>i.semCx).length,html:`<article class="cartao${OMC&&OMC.cod==r.cod?' em-uso':''}" data-cod="${cod}" onclick="omAbrir(${cod})"><h3><button type="button" class="c-abrir" aria-label="Abrir o pedido ${esc(r.num)} de ${esc(nm||'cliente '+r.cli)}">${nm?esc(nm):`<span class="c-sem">Cliente ${esc(r.cli)}</span>`}</button></h3><div class="c-meta"><span class="c-num">${esc(r.num)}</span>${r.etapa==='00'?'<span class="pill mini p-cinza semdot">Orçamento</span>':''}${OMC&&OMC.cod==r.cod?'<span class="pill mini p-laranja semdot">na conferência</span>':''}</div><ul class="c-itens">${its.map(i=>`<li${fe?' class="feito"':''}><span${fe?'':' class="hl"'}>${esc(i.txt)}</span></li>`).join('')||'<li class="feito">Sem itens</li>'}</ul></article>`}}
 function omQuadroR(L,vazio){const Q=omQuadro(L,omEtNome),box=$('oquadro');let semCx=0;OM.verTodos=OM.verTodos||{};
  box.innerHTML=Q.map(c=>{const corta=c.fechada&&!OM.verTodos[c.k]&&c.L.length>OM_LIM,lista=corta?c.L.slice(0,OM_LIM):c.L,cs=lista.map(omCartao);semCx+=cs.reduce((s,x)=>s+x.semCx,0);
   return`<section class="coluna" data-k="${esc(c.k)}" data-cor="${c.cor}" aria-label="${esc(c.nome)}: ${plural(c.L.length,'pedido','pedidos')}"><header class="col-cab">${omPill(c.nome,c.cor,c.L.length)}</header>${cs.map(x=>x.html).join('')}${corta?`<button type="button" class="col-novo" onclick="OM.verTodos['${esc(c.k)}']=1;omR()">Mostrar mais ${c.L.length-OM_LIM}</button>`:''}</section>`}).join('')
@@ -2949,8 +2950,9 @@ function ehOrcamento(pv){return/^0+$/.test(String(((pv&&pv.cabecalho)||{}).etapa
 // pedidos de venda da Omie → pedidos em aberto, com os itens ligados à peça + MP
 function pedidosDaOmie(pvs,ctx){const out=[];
  for(const pv of pvs||[]){const c=pv.cabecalho||{},ic=pv.infoCadastro||{},etapa=String(c.etapa??'');
-  // não é pedido em aberto: faturado, cancelado, denegado, encerrado, etapa 60 em diante ou orçamento (o PCP não fabrica orçamento)
-  if(ic.faturado==='S'||ic.cancelado==='S'||ic.denegado==='S'||ic.encerrado==='S'||(+etapa||0)>=60||ehOrcamento(pv))continue;
+  // não é pedido em aberto: faturado, cancelado, denegado, encerrado, etapa 60 em diante ou orçamento (o PCP não fabrica orçamento).
+  // O encerrado vem no cabeçalho (cabecalho.encerrado): é o pedido fechado sem faturar, como o de origem do faturamento parcial
+  if(ic.faturado==='S'||ic.cancelado==='S'||ic.denegado==='S'||c.encerrado==='S'||(+etapa||0)>=60||ehOrcamento(pv))continue;
   const itens=[],semChave=[];
   (Array.isArray(pv.det)?pv.det:[]).forEach((d,i)=>{const p=d&&d.produto||{},ide=d&&d.ide||{},desc=String(p.descricao||'').trim(),pc=Math.round(numBR(p.quantidade)||0);
    if(!(pc>0))return;const item=String(ide.codigo_item??ide.codigo_item_integracao??i+1),r=chaveOmie(p,ctx),cod=String(p.codigo||'').trim();
