@@ -1373,7 +1373,6 @@ body.nv-boot .side,body.nv-boot .main{visibility:hidden}
 :where(#pcpRaiz,#pcpCamada,#printArea) button.tl-b:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
 @media (prefers-reduced-motion:no-preference){:where(#pcpRaiz,#pcpCamada,#printArea) .e-rod::before,:where(#pcpRaiz,#pcpCamada,#printArea) .q-n.agora:not(.par)::before{animation:pulso 1.6s ease-out infinite}}
 @container maq (max-width:1000px){
- :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow:not(.srow):not(.nada){grid-template-columns:72px minmax(0,1.25fr) minmax(0,1fr) auto;grid-template-areas:"pos op ped sit" "pos prd fim act";row-gap:10px}
  :where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-pos{grid-area:pos}:where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-op{grid-area:op}:where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-ped{grid-area:ped}:where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-prd{grid-area:prd}:where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-fim{grid-area:fim}:where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-sit{grid-area:sit}:where(#pcpRaiz,#pcpCamada,#printArea) .oprow:not(.nada)>.q-act{grid-area:act}
  :where(#pcpRaiz,#pcpCamada,#printArea) .maq .q-sit{justify-self:end;text-align:right;align-items:flex-end}
  :where(#pcpRaiz,#pcpCamada,#printArea) .oprow.nada{grid-template-columns:72px minmax(0,1fr) auto}
@@ -1382,8 +1381,6 @@ body.nv-boot .side,body.nv-boot .main{visibility:hidden}
 }
 @container maq (max-width:620px){
  :where(#pcpRaiz,#pcpCamada,#printArea) .maq-h{padding:12px 14px 12px 18px}
- :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow:not(.srow):not(.nada){grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"op sit" "ped fim" "prd prd" "pos act";padding:12px 14px 12px 18px}
- :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow.fixa:not(.srow):not(.nada){grid-template-areas:"op sit" "ped fim" "prd prd" "act act"}
  :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow.fixa .q-pos{display:none}
  :where(#pcpRaiz,#pcpCamada,#printArea) .q-pos>.q-n{display:none}
  :where(#pcpRaiz,#pcpCamada,#printArea) .q-mv{margin-left:-4px}
@@ -1792,6 +1789,104 @@ body.sem-fab :where(#pcpRaiz,#pcpCamada,#printArea) .fab-wrap{display:none}
 :where(#pcpRaiz,#pcpCamada,#printArea) table.nec td small.hint.ok{color:var(--ok)}
 @media (max-width:560px){:where(#pcpRaiz,#pcpCamada,#printArea) .dr-fatos{grid-template-columns:minmax(0,1fr)}}
 
+:where(#pcpRaiz,#pcpCamada,#printArea) .maq{--q9:64px 112px minmax(0,1.15fr) minmax(0,2.1fr) minmax(0,1fr) 150px 150px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow.q9{grid-template-columns:var(--q9);grid-template-areas:"pos op peca prd fim sit act";column-gap:16px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-pos{grid-area:pos}:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-op{grid-area:op}:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-peca{grid-area:peca}:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-prd{grid-area:prd}:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-fim{grid-area:fim}:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-sit{grid-area:sit}:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-act{grid-area:act}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9 .q-l{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9h{display:grid;grid-template-columns:var(--q9);column-gap:16px;padding:8px 18px 8px 22px;background:var(--sunk);border-bottom:1px solid var(--bd2);font-size:12px;font-weight:650;color:var(--faint);line-height:1.3}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9h-n,:where(#pcpRaiz,#pcpCamada,#printArea) .q9p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9h-n>span{text-align:right}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9h+.mq>.oprow:first-child{border-top:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-op .q-t{font-size:15px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-op .op-lk{font-size:15px;font-weight:800}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-ped{display:block;margin-top:3px;font-size:12.5px;color:var(--mut)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-peca{min-width:0;align-self:start}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-peca>b{display:block;font-size:14.5px;font-weight:750}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-peca .hint{display:block;margin:2px 0 0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9p{row-gap:8px;align-content:start}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-n9{text-align:right;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-n9>b{font-size:17px;font-weight:800;font-stretch:var(--w-num);color:var(--tx)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-n9.sal>b{color:var(--accent-text)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9p.ok .q-n9.sal>b,:where(#pcpRaiz,#pcpCamada,#printArea) .q9p.ok .q-n9.sal .hint{color:var(--ok)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-n9 .hint{display:block;margin:1px 0 0;white-space:normal}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-bar9{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-bar9 .prog{flex:1;height:8px;margin:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q-bar9 .q-pct{min-width:42px;text-align:right}
+:where(#pcpRaiz,#pcpCamada,#printArea) .q9 .q-fim .hint{display:block}
+
+@container maq (max-width:1000px){
+ :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow.q9{grid-template-columns:64px minmax(0,.8fr) minmax(0,1.2fr) auto;grid-template-areas:"pos op peca sit" "pos prd prd act" "pos fim fim act";row-gap:10px}
+ :where(#pcpRaiz,#pcpCamada,#printArea) .q9h{display:none}
+ :where(#pcpRaiz,#pcpCamada,#printArea) .q9 .q-l{position:static;width:auto;height:auto;margin:0 0 2px;overflow:visible;clip:auto;white-space:normal}
+ :where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-sit>.q-l,:where(#pcpRaiz,#pcpCamada,#printArea) .q9>.q-act>.q-l{display:none}
+ :where(#pcpRaiz,#pcpCamada,#printArea) .q-n9{text-align:left}
+}
+@container maq (max-width:620px){
+ :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow.q9{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"op sit" "peca peca" "prd prd" "fim fim" "pos act";padding:12px 14px 12px 18px}
+ :where(#pcpRaiz,#pcpCamada,#printArea) .maq .oprow.q9.fixa{grid-template-areas:"op sit" "peca peca" "prd prd" "fim fim" "act act"}
+}
+
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg-wrap{max-height:max(360px,calc(100vh - 210px));overscroll-behavior:contain}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg-wrap:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl table.qg{font-size:13px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg thead th{z-index:3;height:auto;min-width:62px;padding:9px 8px 8px;background:var(--side-bg);color:#fff;font-size:10.5px;font-weight:750;font-stretch:88%;
+ letter-spacing:.05em;line-height:1.25;text-transform:uppercase;text-align:center;vertical-align:bottom;white-space:normal;border-bottom:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.1)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg thead th.qc-op{min-width:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg thead th.qc-in{min-width:80px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td{padding:6px 10px;white-space:nowrap;border-bottom:1px solid var(--bd2);box-shadow:inset -1px 0 0 var(--bd2)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg tbody tr:hover td:first-child:not(.empty){box-shadow:inset -1px 0 0 var(--bd2)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.c{text-align:center;font-variant-numeric:tabular-nums}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-qt,:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-fb,:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-sal{color:var(--tx);font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-op,:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-pc{position:sticky;z-index:1}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-op{left:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-pc{left:var(--qg-l1,64px)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg thead th.qc-op,:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg thead th.qc-pc{z-index:4}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-pc{box-shadow:inset -2px 0 0 var(--bds)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg thead th.qc-pc{box-shadow:inset -2px 0 0 rgba(255,255,255,.28)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-op{padding-left:13px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg td.qc-op::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:transparent}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg tr.qg-atr td.qc-op::before{background:var(--er)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg tr.qg-lim td.qc-op::before{background:var(--wa-fill)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg tr.qg-ok td.qc-op::before{background:var(--dot-ok)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-op .lk{color:var(--ac);font-weight:800}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-pc .lk{color:var(--tx);font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-ped .lk{color:var(--ac);font-weight:600}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-in .lk{color:inherit;font-weight:500;text-decoration:underline dotted var(--bdh);text-underline-offset:3px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-in .lk:hover{text-decoration-style:solid}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-mp{color:var(--mut);font-weight:600}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-ds{max-width:240px;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-ped{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg tr.qg-pau td,:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg tr.qg-pau td.qc-qt,:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg tr.qg-pau td.qc-fb{color:var(--mut)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-fi .ok{color:var(--ok);font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-fi b{font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-fi b.er,:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-pr.er{color:var(--er);font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-pr.wa{color:var(--wa);font-weight:700}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-sal.neg{color:var(--accent-text)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-sal.pos{color:var(--ok)}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-fb{position:relative}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg td.qc-fb::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:2px;background:linear-gradient(to right,var(--pri) var(--p,0%),var(--bd) var(--p,0%))}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg tr.qg-ok td.qc-fb::after{background:var(--dot-ok)}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg select{width:148px;height:26px;padding:0 26px 0 10px;border:0;border-radius:7px;background-color:var(--sunk2);font-size:12.5px;font-weight:650;
+ background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;transition:background-color .15s}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg select:hover{background-color:var(--tint2)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg tbody[data-maq="sem"] select{background-color:var(--wab);color:var(--wa);box-shadow:inset 0 0 0 1px var(--wal)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg .pill{height:24px;font-size:12px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg tr.qg-g th{position:static;height:auto;padding:10px 12px 8px;background:var(--tint);color:var(--tx);font-size:13px;font-weight:500;font-stretch:100%;text-align:left;
+ text-transform:none;letter-spacing:0;white-space:nowrap;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);box-shadow:none}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg tbody:first-of-type tr.qg-g th{border-top:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg-gl{position:sticky;left:13px;display:inline-flex;align-items:center;gap:10px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg-gl>b{font-size:14.5px;font-weight:800}
+:where(#pcpRaiz,#pcpCamada,#printArea) .qg-gf{display:inline-flex;flex-wrap:wrap;gap:4px 18px;color:var(--mut)}
+@media (max-width:640px){:where(#pcpRaiz,#pcpCamada,#printArea) .qg-wrap{max-height:none}:where(#pcpRaiz,#pcpCamada,#printArea) .qg .qc-pc{position:static}:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-pc{box-shadow:inset -1px 0 0 var(--bd2)}:where(#pcpRaiz,#pcpCamada,#printArea) .tbl .qg td.qc-op{box-shadow:inset -2px 0 0 var(--bds)}}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .btn.girando{cursor:progress}
+@media (prefers-reduced-motion:no-preference){:where(#pcpRaiz,#pcpCamada,#printArea) .btn.girando svg{animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}}
+
 
 /* ===================== arquivo único: validador + PCP ===================== */
 body:has(#side.open) #fab{opacity:0;pointer-events:none}
@@ -1899,17 +1994,18 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
   </section>
 
   <section id="v-pcp" class="hide">
-   <div data-sub="pcp-prog pcp-sem pcp-linha pcp-moldes">
+   <div data-sub="pcp-prog pcp-geral pcp-sem pcp-linha pcp-moldes">
     <div class="abas-linha">
     <div class="abas pcp-abas" role="tablist" aria-label="Programação" id="pcpAbas">
      <button type="button" role="tab" id="aba-fila" data-aba="pcp-prog" aria-controls="painel-fila"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Fila por injetora</button>
+     <button type="button" role="tab" id="aba-geral" data-aba="pcp-geral" aria-controls="painel-geral"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 15h18M9 4v16"/></svg>Quadro geral</button>
      <button type="button" role="tab" id="aba-sem" data-aba="pcp-sem" aria-controls="painel-sem"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5l1.5-3h5"/><path d="M5.6 5h12.8L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/></svg>Sem injetora<i class="ab-n" id="abn-sem"></i></button>
      <button type="button" role="tab" id="aba-linha" data-aba="pcp-linha" aria-controls="painel-linha"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Linha do tempo</button>
      <button type="button" role="tab" id="aba-moldes" data-aba="pcp-moldes" aria-controls="painel-moldes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.2L3.6 17.3a1.4 1.4 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.2-5.3l-2.4 2.4-2-.5-.5-2z"/></svg>Moldes em manutenção<i class="ab-n" id="abn-moldes"></i></button>
     </div>
     <div class="seg-r vista-fila" data-sub="pcp-prog" role="radiogroup" aria-label="Como mostrar as injetoras">
      <label title="Cada injetora com a fila inteira"><input type="radio" name="vfila" value="lista" checked><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Filas</span></label>
-     <label title="Todas as injetoras de uma vez: o que roda agora e o que vem depois"><input type="radio" name="vfila" value="quadro"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15 4v16"/></svg>Quadro</span></label>
+     <label title="Todas as injetoras de uma vez: o que roda agora e o que vem depois"><input type="radio" name="vfila" value="quadro"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15 4v16"/></svg>Resumo</span></label>
     </div>
     </div>
     <div id="pcpAvisos"></div>
@@ -1918,6 +2014,10 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
     <div id="pcpParadas"></div>
     <div class="filas" id="filas"></div>
     <p class="nota-v">OP com molde em manutenção vai para o fim da fila da injetora e volta para o lugar dela quando o molde volta. <span data-nota-prog="fila"></span></p>
+   </div>
+   <div data-sub="pcp-geral" id="painel-geral" role="tabpanel" aria-labelledby="aba-geral" class="hide">
+    <div class="tbl qg-wrap" id="geral" tabindex="0" role="region" aria-label="Quadro geral das OPs abertas"></div>
+    <p class="nota-v">Saldo é o produzido menos a quantidade da OP, como na planilha: negativo é o que falta, positivo é o que passou. Peças por dia é o que a programação conta por dia. Dias restantes é o que falta dividido pelas peças por dia, sem a espera na fila; a previsão de término já conta a fila. <span data-nota-prog="geral"></span></p>
    </div>
    <div data-sub="pcp-sem" id="painel-sem" role="tabpanel" aria-labelledby="aba-sem" class="hide">
     <div id="semLista"></div>
@@ -2429,9 +2529,13 @@ const nvOcupada=m=>/requisi[çc][ãa]o desse m[ée]todo sendo executada|(tentar|
 NV.omieEspera=[1200,2500,4000,6000];
 // registro das últimas consultas (tempo e esperas), para saber onde a leitura demora: sai no console depois de cada leitura
 NV.omieLog=[];
+// cada consulta fica anotada com a hora (em) e se veio guardada do servidor (cache): a Omie só libera a mesma consulta 60 s depois da
+// anterior, e a função "omie" devolve a resposta guardada nesse tempo. O Atualizar usa isso para ler de novo o que veio guardado.
+// k identifica a consulta (método + parâmetros). Os testes, que trocam NV.omie, anotam aqui também.
+NV.omieAnota=(call,param,o)=>{NV.omieLog.push(Object.assign({call,etapa:param&&param.etapa,pagina:param&&(param.pagina||param.nPagina),k:call+':'+JSON.stringify(param||{}),em:Date.now()},o));if(NV.omieLog.length>200)NV.omieLog.shift()};
 NV.omie=async(endpoint,call,param)=>{const t0=performance.now(),solta=await nvVez(call,1),t1=performance.now();let i=0;
- const reg=ok=>{NV.omieLog.push({call,etapa:param&&param.etapa,pagina:param&&(param.pagina||param.nPagina),fila:Math.round(t1-t0),ms:Math.round(performance.now()-t1),esperas:i,ok});if(NV.omieLog.length>80)NV.omieLog.shift()};
- try{for(;;i++){try{const d=(await nvFuncao({endpoint,call,param})).dados;reg(true);return d}
+ const reg=(ok,cache)=>NV.omieAnota(call,param,{fila:Math.round(t1-t0),ms:Math.round(performance.now()-t1),esperas:i,ok,cache:!!cache});
+ try{for(;;i++){try{const j=await nvFuncao({endpoint,call,param});reg(true,j.cache);return j.dados}
   catch(e){if(i>=NV.omieEspera.length||!nvOcupada(e.message)){reg(false);throw e}NV.omieEsperas=(NV.omieEsperas||0)+1;
    // a Omie pediu para esperar: avisa quem estiver mostrando uma barra de progresso
    try{window.dispatchEvent(new CustomEvent('omie-espera',{detail:{call,tentativa:i+1,de:NV.omieEspera.length,ms:NV.omieEspera[i]}}))}catch(_){}
@@ -3334,7 +3438,7 @@ async function omAbertosLer(etapasOk){const cods=['00',...omEtapasAbertas(OM.eta
   catch(x){falhas.push(omEtNome(e)+': '+x.message)}frac[e]=1;return L});
  return{L:R.flat(),falhas,cods,tot}}
 // as etapas abertas vêm de qualquer data; a leitura dos últimos 90 dias só cobre etapa que não esteja na lista da Omie
-async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.erro='';OM.prog=null;const dias=90,t0=performance.now(),esp0=NV.omieEsperas||0;
+async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.erro='';OM.prog=null;const dias=90,t0=performance.now(),esp0=NV.omieEsperas||0,ini=Date.now();
  // a Omie pediu para esperar (outra consulta do mesmo tipo rodando): a barra diz, em vez de parecer travada
  const log0=NV.omieLog?NV.omieLog.length:0;window.addEventListener('omie-espera',omEspera);
  omProg(.15,7,'Lendo a lista de etapas da Omie');
@@ -3354,8 +3458,9 @@ async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.
  finally{if(OM.prog){OM.prog={p:100,txt:'Pronto',wa:false};omProgR();await new Promise(ok=>setTimeout(ok,280))} // mostra os 100% antes de trocar pela lista
   window.removeEventListener('omie-espera',omEspera);NV.omieResumo&&NV.omieResumo('Pedidos na Omie',log0);
   OM.carregando=false;OM.prog=null;omProgFim();$('obtn').disabled=false;
-  // arquivo único: o PCP lê em segundo plano para pôr o status em cada item; quando chega, 'pcp-dados' redesenha
-  if(window.PCP&&window.PCP.fundo&&OM.t)window.PCP.fundo(!!forcar,OM.ped);
+  // arquivo único: o PCP lê em segundo plano para pôr o status em cada item; quando chega, 'pcp-dados' redesenha.
+  // Atualizar (forcar) lê também o banco do PCP, a planilha e a embalagem, e no fim o PCP avisa o que foi lido (ini: quando começou)
+  if(window.PCP&&window.PCP.fundo&&OM.t)window.PCP.fundo(!!forcar,OM.ped,forcar?ini:0);
   omR();omClientes(OM.ped.map(p=>(p.cabecalho||{}).codigo_cliente))}}
 window.addEventListener('pcp-dados',()=>{if(OM.t&&!OM.carregando)omR()});
 function omLinhas(){const u=omUi(),q=nt($('oq').value),e=$('oe').value||u.e,hj=hoje();
@@ -3665,7 +3770,9 @@ function montarOps(rows,itens,peds,fmtDesde){const porId=new Map();(itens||[]).f
    fim:r.encerrada_em?String(r.encerrada_em).slice(0,10):null,motivoFim:r.encerrada_motivo||'',emb:0,vinc,
    // total do pedido: peças dos pedidos que a OP cobre (gravadas quando a OP foi gerada); a OP sai em caixas cheias e pode ter mais
    totPed:(porId.get(r.id)||[]).reduce((s,i)=>s+(Number(i.pecas)||0),0),
-   pausa:r.situacao==='pausada'?{motivo:r.pausa_motivo||'',obs:r.pausa_obs||'',desde:r.pausa_desde&&fmtDesde?fmtDesde(r.pausa_desde):''}:null,criadaPor:r.criada_por||''}})}
+   pausa:r.situacao==='pausada'?{motivo:r.pausa_motivo||'',obs:r.pausa_obs||'',desde:r.pausa_desde&&fmtDesde?fmtDesde(r.pausa_desde):''}:null,criadaPor:r.criada_por||'',
+   // data de planejamento (Quadro geral): o dia em que a OP foi gerada, no horário daqui (gerada às 22:30 fica no mesmo dia)
+   criada:(d=>isNaN(d)?'':isoLocal(d))(new Date(r.criada_em||NaN))}})}
 
 // produção da planilha → OP: a OP aberta mais antiga da mesma peça + MP, a partir do início dela, até completar
 // linhas: [{data, datahora, k, pc}]; ops: [{num, k, ini, plan, st, fim}]
@@ -3705,12 +3812,13 @@ function turnosPara(resto,cap,max=5000){if(!(resto>0))return 1;let n=0;while(res
    Depois de ler, montarS() monta o mesmo estado da tela do protótipo (S, PECAS, MAQS). */
 let PODE=false,ocupado=false,MAQS_FORA=[],CTX={codigos:new Set(),depara:new Map()},TURNOS_CFG=[],SEMLIGA={omie:[],plan:[],emb:[]},primeiraCarga=true;
 const RAW={pvs:[],est:null,prod:null,pcp:{config:null,cadastro:[],depara:[],ops:[],itens:[],moldes:[]}};
-const FONTE={omie:{nome:'Omie',em:null,erro:'',msg:''},emb:{nome:'Embalagem',em:null,erro:'',msg:''},plan:{nome:'Planilha',em:null,erro:'',msg:''},pcp:{nome:'Banco do PCP',em:null,erro:'',msg:''}};
+const FONTE={omie:{nome:'Omie',em:null,erro:'',msg:'',velho:false,deNovo:0},emb:{nome:'Embalagem',em:null,erro:'',msg:''},plan:{nome:'Planilha',em:null,erro:'',msg:''},pcp:{nome:'Banco do PCP',em:null,erro:'',msg:''}};
 const CLI={},CLI_BUSCA={};
 const nomeCli=c=>{const x=CLI[c];return x&&x.nome?x.nome:'Cliente '+(c??'')};
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ddmm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
 const hora=ts=>ts?new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
+const horaS=ts=>ts?new Date(ts).toLocaleTimeString('pt-BR'):'';
 
 /* ---------- chamadas ---------- */
 async function nvFonte(corpo){let r;try{r=await fetch(SB_URL.trim().replace(/\/$/,'')+'/functions/v1/fontes',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+await nvToken(),apikey:SB_KEY.trim()},body:JSON.stringify(corpo)})}
@@ -3858,12 +3966,13 @@ function montarS(){const cfg=RAW.pcp.config||{},nT=Math.min(3,Math.max(1,parseIn
 function nSemLiga(){const s=new Set();SEMLIGA.omie.forEach(x=>s.add('omie|'+normNome(x.nome||x.desc)));SEMLIGA.plan.forEach(x=>s.add('planilha|'+normNome(x.peca)));SEMLIGA.emb.forEach(x=>s.add('embalagem|'+normNome(x.codigo_peca)));return s.size}
 /* ---------- barra das fontes: de onde veio cada número e de quando ---------- */
 function fontesBarra(){const el=$('fontes');if(!el)return;
- const item=f=>{const st=f.erro?'er':f.msg?'in':f.em?'ok':'in',tx=f.erro?'não carregou':f.msg?f.msg:f.em?'lido às '+hora(f.em):'carregando';
-  return`<span class="fnt ${st}" title="${esc(f.erro||'')}"><i aria-hidden="true"></i><b>${esc(f.nome)}</b>${esc(tx)}</span>`};
+ const item=f=>{const st=f.erro?'er':f.msg?'in':f.em?'ok':'in',tx=f.erro?'não carregou':f.msg?f.msg:f.em?'lido às '+hora(f.em)+(f.deNovo?', de novo às '+hora(f.deNovo):''):'carregando',
+   tt=f.erro||(f.deNovo?`A Omie só libera a mesma consulta 1 minuto depois da anterior. Parte dos pedidos veio da leitura de pouco antes; às ${horaS(f.deNovo)} o sistema lê de novo sozinho.`:'');
+  return`<span class="fnt ${st}${f.msg?' lendo':''}"${tt?` title="${esc(tt)}"`:''}><i aria-hidden="true"></i><b>${esc(f.nome)}</b>${esc(tx)}</span>`};
  const erros=Object.values(FONTE).filter(f=>f.erro),sem=nSemLiga();
  // o turno de agora abre a linha (antes ficava numa linha só para ele, embaixo do título)
  const hoje=S&&S.dia?`<span class="hoje" id="hojeT">Hoje, ${esc(dm(S.dia))}, turno ${esc(S.turno)}</span>`:'';
- el.innerHTML=`<div class="fnt-l">${hoje}${[FONTE.omie,FONTE.emb,FONTE.plan,FONTE.pcp].map(item).join('')}</div><button type="button" class="btn sec sm" data-atualizar>${IC.sync}Atualizar</button>`+
+ el.innerHTML=`<div class="fnt-l">${hoje}${[FONTE.omie,FONTE.emb,FONTE.plan,FONTE.pcp].map(item).join('')}</div><button type="button" class="btn sec sm${atualizando?' girando':''}" data-atualizar${atualizando?' disabled aria-busy="true"':''} title="Lê de novo a Omie, o banco do PCP, a planilha e a embalagem">${IC.sync}${atualizando?'Atualizando…':'Atualizar'}</button>`+
   (erros.length?`<div class="fnt-er">${erros.map(f=>`<p>${IC.wa}<span><b>${esc(f.nome)}:</b> ${esc(f.erro)}${f.em?' Mostrando a leitura das '+esc(hora(f.em))+'.':' Os números que dependem disso podem estar errados.'}</span></p>`).join('')}</div>`:'')+
   (sem&&!primeiraCarga?`<p class="fnt-av">${IC.info}<span>${esc(plural(sem,'nome de peça está','nomes de peça estão'))} sem ligação e ${sem===1?'fica':'ficam'} fora da conta. <button type="button" class="lk" data-ir="pcp-cad" data-cad="nomes">Ligar em Cadastro do PCP</button></span></p>`:'')+
   (FONTE.omie.aviso?`<p class="fnt-av">${IC.info}<span>${esc(FONTE.omie.aviso)}</span></p>`:'')}
@@ -3885,7 +3994,8 @@ function cargaR(fim){const el=$('carregando');if(!el)return;const p=fim?100:CARG
  cargaBarra(el,{titulo:'Carregando o PCP',p,txt,wa:!!(CARGA.wa&&!fim)})}
 async function carregarTudo(forcar){fontesBarra();const ini=document.body.classList.contains('carregando'),log0=NV.omieLog?NV.omieLog.length:0;
  if(ini){Object.assign(CARGA,{p:0,f:{pcp:0,omie:0,emb:0,plan:0},txt:{},wa:''});cargaProg('pcp',0);window.addEventListener('omie-espera',cargaEspera)}
- const fim=k=>()=>cargaProg(k,1,'');
+ if(forcar&&!ini){for(const k of ['pcp','emb','plan','omie'])FONTE[k].msg='atualizando';fontesBarra()}
+ const fim=k=>()=>{if(forcar)FONTE[k].msg='';cargaProg(k,1,'');if(forcar&&!ini)fontesBarra()};
  const pcp=lerPcp().catch(()=>{}).then(fim('pcp')),omie=lerOmie().catch(()=>{}).then(fim('omie')),emb=lerEstoque(forcar).catch(()=>{}).then(fim('emb'));
  await pcp;fontesBarra();const plan=lerProducao(forcar).catch(()=>{}).then(fim('plan'));
  await Promise.all([omie,emb,plan]);
@@ -3898,14 +4008,43 @@ let iniciado=false,fundo=null,fundoVoo=false,omieParcial=false;
 // de tela e sem o carregamento na frente; quando os dados chegam, montarS avisa ('pcp-dados'). Atualizar na Omie lê de novo (forcar).
 // Para não consultar a Omie duas vezes (ela é a parte lenta), usa os pedidos que a tela acabou de ler (pvs): só os em aberto, então ao abrir
 // o PCP ele completa a leitura da Omie (faturados dos últimos 35 dias) por trás. Sem o banco do PCP, não lê o resto nem mostra status.
-function pcpFundo(forcar,pvs){if(fundoVoo||(iniciado&&primeiraCarga))return fundo||Promise.resolve(); // já está lendo
+function pcpFundo(forcar,pvs,t0){if(fundoVoo||(iniciado&&primeiraCarga))return fundo||Promise.resolve(); // já está lendo
  if(!forcar&&!primeiraCarga)return Promise.resolve(); // já leu
  if(!iniciado){PODE=['pcp','gestor'].includes(NV.eu&&NV.eu.papel);document.body.dataset.pode=PODE?'1':'0'}
- fundoVoo=true;fundo=(iniciado?carregarTudo(!!forcar):carregarFundo(!!forcar,pvs||[])).catch(()=>{}).finally(()=>{fundoVoo=false});return fundo}
-async function carregarFundo(forcar,pvs){await lerPcp();if(!RAW.pcp.config||RAW.pcp.config.id==null)throw new Error('PCP sem configuração');
+ const tudo=!!(forcar&&t0),auto=tudo&&releAuto;if(tudo){releAuto=false;atualizando=true;ultimaOrigem='omie';clearTimeout(releT);FONTE.omie.deNovo=0}
+ fundoVoo=true;fundo=(iniciado?carregarTudo(!!forcar):carregarFundo(!!forcar,pvs||[])).catch(()=>{}).finally(()=>{fundoVoo=false;if(tudo){atualizando=false;fimAtualizar(t0,auto)}});return fundo}
+async function carregarFundo(forcar,pvs){if(forcar)for(const k of ['pcp','emb','plan'])FONTE[k].msg='atualizando';
+ try{await lerPcp()}finally{FONTE.pcp.msg=''}if(!RAW.pcp.config||RAW.pcp.config.id==null){FONTE.emb.msg=FONTE.plan.msg='';throw new Error('PCP sem configuração')}
  RAW.pvs=juntarPedidos(pvs,[]);omieParcial=true;Object.assign(FONTE.omie,{em:Date.now(),msg:'',erro:'',aviso:''});
- await Promise.all([lerEstoque(forcar).catch(()=>{}),lerProducao(forcar).catch(()=>{})]);
+ await Promise.all([lerEstoque(forcar).catch(()=>{}),lerProducao(forcar).catch(()=>{})]);FONTE.emb.msg=FONTE.plan.msg='';
  primeiraCarga=false;montarS();fontesBarra()}
+/* ---------- Atualizar (pedido do Thiago em 02/12: "sempre que eu clicar em atualizar eu quero que atualize todos os dados de planilhas,
+   banco de dados e Omie"): lê de novo as quatro fontes — o banco do PCP, a planilha de produção, o banco da embalagem e a Omie — e, no
+   arquivo único, a lista de Pedidos na Omie e da conferência (com as mesmas respostas, que o servidor acabou de guardar: não consulta a
+   Omie duas vezes). O Atualizar de Pedidos na Omie faz o mesmo, na ordem dele (pcpFundo com t0). A Omie só libera a mesma consulta
+   60 s depois da anterior (regra da Omie; a função "omie" devolve a resposta guardada nesse tempo): o que veio guardado de antes é
+   lido de novo sozinho quando ela libera, uma vez, e a barra diz a hora. ---------- */
+let atualizando=false,releT=0,releAuto=false,ultimaOrigem='pcp';
+async function atualizarTudo(auto){if(atualizando||primeiraCarga)return;atualizando=true;ultimaOrigem='pcp';const t0=Date.now();clearTimeout(releT);FONTE.omie.deNovo=0;fontesBarra();
+ try{await carregarTudo(true);
+  if(typeof omCarregar=='function'&&typeof OM!='undefined'&&OM.t&&!OM.carregando)await omCarregar(false)}
+ catch(e){}
+ finally{atualizando=false}
+ fimAtualizar(t0,!!auto)}
+const NOME_FONTE={omie:'a Omie',pcp:'o banco do PCP',plan:'a planilha',emb:'a embalagem'};
+function fimAtualizar(t0,auto){
+ const L=(NV.omieLog||[]).filter(x=>x.em>=t0&&x.call==='ListarPedidos'),novos=new Set(L.filter(x=>!x.cache).map(x=>x.k)),velhos=L.filter(x=>x.cache&&!novos.has(x.k));
+ clearTimeout(releT);FONTE.omie.velho=velhos.length>0;FONTE.omie.deNovo=0;
+ if(velhos.length&&!auto){const quando=Math.max(...velhos.map(x=>x.em))+61e3;FONTE.omie.deNovo=quando;releT=setTimeout(releOmie,Math.max(1000,quando-Date.now()))}
+ fontesBarra();
+ const err=Object.keys(NOME_FONTE).filter(k=>FONTE[k].erro).map(k=>NOME_FONTE[k]),hr=horaS(Date.now());
+ toast((err.length?`Atualizado às ${hr}, menos ${listaE(err)}: veja o aviso em cima.`:`Tudo atualizado às ${hr}: Omie, banco do PCP, planilha e embalagem.`)+
+  (FONTE.omie.deNovo?` A Omie só libera a mesma consulta 1 minuto depois da anterior: parte dos pedidos veio da leitura de pouco antes, e às ${horaS(FONTE.omie.deNovo)} o sistema lê de novo sozinho.`:''),
+  err.length?'er':'ok',FONTE.omie.deNovo?10000:5000)}
+// a releitura da Omie refaz o Atualizar de onde ele veio; ela não marca outra releitura
+function releOmie(){releT=0;FONTE.omie.deNovo=0;if(atualizando){fontesBarra();return}
+ if(ultimaOrigem==='omie'&&typeof omCarregar=='function'&&typeof OM!='undefined'&&!OM.carregando){releAuto=true;omCarregar(true);return}
+ if(iniciado&&!primeiraCarga)atualizarTudo(true);else fontesBarra()}
 const pcpLendo=()=>primeiraCarga&&(fundoVoo||iniciado); // só a primeira leitura: depois, o status antigo fica até chegar o novo
 function iniciarApp(v0){iniciado=true;PODE=['pcp','gestor'].includes(NV.eu&&NV.eu.papel);document.body.dataset.pode=PODE?'1':'0';
  // se Pedidos na Omie já leu (ou está lendo) o PCP em segundo plano, aproveita essa leitura em vez de ler tudo de novo
@@ -4143,13 +4282,20 @@ function linhaTempo(){
    h+=`<button type="button" class="tl-b pau" data-sit="${esc(o.num)}" style="grid-row:${row+1};grid-column:${t+2}/span ${span};--r:${r}" title="OP ${esc(o.num)}, ${esc(nomeK(o.k))}, pausada${esc(desde)}: ${esc(mot)}. Ainda precisa de ${esc(plural(n,'turno','turnos'))}. Fica fora da fila e não empurra as outras OPs. Clique para retomar ou mudar a situação." aria-label="OP ${esc(o.num)}, ${esc(nomeK(o.k))}, pausada na ${esc(m)}: ${esc(mot)}. Ainda precisa de ${esc(plural(n,'turno','turnos'))}. Retomar ou mudar a situação"><b>${span>1?'OP ':''}${esc(o.num)}</b><span>${esc(span>2?'pausada: '+mot:'pausada')}</span>${t+n>JANELA?'<i aria-hidden="true">›</i>':''}</button>`;t+=n}}
  return h+'</div>'}
 // botão da situação: clicando, muda Rodando, Na fila, Pausada e o molde
-function sitBotao(o){const st=situ(o),ed=aberta(o)&&PODE,mm=S.moldes[molde(o.k)],extra=!ed?'':mm?'volta '+voltaTxt(molde(o.k)):o.st==='pausada'&&o.pausa?o.pausa.motivo:'';
- return(ed?`<button type="button" class="pill p-${st[1]} sit-b${st[0]==='Rodando'?' vivo':''}" data-sit="${esc(o.num)}" aria-label="Mudar a situação da OP ${esc(o.num)}, hoje ${esc(st[0])}">${esc(st[0])}${IC.baixo}</button>`:`<span class="pill p-${st[1]}">${esc(st[0])}</span>`)+(extra?`<small class="hint">${esc(extra)}</small>`:'')}
+// cmp (Quadro geral): o motivo da pausa e a volta do molde vão no título do botão, para a linha não crescer
+function sitBotao(o,cmp){const s0=situ(o),st=cmp&&s0[0]==='Molde em manutenção'?['Manutenção',s0[1]]:s0,ed=aberta(o)&&PODE,mm=S.moldes[molde(o.k)],extra=!ed&&!cmp?'':mm?'volta '+voltaTxt(molde(o.k)):o.st==='pausada'&&o.pausa?o.pausa.motivo:'',tt=cmp&&extra?` title="${esc(s0[0]+': '+extra)}"`:'';
+ return(ed?`<button type="button" class="pill p-${st[1]} sit-b${st[0]==='Rodando'?' vivo':''}" data-sit="${esc(o.num)}"${tt} aria-label="Mudar a situação da OP ${esc(o.num)}, hoje ${esc(st[0])}${cmp&&extra?', '+esc(extra):''}">${esc(st[0])}${IC.baixo}</button>`:`<span class="pill p-${st[1]}"${tt}>${esc(st[0])}</span>`)+(extra&&!cmp?`<small class="hint">${esc(extra)}</small>`:'')}
 /* ---------- fila por injetora: uma injetora por linha e a OP numa linha só, como era (pedido do Thiago em 02/12) ---------- */
 const rot=t=>`<small class="q-l">${t}</small>`;
 const AGORA=`<span class="q-n agora">Agora</span>`;
 const ordem=n=>`<span class="q-n"><span aria-hidden="true">${n}</span><span class="sr">${n}ª da fila</span></span>`;
 // produzido: o trilho é a quantidade da OP e o preenchido é o que a planilha já tem; passou do previsto, a barra fica cheia e verde
+// Programação (pedido do Thiago em 02/12: "nº da OP, peça + matéria-prima, valor a produzir, quanto produziu, saldo, embaixo deles
+// a porcentagem, status e injetora"): um número por coluna; a barra com a % fica embaixo dos três
+function prdCols(pr,plan,key){const pct=plan>0?Math.round(pr/plan*100):0,ok=plan>0&&pr>=plan;
+ return`<div class="q-prd q9p${ok?' ok':''}"><span class="q-n9">${rot('A produzir')}<b>${fmt(plan)}</b> pç</span><span class="q-n9">${rot('Produzido')}<b>${fmt(pr)}</b> pç</span>`+
+  `<span class="q-n9 sal">${rot('Saldo')}<b>${fmt(Math.max(0,plan-pr))}</b> pç${pr>plan?`<small class="hint">passou ${fmt(pr-plan)}&nbsp;pç</small>`:ok?'<small class="hint">chegou na quantidade</small>':''}</span>`+
+  `<span class="q-bar9">${barra(key,Math.min(100,pct))}<b class="q-pct">${pct}%</b></span></div>`}
 function prdCel(pr,plan,key){const pct=plan>0?Math.round(pr/plan*100):0,ok=plan>0&&pr>=plan;
  return`<div class="q-prd${ok?' ok':''}"><span class="q-prd-l">${rot('Produzido')}<b class="q-pct">${pct}%</b></span><span class="q-prd-n"><b>${fmt(pr)}</b> de ${fmt(plan)}&nbsp;pç</span>${barra(key,Math.min(100,pct))}<small class="hint">${pr>plan?'passou '+fmt(pr-plan)+'&nbsp;pç do previsto':ok?'chegou na quantidade':'faltam '+fmt(plan-pr)+'&nbsp;pç'}</small></div>`}
 function linhaOP(o,pos,f,i){const pl=P.R.get(o.num),plan=planOP(o),pr=produzido(o),rod=o.st==='produzindo',pau=o.st==='pausada',fe=feita(o),a=!pau&&!fe&&atrasa(o),
@@ -4161,11 +4307,12 @@ function linhaOP(o,pos,f,i){const pl=P.R.get(o.num),plan=planOP(o),pr=produzido(
  // finalizar a qualquer hora, também antes de chegar na quantidade: às vezes produzem e não apontam na planilha
  const fin=PODE?`<button type="button" class="btn ${fe?'ok-b':'sec'} sm q-fin" data-encerrar="${esc(o.num)}" aria-label="Finalizar a OP ${esc(o.num)}">${fe?IC.ok:''}Finalizar</button>`:'';
  const aviso=!fe?'':`<p class="q-aviso" role="status">${IC.ok}<span>${rod?`Chegou na quantidade: ${fmt(pr)} de ${fmt(plan)} pç${pr>plan?', '+fmt(pr-plan)+' a mais':''}. A OP ${esc(o.num)} continua rodando e somando o que a planilha apontar até você finalizar.`:`A planilha já tem as ${fmt(plan)} pç da OP ${esc(o.num)}${pr>plan?' e mais '+fmt(pr-plan):''}. Ela não ocupa a injetora: finalize quando conferir.`}</span></p>`;
- return`<li class="oprow${rod?' agora':''}${pau?' pausada':''}${fe?' feita':''}${a?' late':''}${mv?'':' fixa'}" data-op="${esc(o.num)}"><span class="q-pos">${pos}${mv}</span>`+
-  `<div class="q-op"><span class="q-t">${pos?`<span class="q-pos-m">${pos}</span>`:''}${opLink(o.num)}</span><span class="q-pc">${esc(nomeK(o.k))}, ${fmt(o.cxs)}&nbsp;cx</span>${emConf(o.num)?'<small class="hint er">o molde está programado em outra injetora no mesmo turno</small>':''}${!pau&&pl.cego?`<small class="hint er">${pl.cego===o.num?'sem capacidade no cadastro: esta OP e as de trás dela ficam sem previsão':'sem previsão: a OP '+esc(pl.cego)+', na frente dela, está sem capacidade no cadastro'}</small>`:''}</div>`+
-  `<div class="q-ped">${rot('Pedidos')}<span>${pedLinks(o)}</span></div>`+
-  prdCel(pr,plan,'fila-'+o.num)+
-  `<div class="q-fim">${rot('Termina')}${fim}</div><div class="q-sit">${sitBotao(o)}${fin}</div><div class="q-act">${selMaq(o)}</div>${aviso}</li>`}
+ const nPed=new Set(o.vinc.map(v=>v[0])).size;
+ return`<li class="oprow q9${rod?' agora':''}${pau?' pausada':''}${fe?' feita':''}${a?' late':''}${mv?'':' fixa'}" data-op="${esc(o.num)}"><span class="q-pos">${pos}${mv}</span>`+
+  `<div class="q-op">${rot('OP')}<span class="q-t">${pos?`<span class="q-pos-m">${pos}</span>`:''}${opLink(o.num)}</span><span class="q-ped">${nPed?(nPed>1?'pedidos ':'pedido ')+pedLinks(o):'sem pedido'}</span></div>`+
+  `<div class="q-peca">${rot('Peça e MP')}<b>${esc(nomeK(o.k))}</b><small class="hint">${fmt(o.cxs)}&nbsp;cx × ${fmt(o.pcCx||cxDe(o.k))}&nbsp;pç</small>${emConf(o.num)?'<small class="hint er">o molde está programado em outra injetora no mesmo turno</small>':''}${!pau&&pl.cego?`<small class="hint er">${pl.cego===o.num?'sem capacidade no cadastro: esta OP e as de trás dela ficam sem previsão':'sem previsão: a OP '+esc(pl.cego)+', na frente dela, está sem capacidade no cadastro'}</small>`:''}</div>`+
+  prdCols(pr,plan,'fila-'+o.num)+
+  `<div class="q-fim">${rot('Termina')}${fim}</div><div class="q-sit">${rot('Situação')}${sitBotao(o)}${fin}</div><div class="q-act">${rot('Injetora')}${selMaq(o)}</div>${aviso}</li>`}
 // injetora sem OP rodando: a primeira linha diz o que fazer
 function nadaRodando(m,f){const prox=proximaDe(m),o=f.find(precisaRodar)||f[0],mol=molde(o.k),fora=S.ops.find(y=>y.st==='produzindo'&&molde(y.k)===mol&&y.maq!==m),
   porque=S.moldes[mol]?`, que volta da manutenção ${esc(voltaTxt(mol))}${voltaIdx(mol)<0?' (a data já passou)':''}`:fora?`, que está rodando na ${esc(fora.maq)}`:'',verMolde=S.moldes[mol]?' <button type="button" class="lk" data-aba="pcp-moldes">Ver o molde</button>':'';
@@ -4176,7 +4323,7 @@ function cartaoMaq(m,idx){const f=filaDe(m),run=rodandoEm(m),pz=S.ops.filter(o=>
   est=run?['rod','Rodando']:vai.length?['par','Parada']:['liv','Livre'];
  // a OP que chega na quantidade não sai sozinha da fila (pedido do Thiago em 02/12): o cabeçalho conta quantas esperam o PCP finalizar
  const nF=f.concat(pz).filter(feita).length,fatos=vai.length?[plural(vai.length,'OP programada','OPs programadas'),'faltam '+fmt(falta)+' pç',ult.fim?'fila termina '+slotTxt(ult.fim):'fila sem previsão']:f.length?[]:[pz.length?'só tem OP pausada':'nenhuma OP na fila'];
- let n=0,corpo='';
+ let n=0,corpo=f.length||pz.length?`<div class="q9h" aria-hidden="true"><span></span><span>OP</span><span>Peça e MP</span><span class="q9h-n"><span>A produzir</span><span>Produzido</span><span>Saldo</span></span><span>Termina</span><span>Situação</span><span>Injetora</span></div>`:'';
  const iMan=f.findIndex(o=>grupoFila(o)===2);
  if(f.length)corpo+=`<ol class="mq" aria-label="Fila da ${esc(m)}">${run||!vai.length?'':nadaRodando(m,f)}${f.map((o,i)=>(i===iMan&&iMan>0?`<li class="q-sub">${IC.chave}<span>Molde em manutenção: ${iMan===f.length-1?'esta OP fica':'estas OPs ficam'} no fim da fila até o molde voltar</span></li>`:'')+linhaOP(o,o.st==='produzindo'?AGORA:ordem(++n),f,i)).join('')}</ol>`;
  if(pz.length)corpo+=`<p class="q-sep">${pz.length===1?'Pausada':'Pausadas'}, fora da fila</p><ul class="mq" aria-label="OPs pausadas da ${esc(m)}">${pz.map((o,i)=>linhaOP(o,'',pz,i)).join('')}</ul>`;
@@ -4297,6 +4444,60 @@ function renderLinha(){const sm=semMaq();
  $('pcpAvisos').innerHTML=avisosPcp();
  $('linhaNota').innerHTML=sm.length?`<div class="aviso wa acao">${IC.info}<span>${esc(plural(sm.length,'OP está','OPs estão'))} sem injetora e não ${sm.length===1?'aparece':'aparecem'} na linha do tempo.</span><button type="button" class="btn sec sm" data-aba="pcp-sem">Escolher a injetora</button></div>`:'';
  $('tlTit').textContent='Turnos de '+slotTxt(slot(0))+' a '+slotTxt(slot(JANELA-1));$('linha').innerHTML=linhaTempo()}
+/* ---------- Quadro geral (pedido do Thiago em 02/12: "eu preciso de um quadro geral nesse estilo em programação", com a foto da
+   planilha de programação): todas as OPs abertas numa tabela só, uma linha por OP, com as colunas da planilha. Fica agrupado por
+   injetora, na ordem da fila (a que roda, a fila, as do molde em manutenção e as pausadas), e as sem injetora no fim. Saldo como na
+   planilha: produzido − quantidade (negativo = falta). Peças por dia é o que a programação conta: peças por turno × turnos × eficiência.
+   Saíram as duas colunas repetidas da planilha (total de caixas estimadas = qtde de caixas; peça + matéria = peça e MP) e entrou
+   "Precisa até", que a planilha não tem e é o que diz o atraso. ---------- */
+const QG_COLS=[['op','Nº de OP'],['pc','Peça'],['mp','Matéria-prima'],['mq','Injetora'],['st','Situação'],
+ ['cx','Qtde de caixas'],['pcx','Peças p/ caixa'],['qt','Qtde','Peças da OP: caixas × peças por caixa'],['fb','Total produzido','Soma da planilha de produção para a OP'],
+ ['cxp','Caixas prontas','Total produzido ÷ peças por caixa'],['sal','Saldo','Produzido menos a quantidade da OP: negativo é o que falta, positivo é o que passou'],
+ ['fi','Prev. de término','Turno em que a OP termina, contando a fila da injetora, a capacidade e a volta dos moldes'],
+ ['pr','Precisa até','A OP precisa estar pronta 1 dia antes da previsão do pedido mais cedo que ela atende'],
+ ['pd','Peças p/ dia','O que a programação conta por dia: peças por turno do cadastro × turnos × eficiência'],['de','Dias estimados','Quantidade ÷ peças por dia'],
+ ['dr','Dias restantes','O que falta ÷ peças por dia, sem contar a espera na fila'],['in','Início da prod.','A produção da planilha só entra na OP a partir desta data'],
+ ['pl','Planejada em','Data de planejamento: o dia em que a OP foi gerada'],['ped','Nº dos pedidos'],['ds','Descrição']];
+const QG_NUM=new Set(['cx','pcx','qt','pd','fb','cxp','sal','de','dr']),QG_DATA=new Set(['pl','in','fi','pr']);
+const pcDia=k=>{const p=PECAS[k];return p&&p.turno>0?TURNOS.reduce((s,t)=>s+capTurno(p,t),0)*EFP:0};
+const sinal=v=>v<0?'−'+fmt(-v):v>0?'+'+fmt(v):'0';
+function linhaGeral(o,desc){const pl=P.R.get(o.num)||{},plan=planOP(o),pr=produzido(o),pcx=o.pcCx||cxDe(o.k),[pc,mp]=o.k.split('|'),pd=pcDia(o.k),
+  rod=o.st==='produzindo',pau=o.st==='pausada',fe=feita(o),pz=!pau&&!fe?prazo(pl):null,a=!!(pz&&pz.atrasa),sal=pr-plan,pct=plan>0?Math.round(pr/plan*100):0,
+  peds=[...new Set(o.vinc.map(v=>v[0]))],ds=desc(o);
+ const fim=fe?['<span class="ok">Feita</span>',rod?'Chegou na quantidade e continua rodando até você finalizar':'Chegou na quantidade: finalize quando conferir']
+  :pau?['—','Pausada: fica fora da programação']:!o.maq?['—','Sem injetora: escolha a máquina para ter a previsão']
+  :pl.fim?[`<b${a?' class="er"':''}>${esc(slotTxt(pl.fim))}</b>`,a?(pz.passou?'O prazo já passou':pz.t)+', precisa até '+dm(pl.precisa):pl.espera?'Conta a espera do molde':'']
+  :['<span class="hint">sem previsão</span>',pl.cego?'Sem previsão: '+cegoTxt(o,pl):''];
+ const c=(k,html,x)=>`<td class="qc-${k}${QG_NUM.has(k)?' n':''}${QG_DATA.has(k)?' c':''}${x&&x.cls?' '+x.cls:''}"${x&&x.t?` title="${esc(x.t)}"`:''}${x&&x.st?` style="${x.st}"`:''}>${html}</td>`;
+ const pedTxt=peds.length?peds.slice(0,3).map(n=>`<button type="button" class="lk" data-abrir="${esc(n)}">${esc(n)}</button>`).join(', ')+(peds.length>3?` <button type="button" class="lk" data-op-det="${esc(o.num)}" title="Ver os ${peds.length} pedidos na janela da OP">+${peds.length-3}</button>`:''):'—';
+ const cel={op:c('op',`<button type="button" class="lk op-lk" data-op-det="${esc(o.num)}" title="Ver tudo da OP ${esc(o.num)}">${esc(o.num)}</button>`),
+  pc:c('pc',`<button type="button" class="lk" data-peca-det="${esc(o.k)}" title="${esc((ds?ds+'. ':'')+'Ver tudo da peça '+nomeK(o.k))}">${esc(pc)}</button>`),
+  mp:c('mp',esc(mp||'—')),mq:c('mq',o.maq?selMaq(o):selMaqPrev(o)),st:c('st',sitBotao(o,true)),
+  cx:c('cx',fmt(o.cxs)),pcx:c('pcx',pcx?fmt(pcx):'—'),qt:c('qt',fmt(plan)),fb:c('fb',`<b>${fmt(pr)}</b>`,{t:pct+'% da OP',st:`--p:${Math.min(100,pct)}%`}),
+  cxp:c('cxp',pcx?fmt1(pr/pcx):'—'),sal:c('sal',sinal(sal),{cls:sal<0?'neg':'pos'}),fi:c('fi',fim[0],{t:fim[1]}),
+  pr:c('pr',pl.precisa?dm(pl.precisa):'—',{cls:a?'er':pz?'wa':'',t:pl.precisa?'':'Nenhum pedido esperando esta OP'}),
+  pd:c('pd',pd?fmt(pd):'—',{t:pd?'':'Sem capacidade no cadastro: cadastre as peças por turno em Cadastro do PCP, aba Peças'}),
+  de:c('de',pd?fmt1(plan/pd):'—'),dr:c('dr',pd?fmt1(Math.max(0,-sal)/pd):'—'),
+  in:c('in',PODE?`<button type="button" class="lk" data-inicio="${esc(o.num)}" title="Mudar a data de início">${dm(o.ini)}</button>`:dm(o.ini)),
+  pl:c('pl',o.criada?dm(o.criada):'—'),ped:c('ped',pedTxt,{t:peds.length>3?'Pedidos '+peds.join(', '):''}),ds:c('ds',esc(ds||'—'),{t:ds})};
+ return`<tr data-op="${esc(o.num)}" class="${a?'qg-atr':pz?'qg-lim':fe?'qg-ok':''}${pau?' qg-pau':''}${rod?' qg-rod':''}">${QG_COLS.map(([k])=>cel[k]).join('')}</tr>`}
+function grupoGeral(chave,cab,ops,desc){return`<tbody data-maq="${esc(chave)}"><tr class="qg-g"><th colspan="${QG_COLS.length}" scope="rowgroup"><span class="qg-gl">${cab}</span></th></tr>${ops.map(o=>linhaGeral(o,desc)).join('')}</tbody>`}
+function renderGeral(){$('pcpAvisos').innerHTML=avisosPcp();const w=$('geral');
+ if(!S.ops.some(aberta)){w.innerHTML=`<div class="vazio-m">${IC.ok}<span><b>Nenhuma OP aberta.</b> As OPs geradas em Necessidade aparecem aqui.</span><button type="button" class="btn sec sm" data-ir="pcp-nec">Ir para Necessidade</button></div>`;return}
+ // descrição: a do item do pedido que a OP atende; sem pedido, a de qualquer pedido com a mesma peça + MP
+ const D=new Map();for(const p of S.peds)for(const it of p.itens)if(it.desc&&!D.has(it.k))D.set(it.k,it.desc);
+ const desc=o=>{for(const v of o.vinc){const p=S.peds.find(x=>x.num===v[0]),it=p&&p.itens[v[1]];if(it&&it.desc)return it.desc}return D.get(o.k)||''};
+ const outras=[...new Set(S.ops.filter(o=>aberta(o)&&o.maq&&!MAQS.includes(o.maq)).map(o=>o.maq))]; // injetora que saiu do cadastro
+ let h=`<table class="qg"><caption class="sr">Quadro geral das OPs abertas, por injetora</caption><thead><tr>${QG_COLS.map(([k,t,d])=>`<th class="qc-${k}" scope="col"${d?` title="${esc(d)}"`:''}>${t}</th>`).join('')}</tr></thead>`;
+ for(const m of MAQS.concat(outras)){const f=filaDe(m),pz=S.ops.filter(o=>o.maq===m&&o.st==='pausada').sort((a,b)=>a.seq-b.seq),run=rodandoEm(m),vai=f.filter(precisaRodar),
+   est=run?['rod','Rodando']:vai.length?['par','Parada']:['liv','Livre'],ops=f.concat(pz),falta=vai.reduce((s,o)=>s+Math.max(0,planOP(o)-produzido(o)),0),ult=vai.length?P.R.get(vai[vai.length-1].num):null,
+   fatos=ops.length?[plural(ops.length,'OP','OPs'),falta>0?'faltam '+fmt(falta)+' pç':'',ult?(ult.fim?'fila termina '+slotTxt(ult.fim):'fila sem previsão'):''].filter(Boolean):['nenhuma OP'];
+  h+=grupoGeral(m,`<b>${esc(m)}</b><span class="est e-${est[0]}">${est[1]}</span><span class="qg-gf">${fatos.map(t=>`<span>${esc(t)}</span>`).join('')}</span>`,ops,desc)}
+ const sm=semMaq();
+ if(sm.length)h+=grupoGeral('sem',`<b>Sem injetora</b><span class="est e-sem">${esc(plural(sm.length,'OP','OPs'))}</span><span class="qg-gf"><span>${PODE?'Escolha a injetora na coluna Injetora: a OP entra no fim da fila da máquina':'Ainda sem máquina'}</span></span>`,sm,desc);
+ // redesenhar (depois de trocar a injetora ou a situação) não pode jogar a tabela de volta para o começo
+ const sx=w.scrollLeft,sy=w.scrollTop;w.innerHTML=h+'</table>';w.scrollLeft=sx;w.scrollTop=sy;
+ const th=w.querySelector('thead th.qc-op');if(th)w.style.setProperty('--qg-l1',th.getBoundingClientRect().width+'px')}
 const GRUPOS_OP=[['abertas','Abertas',o=>o.st!=='concluida'&&o.st!=='cancelada'],['produzidas','Chegaram na quantidade',feita],['rodando','Rodando',o=>o.st==='produzindo'],['pausadas','Pausadas',o=>o.st==='pausada'],['manut','Molde em manutenção',o=>aberta(o)&&!!S.moldes[molde(o.k)]],['encerradas','Finalizadas e canceladas',o=>o.st==='concluida'||o.st==='cancelada'],['todas','Todas',()=>true]];
 function renderOps(){const q=nt($('busca').value).trim(),todas=S.ops.slice().sort((a,b)=>porNum(b.num,a.num));
  $('ctrlE').innerHTML=chips(GRUPOS_OP.map(([k,nm,f])=>[k,nm,todas.filter(f).length]),filtroOP,'fop');
@@ -4359,7 +4560,7 @@ function renderNec(){const L=necessidade(),A=L.filter(e=>e.sem>0),B=L.filter(e=>
  $('necCorpo').setAttribute('aria-labelledby','nab-'+abaNec);
  $('necHead').innerHTML=`<tr><th>Peça e MP</th>${sem?'<th class="r">Falta, sem OP</th>':''}<th>Precisa até</th><th class="r">Nos pedidos</th><th class="r">Na embalagem</th><th>OPs abertas: fabricado e saldo</th>${sem?'<th class="r"><span class="sr">Ação</span></th>':''}</tr>`;
  $('tNec').innerHTML=(sem?A:B).map((e,i)=>linhaNec(e,i,sem)).join('')||`<tr><td colspan="${sem?7:5}" class="empty">${!L.length?'Nenhum pedido em aberto e nenhuma OP aberta.':sem?'Nada sem OP: o que os pedidos pedem está na embalagem ou em alguma OP.':'Nenhuma peça em OP ou na embalagem para os pedidos em aberto.'}</td></tr>`}
-function renderPcp(){if(vista==='pcp-prog')renderFila();else if(vista==='pcp-sem')renderSem();else if(vista==='pcp-linha')renderLinha();else if(vista==='pcp-moldes')renderMoldes();else if(vista==='pcp-ops')renderOps();else if(vista==='pcp-nec')renderNec();
+function renderPcp(){if(vista==='pcp-prog')renderFila();else if(vista==='pcp-geral')renderGeral();else if(vista==='pcp-sem')renderSem();else if(vista==='pcp-linha')renderLinha();else if(vista==='pcp-moldes')renderMoldes();else if(vista==='pcp-ops')renderOps();else if(vista==='pcp-nec')renderNec();
  else if(vista==='pcp-cad')renderCad();
  else{const ls=S.prod.slice().reverse().slice(0,400),sem=SEMLIGA.plan.slice().reverse().slice(0,100);
   $('tProd').innerHTML=sem.map((l,i)=>`<tr class="sem-liga" style="--i:${i}"><td>${dm(l.data)}</td><td>${esc(l.turno)}</td><td>${esc(l.maquina)}</td><td>${esc(l.peca)} ${esc(l.materia)}<small class="hint er">sem ligação com uma peça</small></td><td class="r">${fmt(l.producao)} pç</td><td><button type="button" class="lk" data-ir="pcp-cad">Ligar o nome</button></td></tr>`).join('')+
@@ -4437,6 +4638,7 @@ const VIS={
  'pedidos-falta':{a:'pedidos',p:'Pedidos',t:'Falta fabricar',s:'Pedidos com itens sem caixa na embalagem e sem OP. Gere a OP aqui ou no PCP.'},
  'pedidos-prod':{a:'pedidos',p:'Pedidos',t:'Em produção',s:'Pedidos com itens em OP. O andamento vem da planilha de produção.'},
  'pcp-prog':{a:'pcp',p:'PCP',t:'Programação',s:'A fila de cada injetora: o que está rodando agora e o que entra depois.'},
+ 'pcp-geral':{a:'pcp',p:'PCP',t:'Programação',m:'pcp-prog',s:'Todas as OPs abertas numa tabela só, como a planilha de programação: injetora por injetora, na ordem da fila.'},
  'pcp-sem':{a:'pcp',p:'PCP',t:'Programação',m:'pcp-prog',s:'OPs geradas que ainda não têm injetora. Escolha a máquina: a OP entra no fim da fila dela.'},
  'pcp-moldes':{a:'pcp',p:'PCP',t:'Programação',m:'pcp-prog',s:'Moldes parados para manutenção, quando voltam e como a volta muda a previsão das OPs.'},
  'pcp-linha':{a:'pcp',p:'PCP',t:'Programação',m:'pcp-prog',s:'Quando cada OP começa e termina nos próximos cinco dias, injetora por injetora.'},
@@ -4473,7 +4675,7 @@ function navEstado(){
 function renderActs(){const F=faltas().length,b=(attr,ic,txt,sec)=>`<button type="button" class="btn ${sec?'sec ':''}sm" ${attr}>${IC[ic]}${txt}</button>`;
  if(!PODE){$('acts').innerHTML='';return}
  $('acts').innerHTML=vista==='pedidos-falta'&&F?b('data-gerar-op','plus','Gerar OP do que falta'):
-  vista==='pcp-prog'||vista==='pcp-linha'?b('data-sequenciar','sync','Sequenciar pela entrega'):vista==='pcp-nec'&&F?b('data-gerar-op','plus','Gerar OP do que falta'):''}
+  vista==='pcp-prog'||vista==='pcp-geral'||vista==='pcp-linha'?b('data-sequenciar','sync','Sequenciar pela entrega'):vista==='pcp-nec'&&F?b('data-gerar-op','plus','Gerar OP do que falta'):''}
 function render(){if(primeiraCarga){fontesBarra();return}const ant=entrada?{}:lerBarras();calcular();planejar();renderNav();fontesBarra();const a=VIS[vista].a;
  $('kpis').classList.toggle('hide',vista==='pcp-cad'||vista==='estoque-saldo');
  if(a==='pedidos'){kpisPedidos();if(vista==='pedidos-todos')renderTodos();else renderPedidos()}
@@ -4492,7 +4694,7 @@ function mostrar(v){
  if(window.UNICO)document.title=VIS[vista].t+' · Vitalbor';
  $('ctrl').classList.toggle('hide',!['pedidos-todos','pedidos-falta','pedidos-prod','pcp-ops','faturar-para','faturar-feito'].includes(vista));
  document.body.classList.toggle('sem-fab',vista==='pcp-cad');navEstado();entrada=true;render()}
-const ABAS={'pcp-prog':'fila','pcp-sem':'sem','pcp-linha':'linha','pcp-moldes':'moldes'},ORD_ABAS=Object.keys(ABAS);
+const ABAS={'pcp-prog':'fila','pcp-geral':'geral','pcp-sem':'sem','pcp-linha':'linha','pcp-moldes':'moldes'},ORD_ABAS=Object.keys(ABAS);
 function aba(v,foco){alvoEntrada=$('painel-'+ABAS[v]);mostrar(v);try{history.replaceState(null,'','#'+vista)}catch(er){}if(foco)$('aba-'+ABAS[vista]).focus()}
 function ir(v,marca){if(fabAberto)fab(false);mostrar(v);try{history.replaceState(null,'','#'+vista)}catch(er){}$('side').classList.remove('open');$('sscrim').classList.remove('on');window.scrollTo(0,0);if(marca)marcar(marca)}
 
@@ -4773,7 +4975,7 @@ document.addEventListener('click',e=>{const t=e.target;
  const tl=t.closest('[data-tile]');if(tl){abrirFilaDe(tl.dataset.tile);return}
  const na=t.closest('[data-nec-aba]');if(na){necAba(na.dataset.necAba,na.getAttribute('role')==='tab');return}
  const ab2=t.closest('[data-aba]');if(ab2){aba(ab2.dataset.aba,ab2.getAttribute('role')==='tab');return}
- if(t.closest('[data-atualizar]')){carregarTudo(true);return}
+ if(t.closest('[data-atualizar]')){atualizarTudo();return}
  if(cadClique(t))return;
  const go=t.closest('[data-gerar-op]');if(go){dlgOP(go.dataset.gerarOp||'');return}
  const rp=t.closest('[data-reimprimir]');if(rp){dlgReimprimir(rp.dataset.reimprimir);return}
