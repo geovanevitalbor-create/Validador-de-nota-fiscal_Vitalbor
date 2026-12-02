@@ -874,6 +874,34 @@ body.nv-boot .side,body.nv-boot .main{visibility:hidden}
 .btn.sec:disabled:active{background:var(--card);border-color:var(--bds);color:var(--tx)}
 .btn.ton:disabled:hover,.btn.ton:disabled:active{background:var(--pri-soft);color:var(--ac)}
 
+/* ===== Pedidos para conferir no Validar nota (02/12/2026): botão com cara de campo, que abre a lista com busca e caixinhas ===== */
+.psel{position:relative}
+.psel-b{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;height:40px;padding:0 32px 0 12px;border:1px solid var(--bds);border-radius:var(--r-campo);background:var(--card);color:var(--tx);cursor:pointer;
+ background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;transition:border-color .15s,box-shadow .18s}
+.psel-b:hover{border-color:var(--bdh)}
+.psel-b:focus-visible,.psel-b[aria-expanded=true]{border-color:var(--pri);box-shadow:0 0 0 3px var(--ring)}
+.psel-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.psel-pop{position:absolute;z-index:40;left:0;right:0;top:calc(100% + 6px);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;max-height:min(460px,70vh);background:var(--card);border:1px solid var(--bd);border-radius:var(--r-card);box-shadow:var(--pop);overflow:hidden}
+.psel-q{padding:10px 10px 6px}
+.psel-st{padding:0 14px;font-size:12.5px;color:var(--mut)}
+.psel-st:empty{display:none}
+.psel-st span{display:block;padding:2px 0 6px}
+.psel-st .er{color:var(--er)}
+.psel-lista{overflow:auto;padding:2px 6px 8px;overscroll-behavior:contain}
+.psel-g{display:flex;align-items:center;gap:8px;margin:10px 8px 4px;font-size:12.5px;font-weight:650;color:var(--mut)}
+.psel-g i{font-style:normal;min-width:20px;height:18px;padding:0 6px;border-radius:999px;background:var(--sunk2);display:inline-grid;place-items:center;font-size:11.5px}
+.psel-v{margin:4px 8px 8px;font-size:13px;color:var(--mut)}
+.psel-i{display:grid;grid-template-columns:20px auto minmax(0,1fr);grid-template-areas:"c n cli" "c m m";gap:1px 10px;align-items:center;padding:8px;border-radius:9px;cursor:pointer}
+.psel-i:hover{background:var(--sunk)}
+.psel-i.on{background:var(--pri-soft)}
+.psel-i.off{opacity:.55;cursor:not-allowed}
+.psel-i input{grid-area:c;margin:0}
+.psel-n{grid-area:n;font-weight:750;font-stretch:var(--w-num);font-size:15px}
+.psel-c{grid-area:cli;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.psel-m{grid-area:m;font-size:12px;color:var(--mut)}
+.psel-f{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid var(--bd);background:var(--sunk)}
+.psel-f>span{flex:1;font-size:13px;color:var(--mut)}
+
 /* ===================== PCP (só nas áreas do PCP) ===================== */
 
 
@@ -1744,6 +1772,26 @@ body.sem-fab :where(#pcpRaiz,#pcpCamada,#printArea) .fab-wrap{display:none}
 :where(#pcpRaiz,#pcpCamada,#printArea) .nec-abas{margin-bottom:12px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .ab-n.neutro{background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 1px var(--bd)}
 
+:where(#pcpRaiz,#pcpCamada,#printArea) .op-lk{font-weight:750}
+:where(#pcpRaiz,#pcpCamada,#printArea) .lk.nec-pc{display:block;color:var(--tx);font-size:inherit;text-align:left}
+:where(#pcpRaiz,#pcpCamada,#printArea) .lk.nec-pc:hover{color:var(--ac);text-decoration:underline}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-and>b{display:block;font-size:14.5px;line-height:1.45}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-and .prog{display:block;margin-top:10px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-sit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f dd .dr-sit small.hint{display:none}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-fatos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0 0 18px;background:var(--bd);border:1px solid var(--bd);border-radius:var(--r-card);overflow:hidden}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f{background:var(--card);padding:10px 14px;min-width:0}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f dt{font-size:12.5px;color:var(--mut);margin:0 0 3px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f dd{margin:0;font-weight:650;font-size:14px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f dd small.hint{display:block;margin:2px 0 0;font-weight:500}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f.er dd{color:var(--er)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-f.ok dd{color:var(--ok)}
+:where(#pcpRaiz,#pcpCamada,#printArea) .dr-t{margin:18px 0 8px;font-size:14px;font-weight:750}
+:where(#pcpRaiz,#pcpCamada,#printArea) td .ok,:where(#pcpRaiz,#pcpCamada,#printArea) .dr-b .ok{color:var(--ok)}
+:where(#pcpRaiz,#pcpCamada,#printArea) td .er{color:var(--er)}
+:where(#pcpRaiz,#pcpCamada,#printArea) table.nec td small.hint.ok{color:var(--ok)}
+@media (max-width:560px){:where(#pcpRaiz,#pcpCamada,#printArea) .dr-fatos{grid-template-columns:minmax(0,1fr)}}
+
 
 /* ===================== arquivo único: validador + PCP ===================== */
 body:has(#side.open) #fab{opacity:0;pointer-events:none}
@@ -1948,7 +1996,15 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
   <div class="grid2">
    <div class="panel">
     <div class="pt"><div><h2><span class="nb">1</span>Pedido do cliente</h2><p>Anexe o pedido que o cliente mandou ou escolha um que já está guardado.</p></div></div>
-    <div class="f" style="margin-bottom:12px"><label for="sel">Pedido guardado</label><select id="sel" onchange="pick()"></select></div>
+    <div class="f psel" id="psel" style="margin-bottom:12px"><label for="psel-b">Pedidos</label>
+     <button type="button" class="psel-b" id="psel-b" aria-haspopup="dialog" aria-expanded="false" aria-controls="psel-pop" onclick="pselAbrir()"><span id="psel-t">Nenhum, vou preencher agora</span></button>
+     <div class="psel-pop hide" id="psel-pop" role="dialog" aria-label="Escolher os pedidos para conferir">
+      <div class="psel-q"><input type="search" id="psel-q" placeholder="Buscar nº, cliente ou peça" aria-label="Buscar pedido" autocomplete="off" oninput="pselR()"></div>
+      <div class="psel-st" id="psel-st" aria-live="polite"></div>
+      <div class="psel-lista" id="psel-lista"></div>
+      <div class="psel-f"><span id="psel-n" aria-live="polite">Nenhum marcado</span><button type="button" class="btn ghost sm" onclick="pselLimpar()">Desmarcar</button><button type="button" class="btn sm" id="psel-ok" onclick="pselUsar()" disabled>Usar o pedido</button></div>
+     </div>
+    </div>
     <label class="drop" id="pdrop"><input class="sr" type="file" accept=".pdf,.json,.csv,.txt" onchange="loadF('p',this)"><span class="di"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/></svg></span><span class="dt"><b>Solte aqui o PDF do pedido</b><small>ou clique para escolher. Também aceita JSON, CSV e TXT.</small></span></label>
     <div id="pe"></div>
     <div id="pf" class="docs">
@@ -2510,6 +2566,12 @@ function omNatureza(det){const cs=[...new Set((det||[]).map(d=>omCfop(d&&d.produ
  const venda=cs.every(c=>/^[567]\.1\d\d$/.test(c)),lista=cs.join(', ');if(!venda)return'CFOP '+lista;
  const nome=cs.every(c=>/\.101$/.test(c))?'VENDA DE PRODUÇÃO DO ESTABELECIMENTO':cs.every(c=>/\.102$/.test(c))?'VENDA DE MERCADORIA':'VENDA';return nome+' (CFOP '+lista+')'}
 function omParcelas(pv){const l=pv&&pv.lista_parcelas;const a=Array.isArray(l)?l:l&&Array.isArray(l.parcela)?l.parcela:[];return a.slice().sort((x,y)=>(omN(x.numero_parcela)||0)-(omN(y.numero_parcela)||0))}
+// prazo do pedido em dias, como o pedido do cliente diz ("30/60/90"): pelos dias de cada parcela ou, sem eles, pela distância do
+// vencimento até a previsão de faturamento (a Omie conta os vencimentos a partir dela). Sem parcelas ou sem previsão, fica vazio.
+function omPrazo(pv){const c=(pv&&pv.cabecalho)||{},base=omData(c.data_previsao),P=omParcelas(pv);if(!P.length)return'';
+ const d=P.map(x=>{const q=omN(x.quantidade_dias);if(isFinite(q)&&q>=0)return Math.round(q);const v=omData(x.data_vencimento);
+  return v&&base?Math.round((Date.parse(v+'T00:00:00Z')-Date.parse(base+'T00:00:00Z'))/864e5):NaN});
+ return d.every(x=>isFinite(x)&&x>=0)?d.join('/'):''}
 function omMapa(pv,cli,tr,extra){pv=pv||{};extra=extra||{};const c=pv.cabecalho||{},det=Array.isArray(pv.det)?pv.det:[],T=pv.total_pedido||{},fr=pv.frete||{},ia=pv.informacoes_adicionais||{};
  const tot=(ks,f)=>{const v=omPega(T,ks);return omMo(v!==undefined?v:omSoma(det,f))},imp=(d,g,k)=>d&&d.imposto&&d.imposto[g]?d.imposto[g][k]:undefined;
  const pc=String(ia.numero_pedido_cliente||'').trim(),dad=String(ia.dados_adicionais_nf||'').trim();
@@ -2590,7 +2652,7 @@ let peds=ld('vn_peds',[]),hs=ld('vn_hist',[]),cfg=Object.assign({c1:'#3e4094',c2
 
 function fld(w,[k,l,t,full]){const id=w+'_'+k;return `<div class="f ${full?'':'s6'}"><label for="${id}">${l}</label>${t=='a'?`<textarea id="${id}"></textarea>`:`<input id="${id}" ${t=='d'?'type="date"':''} ${k=='uf'?'class="up" list="dl-uf" maxlength="2"':''} autocomplete="off">`}</div>`}
 function uiLists(){$('dl-trs').innerHTML=trs.map(t=>`<option value="${esc(t)}">`).join('');const cl=[...new Set(peds.map(p=>p.cliente).concat(clis.map(c=>c.nome)).filter(Boolean))].sort((a,b)=>a.localeCompare(b));$('dl-cli').innerHTML=cl.map(c=>`<option value="${esc(c)}">`).join('')}
-function build(){$('sel').innerHTML='<option value="">Nenhum, vou preencher agora</option>'+peds.map((p,i)=>`<option value="${i}">${esc(p.numero)} – ${esc(p.cliente)}</option>`).join('');uiLists()}
+function build(){pselLigar();if(!$('psel-pop').classList.contains('hide'))pselR();uiLists()}
 function applyCfg(){if(cfg.c1=='#3d3f96')cfg.c1='#3e4094';if(cfg.c2=='#f08a24')cfg.c2='#f48634'; /* cores padrão antigas = as do logo */
  const r=document.documentElement.style;r.setProperty('--brand',cfg.c1);r.setProperty('--brand2',cfg.c2);$('c1').value=cfg.c1;$('c2').value=cfg.c2;$('tab').value=cfg.tab||'';$('dsc').checked=!!cfg.dsc;
  $('logo').innerHTML=cfg.logo?'<img alt="Vitalbor" src="'+cfg.logo+'">':LOGO0; /* a imagem escondida vai para os PDFs */
@@ -2628,8 +2690,58 @@ function loadF(w,i){const f=i.files[0],e=$(w+'e');if(!f)return;i.value='';if(/\.
  if(!o||!Object.values(o).some(Boolean)){uiDrop(w+'drop','err',f.name,'Não reconheci o conteúdo deste arquivo.');e.innerHTML=note('er','Não consegui ler o arquivo. Preencha os campos à mão.');return}
  fill(w,w=='n'?NF:PF,o);if(w=='n'&&o.numero&&!$('p_numero').value){$('p_numero').value=o.numero;uiRefresh()}const k=o.itens?o.itens.split('\n').filter(Boolean).length:0;
  uiDrop(w+'drop','done',f.name,k?k+(k>1?' itens lidos.':' item lido.'):'Arquivo lido.');e.innerHTML=note('ok','Confira os campos preenchidos antes de validar.')};r.onerror=()=>uiDrop(w+'drop','err',f.name);r.readAsText(f)}
-function pick(){const i=$('sel').value;if(i!=='')fill('p',PF,peds[i])}
-function lancar(){const p=get('p',PF);if(!p.numero){toast('Informe o nº do pedido para guardar.','er');$('p_numero').focus();return}const i=peds.findIndex(x=>x.numero==p.numero);if(i>=0)peds[i]=p;else peds.push(p);sv('vn_peds',peds);build();fill('p',PF,p);$('sel').value=peds.findIndex(x=>x.numero==p.numero);toast('Pedido '+p.numero+' guardado.','ok')}
+/* ---------- pedidos para conferir (pedido do Thiago em 02/12/2026: "o validador não está mostrando todos os pedidos, eu quero poder
+   selecionar mais de um"): os em aberto na Omie (pedidos de venda e orçamentos, a mesma carteira de Pedidos na Omie) e os guardados
+   no validador. Marcando vários, os itens se somam no lado do pedido, para conferir com uma nota só. ---------- */
+let pselMarc=new Set(),pselUsados=[],pselTimer=0,pselLigado=false;
+const pselTemOm=()=>typeof OM!='undefined'&&(NV.on||OM.ped.length>0);
+function pselLista(){const om=pselTemOm()?OM.ped.map(pv=>({pv,r:omResumo(pv)})).filter(x=>!x.r.fat&&!x.r.canc&&!x.r.soSobras):[];
+ return[...om.map(({pv,r})=>({k:'om:'+r.cod,tipo:'om',num:r.num,cli:omNomeCli(r.cli),prev:r.prev,orc:r.etapa==='00',itens:r.itens-r.sobras,pv})),
+  ...peds.map(p=>({k:'vn:'+p.numero,tipo:'vn',num:String(p.numero||''),cli:p.cliente||'',p}))]}
+function pselLigar(){if(pselLigado)return;pselLigado=true;
+ $('psel-lista').addEventListener('change',e=>{const c=e.target.closest('[data-pk]');if(!c)return;if(c.checked)pselMarc.add(c.dataset.pk);else pselMarc.delete(c.dataset.pk);c.closest('.psel-i').classList.toggle('on',c.checked);pselRodape()})}
+function pselAbrir(){if(!$('psel-pop').classList.contains('hide')){pselFechar();return}
+ pselMarc=new Set(pselUsados);$('psel-pop').classList.remove('hide');$('psel-b').setAttribute('aria-expanded','true');$('psel-q').value='';
+ if(NV.on&&typeof omCarregar=='function'&&!OM.t&&!OM.carregando)omCarregar(false);
+ pselR();setTimeout(()=>$('psel-q').focus(),20);let sig=pselSig();clearInterval(pselTimer);pselTimer=setInterval(()=>{const s=pselSig();if(s!==sig){sig=s;pselR()}},600);
+ document.addEventListener('mousedown',pselFora,true);document.addEventListener('keydown',pselTecla,true)}
+function pselFechar(){$('psel-pop').classList.add('hide');$('psel-b').setAttribute('aria-expanded','false');clearInterval(pselTimer);document.removeEventListener('mousedown',pselFora,true);document.removeEventListener('keydown',pselTecla,true)}
+function pselFora(e){if(!$('psel').contains(e.target))pselFechar()}
+function pselTecla(e){if(e.key==='Escape'){e.preventDefault();pselFechar();$('psel-b').focus()}}
+const pselSig=()=>typeof OM!='undefined'?[OM.t,OM.carregando,OM.prog?OM.prog.p:0,OM.erro,OM.ped.length,Object.keys(omCli).length].join('|'):'';
+function pselR(){const q=nt($('psel-q').value),L=pselLista(),
+  f=x=>!q||nt(x.num+' '+x.cli+' '+(x.p?x.p.itens:(x.pv.det||[]).map(d=>(d.produto||{}).descricao).join(' '))).includes(q),
+  om=L.filter(x=>x.tipo=='om'&&f(x)),vn=L.filter(x=>x.tipo=='vn'&&f(x)),lendo=typeof OM!='undefined'&&OM.carregando;
+ const st=!NV.on&&!pselTemOm()?'A Omie não está ligada: aparecem só os pedidos guardados no validador.':lendo?'Lendo os pedidos em aberto na Omie'+(OM.prog?', '+OM.prog.p+'%':'')+'…':OM.erro?'A Omie não respondeu: '+OM.erro:'';
+ $('psel-st').innerHTML=st?`<span class="${OM.erro&&!lendo?'er':''}">${esc(st)}</span>`:'';
+ const it=x=>{const on=pselMarc.has(x.k),naNota=x.tipo=='om'&&OMC&&'om:'+OMC.cod===x.k;
+  const meta=x.tipo=='om'?[x.orc?'Orçamento':'',x.prev?'previsão '+fmt(x.prev):'',plural(x.itens,'item','itens'),naNota?'já está no lado da nota':''].filter(Boolean).join(' · '):'guardado no validador';
+  return`<label class="psel-i${on?' on':''}${naNota?' off':''}"><input type="checkbox" data-pk="${esc(x.k)}"${on?' checked':''}${naNota?' disabled':''}><span class="psel-n">${esc(x.num||'sem nº')}</span><span class="psel-c">${esc(x.cli||(x.tipo=='om'?'buscando o cliente…':'sem cliente'))}</span><span class="psel-m">${esc(meta)}</span></label>`};
+ $('psel-lista').innerHTML=(pselTemOm()?`<p class="psel-g">Em aberto na Omie <i>${om.length}</i></p>`+(om.map(it).join('')||`<p class="psel-v">${lendo?'Carregando os pedidos…':q?'Nada com essa busca.':'Nenhum pedido em aberto na Omie.'}</p>`):'')+
+  `<p class="psel-g">Guardados no validador <i>${vn.length}</i></p>`+(vn.map(it).join('')||`<p class="psel-v">${q?'Nada com essa busca.':'Nenhum pedido guardado. Use Guardar pedido, embaixo dos itens.'}</p>`);
+ pselRodape()}
+function pselRodape(){const n=pselMarc.size,b=$('psel-ok');$('psel-n').textContent=n?plural(n,'pedido marcado','pedidos marcados'):'Nenhum marcado';b.disabled=!n;b.textContent=n>1?'Somar os '+n+' pedidos':'Usar o pedido'}
+function pselLimpar(){pselMarc.clear();$('psel-lista').querySelectorAll('[data-pk]').forEach(c=>{c.checked=false;c.closest('.psel-i').classList.remove('on')});pselRodape()}
+function pselTitulo(sel){$('psel-t').textContent=!sel.length?'Nenhum, vou preencher agora':sel.length==1?sel[0].num+(sel[0].cli?' · '+sel[0].cli:''):plural(sel.length,'pedido','pedidos')+': '+sel.map(x=>x.num).join(', ')}
+// junta os itens dos pedidos marcados: a mesma peça com o mesmo unitário vira uma linha só, somando quantidade e total
+function pselJuntar(T){const L=[];T.join('\n').split(/\r?\n/).filter(l=>l.trim()).forEach(l=>{const[d='',q='',u='',t='']=l.split(';').map(v=>v.trim()),x=L.find(y=>nt(y.d)===nt(d)&&eq(num(y.u),num(u),.005));
+ if(x){x.qn+=qNum(q)||0;x.tn+=num(t)||0;x.n++}else L.push({d,q,u,t,qn:qNum(q)||0,tn:num(t)||0,n:1})});
+ return L.map(x=>x.n>1?[x.d,x.qn.toLocaleString('pt-BR',{maximumFractionDigits:4,useGrouping:false}),x.u,x.tn.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})]:[x.d,x.q,x.u,x.t]).map(a=>a.join(';')).join('\n')}
+async function pselUsar(){const sel=pselLista().filter(x=>pselMarc.has(x.k));if(!sel.length)return;pselFechar();
+ const busca=sel.some(x=>x.tipo=='om')?toast('Buscando os dados dos pedidos na Omie…'):null;
+ try{const P=[];for(const x of sel){if(x.tipo=='vn'){P.push({num:x.num,cli:x.p.cliente||'',transp:x.p.transp||'',prazo:x.p.prazo||'',itens:x.p.itens||''});continue}
+   const pv=x.pv,c=pv.cabecalho||{},fr=pv.frete||{},[cli,tr]=await Promise.all([omCliente(c.codigo_cliente),fr.codigo_transportadora?omCliente(fr.codigo_transportadora):null]);
+   // a sobra do faturamento parcial (item com 0 ou 1 pç) não é pedido: fica fora, como no quadro da Omie
+   const m=omMapa(Object.assign({},pv,{det:(pv.det||[]).filter(d=>!omSobra(d))}),cli,tr,{});x.cli=x.cli||m.cliente;
+   P.push({num:x.num,cli:m.cliente||omNomeCli(c.codigo_cliente),transp:m.transp,prazo:omPrazo(pv),itens:m.itens})}
+  const uni=a=>[...new Set(a.map(v=>String(v||'').trim()).filter(Boolean))],clis=uni(P.map(p=>p.cli)),trs=uni(P.map(p=>p.transp)),pzs=uni(P.map(p=>p.prazo));
+  const o={numero:P.map(p=>p.num).join(', '),cliente:clis.join(' / '),transp:trs.join(' / '),prazo:pzs.length==1?pzs[0]:'',itens:pselJuntar(P.map(p=>p.itens))};
+  PF.forEach(([k])=>$('p_'+k).value=o[k]||'');uiItLoad('p');uiRefresh();pselUsados=sel.map(x=>x.k);pselTitulo(sel);
+  const av=[];if(clis.length>1)av.push('são de clientes diferentes ('+clis.join(', ')+'), e a nota é de um cliente só');if(pzs.length>1)av.push('têm prazos diferentes ('+pzs.join(', ')+'): o prazo ficou em branco, informe o da nota');
+  $('pe').innerHTML=note(av.length?'wa':'ok',esc((sel.length>1?plural(sel.length,'pedido somado','pedidos somados')+': '+P.map(p=>p.num).join(', ')+'. A conferência soma as linhas da mesma peça.':'Pedido '+P[0].num+' carregado.')+(av.length?' Atenção: os pedidos '+av.join('; ')+'.':'')));
+  busca&&busca.remove()}
+ catch(e){busca&&busca.remove();toast(e.message,'er')}}
+function lancar(){const p=get('p',PF);if(!p.numero){toast('Informe o nº do pedido para guardar.','er');$('p_numero').focus();return}const i=peds.findIndex(x=>x.numero==p.numero);if(i>=0)peds[i]=p;else peds.push(p);sv('vn_peds',peds);build();fill('p',PF,p);pselUsados=['vn:'+p.numero];pselTitulo([{num:String(p.numero),cli:p.cliente||''}]);toast('Pedido '+p.numero+' guardado.','ok')}
 const eq=(a,b,t=.01)=>Math.abs(a-b)<=t,like=(a,b)=>{a=nt(a);b=nt(b);return a&&b&&(a==b||a.includes(b)||b.includes(a))};
 
 /* ===================== CONFERÊNCIA ===================== */
@@ -2657,7 +2769,7 @@ async function salvar(f){if(!last)return false;{const h0=hs.find(x=>x.id==last.s
  let ok,erro='';if(NV.on){h.omie=OMC&&last.omie==OMC.cod?OMC.cod:null;h.omieSnap=h.omie?OMC.snap:null;const r=await NV.histSalvar(h);ok=r.ok;erro=r.msg||'';if(ok)last.sid=h.id;else if(!h.id)hs.splice(hs.indexOf(h),1)}else ok=sv('vn_hist',hs);
  const m=ok?'Salvo no histórico.':NV.on?'Não salvou: '+erro:'Não foi possível salvar neste navegador.';$('msg').textContent=m;if(!f||!ok)toast(ok?'Análise salva no histórico.':m,ok?'ok':'er');omBotao();return ok}
 async function fat(){if(await salvar(true)){$('msg').textContent='Liberada para faturar e salva no histórico.';toast('Nota liberada para faturar.','ok')}}
-function limpar(){[...document.querySelectorAll('#pf input,#pf textarea,#nf input,#nf textarea')].forEach(e=>e.value='');$('sel').value='';$('pe').innerHTML=$('ne').innerHTML='';$('res').classList.add('hide');last=null;uiLive=false;uiFilter='all';uiResult.sealed=false;OMC=null;omTrancar();uiIt.p=[];uiIt.n=[];uiItRender('p');uiItRender('n');uiDrop('pdrop','');uiDrop('ndrop','');uiNow()}
+function limpar(){[...document.querySelectorAll('#pf input,#pf textarea,#nf input,#nf textarea')].forEach(e=>e.value='');pselUsados=[];pselMarc.clear();pselTitulo([]);$('pe').innerHTML=$('ne').innerHTML='';$('res').classList.add('hide');last=null;uiLive=false;uiFilter='all';uiResult.sealed=false;OMC=null;omTrancar();uiIt.p=[];uiIt.n=[];uiItRender('p');uiItRender('n');uiDrop('pdrop','');uiDrop('ndrop','');uiNow()}
 
 /* ===================== HISTÓRICO ===================== */
 function flt(){const a=$('di').value,b=$('df').value,s=$('fs').value,q=nt($('hq').value);return hs.filter(h=>{const d=dia(h);return(!a||d>=a)&&(!b||d<=b)&&(!s||(s=='OK')==h.ok)&&(!q||nt([h.pedido,h.nota,h.cliente,h.transp].join(' ')).includes(q))})}
@@ -2745,10 +2857,16 @@ function checks2(p,n){const C=[],add=(t,st,d)=>C.push({t,st,d}),miss=(t,d)=>add(
  const dias=parseInt((p.prazo||'').match(/\d+/)),em=dt(n.emissao),v1=dt(n.venc1);
  if(isFinite(dias)){if(!em||!v1)miss('Vencimento da 1ª parcela','Informe emissão e vencimento na nota');else{const x=new Date(em+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+dias);const e=x.toISOString().slice(0,10);add('Vencimento da 1ª parcela',e==v1?'ok':'er',`Esperado ${fmt(e)} (emissão + ${dias} dias) | Nota: ${fmt(v1)}`)}}
  if(!P.length||!N.length)miss('Peças, quantidades e valores','Preencha os itens do pedido e da nota');
- else{P.forEach(([d,q,u,s])=>{const m=N.find(x=>same(x[0],d));if(!m){add('Peça: '+sp(d),'er','Não encontrada na nota');return}
-   const e=[];if(!eq(num(q),num(m[1]),.001))e.push(`quantidade ${q}${cxTxt(d,num(q))} × ${m[1]}${cxTxt(m[0],num(m[1]))}`);if(!eq(num(u),num(m[2]),.005))e.push(`valor unit. ${u} × ${m[2]}`);if(isFinite(num(s))&&isFinite(num(m[3]))&&!eq(num(s),num(m[3]),.01))e.push(`total ${s} × ${m[3]}`);
-   add('Peça: '+sp(d),e.length?'er':'ok',e.length?'Pedido × nota: '+e.join('; '):`Quantidade ${q}${cxTxt(d,num(q))}, unit. ${u}, total ${s||'—'} conferem`)});
-  N.filter(x=>!P.some(y=>same(x[0],y[0]))).forEach(x=>add('Peça na nota: '+sp(x[0]),'er','Não consta no pedido'));
+ else{const GP=itGrupos(P.map(([d,q,u,t])=>({d,q,u,t}))),GN=itGrupos(N.map(([d,q,u,t])=>({d,q,u,t})));
+  GP.forEach(g=>{const d=g.d,mg=GN.find(x=>same(x.d,d));if(!mg){add('Peça: '+sp(d),'er','Não encontrada na nota');return}
+   if(g.L.length==1&&mg.L.length==1){const{q,u,t:s}=g.L[0],m=mg.L[0];
+    const e=[];if(!eq(num(q),num(m.q),.001))e.push(`quantidade ${q}${cxTxt(d,num(q))} × ${m.q}${cxTxt(m.d,num(m.q))}`);if(!eq(num(u),num(m.u),.005))e.push(`valor unit. ${u} × ${m.u}`);if(isFinite(num(s))&&isFinite(num(m.t))&&!eq(num(s),num(m.t),.01))e.push(`total ${s} × ${m.t}`);
+    add('Peça: '+sp(d),e.length?'er':'ok',e.length?'Pedido × nota: '+e.join('; '):`Quantidade ${q}${cxTxt(d,num(q))}, unit. ${u}, total ${s||'—'} conferem`);return}
+   // mais de uma linha da mesma peça: compara a soma das quantidades e dos totais, e os unitários como lista
+   const lin=` (${plural(g.L.length,'linha','linhas')} no pedido, ${plural(mg.L.length,'linha','linhas')} na nota)`,fq=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:4,useGrouping:false}),fu=a=>a.map(v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4})).join(' e ')||'—';
+   const e=[];if(!eq(g.q,mg.q,.001))e.push(`quantidade ${fq(g.q)}${cxTxt(d,g.q)} × ${fq(mg.q)}${cxTxt(mg.d,mg.q)}`);if(!usIguais(g.us,mg.us))e.push(`valor unit. ${fu(g.us)} × ${fu(mg.us)}`);if(isFinite(g.t)&&isFinite(mg.t)&&!eq(g.t,mg.t,.01))e.push(`total ${mny(g.t)} × ${mny(mg.t)}`);
+   add('Peça: '+sp(d),e.length?'er':'ok',e.length?'Pedido × nota'+lin+': '+e.join('; '):`Somando${lin}: quantidade ${fq(g.q)}${cxTxt(d,g.q)}, unit. ${fu(g.us)}, total ${isFinite(g.t)?mny(g.t):'—'} conferem`)});
+  GN.filter(x=>!GP.some(y=>same(x.d,y.d))).forEach(x=>x.L.forEach(r=>add('Peça na nota: '+sp(r.d),'er','Não consta no pedido')));
   const sP=P.reduce((a,x)=>a+(num(x[3])||0),0);add('Valor total dos produtos',!sP||!isFinite(num(n.vProd))?'wa':eq(sP,num(n.vProd),.01)?'ok':'er',`Pedido: ${brl(sP)} | Nota: ${brl(num(n.vProd))}`)}
  const tb=prods.map(r=>({c:r.c,p:r.p,v:num(r.v)}));
  if(!tb.length||!P.length)miss('Peça cadastrada e preço da tabela','Cadastre os produtos na aba Cadastros e informe os itens do pedido');
@@ -3081,6 +3199,12 @@ function uiDropWire(){document.querySelectorAll('.drop').forEach(d=>{const inp=d
 
 /* grade de itens: espelha o campo de texto "descrição;qtd;unit;total" usado pela conferência */
 const uiIt={p:[],n:[]};
+// a mesma peça em mais de uma linha (nota com uma linha por pedido, vários pedidos marcados, ou a peça repetida): soma a quantidade
+// e o total; os unitários ficam como lista. Cada grupo guarda as linhas (L) para a conferência e para a bolinha de cada linha.
+function itGrupos(L){const G=[];for(const r of L||[]){if(!r||!r.d)continue;const g=G.find(x=>same(x.d,r.d)),q=qNum(r.q),u=num(r.u),t=num(r.t);
+ if(g){g.q+=isFinite(q)?q:0;g.t=isFinite(g.t)&&isFinite(t)?g.t+t:NaN;if(isFinite(u)&&!g.us.some(v=>eq(v,u,.005)))g.us.push(u);g.L.push(r)}
+ else G.push({d:r.d,q:isFinite(q)?q:0,t,us:isFinite(u)?[u]:[],L:[r]})}return G}
+const usIguais=(a,b)=>a.length==b.length&&a.every(x=>b.some(y=>eq(x,y,.005)));
 const itParse=t=>String(t||'').split(/\r?\n/).filter(l=>l.trim()).map(l=>{const a=l.split(';');return{d:(a[0]||'').trim(),q:(a[1]||'').trim(),u:(a[2]||'').trim(),t:(a[3]||'').trim()}});
 function uiItLoad(w){uiIt[w]=itParse($(w+'_itens').value);uiItRender(w)}
 function uiItSync(w){$(w+'_itens').value=uiIt[w].filter(r=>r.d||r.q||r.u||r.t).map(r=>[r.d.replace(/[;\r\n]+/g,','),r.q,r.u,r.t].map(x=>String(x).replace(/[;\r\n]/g,'')).join(';')).join('\n')}
@@ -3090,6 +3214,7 @@ function uiItDel(w,i){uiIt[w].splice(i,1);uiItSync(w);uiItRender(w);uiRefresh()}
 function uiBulk(w){const b=$(w+'_bulk');b.classList.toggle('hide');if(!b.classList.contains('hide'))$(w+'_itens').focus()}
 function uiBulkIn(w){uiIt[w]=itParse($(w+'_itens').value);uiItRender(w);uiRefresh()}
 function uiItMarks(w){const g=$(w+'_grid');if(!g)return;const o=w=='p'?'n':'p',O=uiIt[o].filter(r=>r.d);let sum=0,cnt=0,pcs=0,vol=0,sem=0;
+ const GW=itGrupos(uiIt[w]),GO=itGrupos(O);
  uiIt[w].forEach((r,i)=>{const row=g.querySelector(`.it-r[data-i="${i}"]`);if(!row)return;const q=num(r.q),u=num(r.u),t=num(r.t),qq=qNum(r.q);if(r.d||r.q)cnt++;if(isFinite(t))sum+=t;
   const cx=cxInfo(r.d,qq),cc=row.querySelector('[data-cx]');if(isFinite(qq)&&qq>0)pcs+=qq;if(cx.st=='ok')vol+=cx.vol;else if(r.d&&qq>0)sem++;
   cc.className='it-cx'+(cx.st=='ok'?'':' na');cc.innerHTML=cx.st=='ok'?`<b>${cx.vol} cx</b><span>${cx.re==0?cheias(cx.f)+', '+cx.pq+'/cx':cx.f?cheias(cx.f)+' + '+cx.re+' pç':cx.re+' de '+cx.pq+' pç'}</span>`:r.d&&cx.st=='none'?'<b>—</b><span>sem cadastro</span>':r.d&&cx.st=='noq'?'<b>—</b><span>sem pç/cx</span>':'';
@@ -3097,7 +3222,9 @@ function uiItMarks(w){const g=$(w+'_grid');if(!g)return;const o=w=='p'?'n':'p',O
   const ti=row.querySelector('[data-j=t]'),bad=isFinite(q)&&isFinite(u)&&isFinite(t)&&Math.abs(q*u-t)>Math.max(.02,Math.abs(t)*.001);ti.classList.toggle('warn',bad);ti.title=bad?'Diferente de quantidade × unitário ('+brl(q*u)+')':'';
   const dot=row.querySelector('[data-dot]');let s='',tip='';
   if(r.d&&!O.length)tip=w=='p'?'A nota ainda não tem itens':'O pedido ainda não tem itens';
-  else if(r.d){const m=O.find(x=>same(x.d,r.d));if(!m){s='miss';tip=w=='p'?'Não encontrado na nota':'Não consta no pedido'}else{const a=eq(q,num(m.q),.001),b=eq(u,num(m.u),.005);s=a&&b?'ok':'diff';tip=a&&b?(w=='p'?'Confere com a nota':'Confere com o pedido'):'Diferença: '+[a?'':'quantidade '+(m.q||'vazia'),b?'':'unitário '+(m.u||'vazio')].filter(Boolean).join(', ')+(w=='p'?' na nota':' no pedido')}}
+  else if(r.d){const gw=GW.find(x=>x.L.includes(r)),go=GO.find(x=>same(x.d,r.d)),m=go&&go.L[0];if(!m){s='miss';tip=w=='p'?'Não encontrado na nota':'Não consta no pedido'}
+   else if(gw&&(gw.L.length>1||go.L.length>1)){const a=eq(gw.q,go.q,.001),b=usIguais(gw.us,go.us);s=a&&b?'ok':'diff';tip=(a&&b?'Confere':'Diferença na soma: '+[a?'':'quantidade',b?'':'unitário'].filter(Boolean).join(' e '))+', somando as linhas da mesma peça'}
+   else{const a=eq(q,num(m.q),.001),b=eq(u,num(m.u),.005);s=a&&b?'ok':'diff';tip=a&&b?(w=='p'?'Confere com a nota':'Confere com o pedido'):'Diferença: '+[a?'':'quantidade '+(m.q||'vazia'),b?'':'unitário '+(m.u||'vazio')].filter(Boolean).join(', ')+(w=='p'?' na nota':' no pedido')}}
   dot.className='dot '+s;dot.title=tip});
  $(w+'_tot').innerHTML=cnt?`<span>${plural(cnt,'item','itens')}</span><span>${pcs.toLocaleString('pt-BR')} pç</span><span title="Soma das caixas de cada item">${vol} cx${sem?', '+plural(sem,'item sem caixa','itens sem caixa'):''}</span><b>${brl(sum)}</b>`:''}
 function uiItWire(){['p','n'].forEach(w=>{const g=$(w+'_grid');
@@ -3968,7 +4095,7 @@ function renderTodos(){const q=nt($('busca').value).trim();
    (pronto?`<div class="c-pe">${linkValidador('sm')}</div>`:'')+`</article>`}).join('')||
   `<div class="vazio"><b>${q?'Nada com essa busca.':'Nenhum pedido neste filtro.'}</b></div>`}
 function opLinha(o,prev){const pl=planOP(o),pr=produzido(o),pct=Math.min(100,Math.round(pr/pl*100)),a=atrasoPed(o,prev),cg=(P.R.get(o.num)||{}).cego,cor=situ(o)[1],cls=a||cor==='vermelho'?' atr':cor==='amarelo'?' wa':'';
- return`<span class="c-op"><b>OP ${esc(o.num)}</b>${barra('card-'+o.num+'-'+prev,pct)}<span>${pct}%</span></span><span class="c-op2${cls}">${esc(opTxt(o))}${a?', atrasa '+(cg?'pelo menos ':'')+esc(plural(a,'dia','dias')):''}</span>`}
+ return`<span class="c-op">${opLink(o.num)}${barra('card-'+o.num+'-'+prev,pct)}<span>${pct}%</span></span><span class="c-op2${cls}">${esc(opTxt(o))}${a?', atrasa '+(cg?'pelo menos ':'')+esc(plural(a,'dia','dias')):''}</span>`}
 function cartao(c,idx){const p=c.p,q=x=>c.part==='P'?x.prod:x.sem,lk=(v,cor,txt)=>`<button type="button" class="c-tb" data-ir="${v}" data-marca="${esc(p.num)}"><i class="cdot ${cor}"></i>${txt}</button>`;
  const itens=c.itens.map(x=>`<li><span class="hl">${esc(cxTxt(q(x),x.k))} ${esc(nomeK(x.k))}</span>${c.part==='P'?opLinha(x.op,p.prev):''}</li>`).join('');
  // o pedido pode estar em mais de uma tela: avisa onde está o resto
@@ -4035,7 +4162,7 @@ function linhaOP(o,pos,f,i){const pl=P.R.get(o.num),plan=planOP(o),pr=produzido(
  const fin=PODE?`<button type="button" class="btn ${fe?'ok-b':'sec'} sm q-fin" data-encerrar="${esc(o.num)}" aria-label="Finalizar a OP ${esc(o.num)}">${fe?IC.ok:''}Finalizar</button>`:'';
  const aviso=!fe?'':`<p class="q-aviso" role="status">${IC.ok}<span>${rod?`Chegou na quantidade: ${fmt(pr)} de ${fmt(plan)} pç${pr>plan?', '+fmt(pr-plan)+' a mais':''}. A OP ${esc(o.num)} continua rodando e somando o que a planilha apontar até você finalizar.`:`A planilha já tem as ${fmt(plan)} pç da OP ${esc(o.num)}${pr>plan?' e mais '+fmt(pr-plan):''}. Ela não ocupa a injetora: finalize quando conferir.`}</span></p>`;
  return`<li class="oprow${rod?' agora':''}${pau?' pausada':''}${fe?' feita':''}${a?' late':''}${mv?'':' fixa'}" data-op="${esc(o.num)}"><span class="q-pos">${pos}${mv}</span>`+
-  `<div class="q-op"><span class="q-t">${pos?`<span class="q-pos-m">${pos}</span>`:''}<b>OP ${esc(o.num)}</b></span><span class="q-pc">${esc(nomeK(o.k))}, ${fmt(o.cxs)}&nbsp;cx</span>${emConf(o.num)?'<small class="hint er">o molde está programado em outra injetora no mesmo turno</small>':''}${!pau&&pl.cego?`<small class="hint er">${pl.cego===o.num?'sem capacidade no cadastro: esta OP e as de trás dela ficam sem previsão':'sem previsão: a OP '+esc(pl.cego)+', na frente dela, está sem capacidade no cadastro'}</small>`:''}</div>`+
+  `<div class="q-op"><span class="q-t">${pos?`<span class="q-pos-m">${pos}</span>`:''}${opLink(o.num)}</span><span class="q-pc">${esc(nomeK(o.k))}, ${fmt(o.cxs)}&nbsp;cx</span>${emConf(o.num)?'<small class="hint er">o molde está programado em outra injetora no mesmo turno</small>':''}${!pau&&pl.cego?`<small class="hint er">${pl.cego===o.num?'sem capacidade no cadastro: esta OP e as de trás dela ficam sem previsão':'sem previsão: a OP '+esc(pl.cego)+', na frente dela, está sem capacidade no cadastro'}</small>`:''}</div>`+
   `<div class="q-ped">${rot('Pedidos')}<span>${pedLinks(o)}</span></div>`+
   prdCel(pr,plan,'fila-'+o.num)+
   `<div class="q-fim">${rot('Termina')}${fim}</div><div class="q-sit">${sitBotao(o)}${fin}</div><div class="q-act">${selMaq(o)}</div>${aviso}</li>`}
@@ -4101,7 +4228,7 @@ function fimSe(o,m){const f=filaDe(m),t=f.reduce((s,x)=>{const pl=P.R.get(x.num)
 function selMaqPrev(o){if(!PODE)return'<span class="hint">Sem injetora</span>';const pl=P.R.get(o.num);return`<select data-maq="${esc(o.num)}" aria-label="Injetora da OP ${esc(o.num)}"><option value="">Escolha a injetora</option>${MAQS.map(m=>{const r=fimSe(o,m),late=pl.precisa&&entre(r.fim.dia,pl.precisa)<0;return`<option value="${esc(m)}">${esc(m)}${r.cego?(semCap(o)?'':', sem previsão'):', termina '+slotTxt(r.fim)}${late?', atrasa':''}${nuncaRodou(o.k,m)?' (molde nunca rodou)':''}</option>`}).join('')}</select>`}
 function blocoSemMaq(sm){return`<article class="maq m-sem" data-maq-card="sem"><header class="maq-h"><h3><span class="maq-n">Sem injetora</span><span class="est e-sem">${esc(plural(sm.length,'OP','OPs'))}</span></h3><p class="maq-f"><span>Escolha a injetora de cada OP. Ela entra no fim da fila da máquina.</span></p>${PODE?`<button type="button" class="btn sec sm" data-distribuir>${IC.board}Distribuir nas injetoras</button>`:''}</header><ul class="mq">`+
  sm.map(o=>{const pl=P.R.get(o.num),pv=PECAS[o.k].maqs.filter(m=>MAQS.includes(m)).map(m=>({m,...fimSe(o,m)})).sort((a,b)=>a.i-b.i);
-  return`<li class="oprow srow" data-op="${esc(o.num)}"><div class="q-op"><span class="q-t"><b>OP ${esc(o.num)}</b></span><span class="q-pc">${esc(nomeK(o.k))}</span>${o.st==='pausada'?'<small class="hint">pausada</small>':''}</div><div class="q-ped">${rot('Pedidos')}<span>${pedLinks(o)}</span></div>`+
+  return`<li class="oprow srow" data-op="${esc(o.num)}"><div class="q-op"><span class="q-t">${opLink(o.num)}</span><span class="q-pc">${esc(nomeK(o.k))}</span>${o.st==='pausada'?'<small class="hint">pausada</small>':''}</div><div class="q-ped">${rot('Pedidos')}<span>${pedLinks(o)}</span></div>`+
   `<div class="q-qt">${rot('Quantidade')}<span>${fmt(o.cxs)}&nbsp;cx</span><small class="hint">${semCap(o)?'sem capacidade no cadastro':plural(pl.n,'turno','turnos')}</small></div><div class="q-fim">${rot('Precisa até')}<b>${pl.precisa?dm(pl.precisa):'—'}</b></div>`+
   `<div class="q-pv">${rot('Termina, por injetora')}${semCap(o)?'<span class="hint er">sem previsão: falta a capacidade desta peça no cadastro</span>':''}${pv.length?'':'<span class="hint">sem injetora cadastrada para esta peça: escolha na lista</span>'}${semCap(o)?'':pv.map((x,j)=>{const late=pl.precisa&&entre(x.fim.dia,pl.precisa)<0;return`<span class="pv${late?' er':''}${j===0&&pv.length>1?' cedo':''}"><b>${x.cego?'sem previsão':esc(slotTxt(x.fim))}</b> na ${esc(x.m)}${late?', atrasa':''}</span>`}).join('')}</div><div class="q-act">${selMaqPrev(o)}</div></li>`}).join('')+`</ul></article>`}
 function renderSem(){const sm=semMaq();$('pcpAvisos').innerHTML=avisosPcp();
@@ -4129,7 +4256,7 @@ function cartaoMolde(mol,idx){const mm=S.moldes[mol],ed=editVolta[mol]||{dia:mm.
   if(!o.maq)q=`<span class="mo-q hint">sem injetora: <button type="button" class="lk" data-aba="pcp-sem">escolha a máquina</button> para ter previsão</span>`;
   else if(o.st==='pausada')q=`<span class="mo-q hint">pausada${o.pausa?': '+esc(o.pausa.motivo.toLowerCase()):''}, fora da programação</span>`;
   else q=`<span class="mo-q">${pl.cego&&pl.cego!==o.num?'':`<span>começa <b>${esc(slotTxt(slot(pl.de)))}</b></span>`}${pl.fim?`<span>termina <b>${esc(slotTxt(pl.fim))}</b></span>`:`<span class="hint">sem previsão: ${esc(cegoTxt(o,pl))}</span>`}${pl.precisa?`<span class="${pz&&pz.atrasa?'er':pz?'wa':''}">precisa até ${dm(pl.precisa)}${pz?', '+esc(pz.t.toLowerCase()):''}</span>`:'<span class="hint">sem pedido esperando</span>'}</span>`;
-  return`<li data-op="${esc(o.num)}"><span class="mo-op"><b>OP ${esc(o.num)}</b><small>${esc(nomeK(o.k))}, ${esc(o.maq||'sem injetora')}</small></span>${q}</li>`}).join('');
+  return`<li data-op="${esc(o.num)}"><span class="mo-op">${opLink(o.num)}<small>${esc(nomeK(o.k))}, ${esc(o.maq||'sem injetora')}</small></span>${q}</li>`}).join('');
  return`<article class="mcard${passou?' passou':''}" data-molde="${esc(mol)}" style="--i:${idx}"><header class="mcard-h"><h3>${IC.chave}<span>${esc(mol)}</span></h3><span class="est ${passou?'e-par':'e-man'}">${passou?'Passou da data':'Em manutenção'}</span><p class="maq-f"><span>${esc(mm.motivo)}</span><span>desde ${esc(mm.desde)}</span></p>${PODE?`<button type="button" class="btn sec sm" data-liberar="${esc(mol)}">${IC.ok}Molde voltou</button>`:''}</header>`+
   (PODE?`<div class="mvolta"><label class="campo"><span>Volta prevista</span><span class="dt"><input type="date" data-mv-dia="${esc(mol)}" value="${esc(ed.dia)}" min="${S.dia}" aria-label="Dia da volta do molde ${esc(mol)}"><select data-mv-tur="${esc(mol)}" aria-label="Turno da volta do molde ${esc(mol)}">${TURNOS.map(t=>`<option${ed.tur===t?' selected':''}>${t}</option>`).join('')}</select></span></label><button type="button" class="btn sm" data-salvar-volta="${esc(mol)}"${igual?' disabled':''}>Salvar nova data</button><p class="mprev" data-prev="${esc(mol)}" aria-live="polite">${prevVolta(mol)}</p></div>`:`<p class="hint mo-volta">Volta prevista: <b>${esc(dm(mm.volta.dia)+' '+mm.volta.turno)}</b>${passou?' (a data já passou)':''}</p>`)+
   `<h4 class="mo-t">Previsão das OPs deste molde</h4>${ops.length?`<ul class="mops">${lin}</ul>`:'<p class="hint mo-vz">Nenhuma OP aberta usa este molde.</p>'}`+
@@ -4175,7 +4302,7 @@ function renderOps(){const q=nt($('busca').value).trim(),todas=S.ops.slice().sor
  $('ctrlE').innerHTML=chips(GRUPOS_OP.map(([k,nm,f])=>[k,nm,todas.filter(f).length]),filtroOP,'fop');
  const fn=(GRUPOS_OP.find(g=>g[0]===filtroOP)||GRUPOS_OP[0])[2],V=todas.filter(fn).filter(o=>!q||nt('op '+o.num+' '+nomeK(o.k)+' '+o.vinc.map(v=>v[0]).join(' ')+' '+(o.maq||'')).includes(q));
  $('tOps').innerHTML=V.map((o,i)=>{const plan=planOP(o),fab=produzido(o),tp=o.totPed||0,base=tp||plan,sf=Math.max(0,base-fab),falta=Math.max(0,plan-fab),pct=Math.min(100,Math.round(fab/(base||1)*100));
-  return`<tr data-op="${esc(o.num)}" style="--i:${i}"><td><b>OP ${esc(o.num)}</b>${PODE&&cobre(o)?`<button type="button" class="lk hint" data-inicio="${esc(o.num)}" title="Mudar a data de início">início ${dm(o.ini)}</button>`:`<small class="hint">início ${dm(o.ini)}</small>`}</td><td>${esc(nomeK(o.k))}</td><td>${esc(o.maq||'Sem injetora')}</td><td>${pedLinks(o)}</td>`+
+  return`<tr data-op="${esc(o.num)}" style="--i:${i}"><td>${opLink(o.num)}${PODE&&cobre(o)?`<button type="button" class="lk hint" data-inicio="${esc(o.num)}" title="Mudar a data de início">início ${dm(o.ini)}</button>`:`<small class="hint">início ${dm(o.ini)}</small>`}</td><td>${esc(nomeK(o.k))}</td><td>${esc(o.maq||'Sem injetora')}</td><td>${pedLinks(o)}</td>`+
    `<td class="r"><b>${tp?fmt(tp)+' pç':'sem pedido'}</b><small class="hint">OP: ${fmt(o.cxs)} cx = ${fmt(plan)} pç</small></td>`+
    `<td><div class="pcel${feita(o)?' ok':''}"><span>${fmt(fab)} pç</span>${barra('ops-'+o.num,pct)}</div></td>`+
    `<td class="r"><b>${fmt(sf)} pç</b><small class="hint">${sf?esc(cxTxt(sf,o.k)):falta?`pedido completo; ${fmt(falta)} pç para fechar as ${fmt(o.cxs)} cx`:'nada a produzir'}</small></td>`+
@@ -4198,7 +4325,7 @@ const botaoOP=k=>{const ab=opsDaPeca(k)[0];return`<button type="button" class="b
 // (vermelho: a data já passou; âmbar: vence em até 3 dias; laranja: falta OP; verde: coberto). As peças sem OP ficam em cima,
 // separadas das que já estão em OP ou na embalagem. "Molde roda em…" só aparece quando não roda em todas as injetoras.
 function opsNec(e){return e.ops.length?e.ops.map(o=>{const plan=planOP(o),fab=produzido(o),sal=Math.max(0,plan-fab),pct=Math.min(100,Math.round(fab/plan*100)),fe=feita(o);
- return`<div class="opm${fe?' ok':''}"><b>OP ${esc(o.num)}</b><span>${fmt(fab)} de ${fmt(plan)} pç</span>${barra('nec-'+o.num,pct)}<span class="sal">${fe?(fab>plan?'passou '+fmt(fab-plan)+' pç':'chegou na quantidade'):'saldo '+fmt(sal)+' pç'}</span><button type="button" class="btn ghost ic sm" data-reimprimir="${esc(o.num)}" aria-label="Reimprimir a OP ${esc(o.num)}" title="Reimprimir a ficha">${IC.imp}</button></div>`}).join(''):'<span class="hint">nenhuma</span>'}
+ return`<div class="opm${fe?' ok':''}">${opLink(o.num)}<span>${fmt(fab)} de ${fmt(plan)} pç</span>${barra('nec-'+o.num,pct)}<span class="sal">${fe?(fab>plan?'passou '+fmt(fab-plan)+' pç':'chegou na quantidade'):'saldo '+fmt(sal)+' pç'}</span><button type="button" class="btn ghost ic sm" data-reimprimir="${esc(o.num)}" aria-label="Reimprimir a OP ${esc(o.num)}" title="Reimprimir a ficha">${IC.imp}</button></div>`}).join(''):'<span class="hint">nenhuma</span>'}
 // situação da linha: atr = a data já passou com peça faltando, ou uma OP aberta dela não termina a tempo; lim = vence em até 3 dias;
 // risco = coberta, mas a OP que cobre os pedidos não anda (pausada, sem injetora ou sem previsão): o verde só vale para o que vai sair
 const paradaOP=o=>{if(!aberta(o)||feita(o))return'';if(o.st==='pausada')return'pausada';if(!o.maq)return'sem injetora';const pl=P.R.get(o.num);return pl&&pl.cego?'sem previsão':''};
@@ -4207,11 +4334,11 @@ function estNec(e){const dias=e.prec?entre(e.prec,S.dia):null,tarde=e.ops.find(o
   for(const o of cob.values()){const m=paradaOP(o);if(m){parada={o,m};break}}}
  return{dias,tarde,parada,est:(e.sem>0&&dias>0)||tarde?'atr':e.sem>0&&dias!=null&&dias>=-3?'lim':e.sem>0?'falta':parada?'risco':'ok'}}
 function linhaNec(e,i,sem){const P=PECAS[e.k],mol=molde(e.k),todas=P.maqs.length&&MAQS.length&&MAQS.every(m=>P.maqs.includes(m)),{dias,tarde,parada,est}=estNec(e);
- const quando=(e.prec?`<b>${dm(e.prec)}</b><small class="hint${est==='atr'&&dias>=0?' er':est==='lim'?' wa':''}">${dias>0?'passou há '+plural(dias,'dia','dias'):dias===0?'é hoje':'em '+plural(-dias,'dia','dias')}</small>`:'<span class="hint">sem previsão</span>')+
+ const quando=(e.prec?`<b>${dm(e.prec)}</b><small class="hint${est==='atr'&&dias>=0?' er':est==='lim'?' wa':''}">${dias>0?'passou há '+plural(dias,'dia','dias'):dias===0?'é hoje':'em '+plural(-dias,'dia','dias')}</small>`:e.dem>0&&!e.falta.size?'<span class="hint ok">pronto na embalagem</span>':!e.dem?'<span class="hint">sem pedido</span>':'<span class="hint">sem previsão</span>')+
   (tarde?`<small class="hint er">a OP ${esc(tarde.num)} não termina a tempo</small>`:parada?`<small class="hint wa">a OP ${esc(parada.o.num)} está ${esc(parada.m)}</small>`:'');
  // as injetoras só aparecem quando restringem de verdade (até 3): no print de 02/12, "só INJ-01, INJ-02… INJ-06" em toda linha confundia
  const maq=S.moldes[mol]?`<small class="hint er">molde em manutenção, volta ${esc(voltaTxt(mol))}</small>`:!P.maqs.length?'<small class="hint">sem injetora no cadastro</small>':todas||P.maqs.length>3?'':`<small class="hint">só ${esc(P.maqs.join(', '))}</small>`;
- return`<tr class="nec-${est}" style="--i:${i}"><td><b class="nec-pc">${esc(nomeK(e.k))}</b>${maq}</td>`+
+ return`<tr class="nec-${est}" style="--i:${i}"><td><button type="button" class="lk nec-pc" data-peca-det="${esc(e.k)}" title="Ver tudo desta peça">${esc(nomeK(e.k))}</button>${maq}</td>`+
   (sem?`<td class="r nec-qtd"><b>${esc(cxTxt(e.sem,e.k))}</b></td>`:'')+`<td class="nec-quando">${quando}</td>`+
   `<td class="r">${e.dem?esc(cxTxt(e.dem,e.k)):'—'}<small class="hint">${pedsNec(e)}</small></td><td class="r">${e.est?esc(cxTxt(e.est,e.k)):'—'}</td>`+
   `<td>${opsNec(e)}</td>`+(sem?`<td class="r nec-acao">${PODE?botaoOP(e.k):''}</td>`:'')+`</tr>`}
@@ -4236,7 +4363,7 @@ function renderPcp(){if(vista==='pcp-prog')renderFila();else if(vista==='pcp-sem
  else if(vista==='pcp-cad')renderCad();
  else{const ls=S.prod.slice().reverse().slice(0,400),sem=SEMLIGA.plan.slice().reverse().slice(0,100);
   $('tProd').innerHTML=sem.map((l,i)=>`<tr class="sem-liga" style="--i:${i}"><td>${dm(l.data)}</td><td>${esc(l.turno)}</td><td>${esc(l.maquina)}</td><td>${esc(l.peca)} ${esc(l.materia)}<small class="hint er">sem ligação com uma peça</small></td><td class="r">${fmt(l.producao)} pç</td><td><button type="button" class="lk" data-ir="pcp-cad">Ligar o nome</button></td></tr>`).join('')+
-   ls.map((l,i)=>`<tr style="--i:${i}"><td>${dm(l.data)}</td><td>${esc(l.turno)}</td><td>${esc(l.maq)}</td><td>${esc(nomeK(l.k))}${l.refugo?`<small class="hint">refugo ${fmt(l.refugo)}</small>`:''}</td><td class="r">${fmt(l.pc)} pç</td><td>${l.partes.map(x=>x.op?'OP '+esc(x.op)+(l.partes.length>1?' ('+fmt(x.pc)+')':''):`<span class="hint">sem OP aberta${l.partes.length>1?' ('+fmt(x.pc)+')':''}</span>`).join(' + ')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum lançamento lido da planilha.</td></tr>'}}
+   ls.map((l,i)=>`<tr style="--i:${i}"><td>${dm(l.data)}</td><td>${esc(l.turno)}</td><td>${esc(l.maq)}</td><td>${esc(nomeK(l.k))}${l.refugo?`<small class="hint">refugo ${fmt(l.refugo)}</small>`:''}</td><td class="r">${fmt(l.pc)} pç</td><td>${l.partes.map(x=>x.op?opLink(x.op)+(l.partes.length>1?' ('+fmt(x.pc)+')':''):`<span class="hint">sem OP aberta${l.partes.length>1?' ('+fmt(x.pc)+')':''}</span>`).join(' + ')}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum lançamento lido da planilha.</td></tr>'}}
 function kpisPcp(){const run=MAQS.filter(m=>rodandoEm(m)).length,par=paradas().length,pausadas=S.ops.filter(o=>o.st==='pausada'),mol=Object.keys(S.moldes),esperando=S.ops.filter(o=>aberta(o)&&S.moldes[molde(o.k)]).length,atr=S.ops.filter(ativa).filter(atrasa).length;
  const mot={};pausadas.forEach(o=>{const m=o.pausa?o.pausa.motivo:'sem motivo';mot[m]=(mot[m]||0)+1});const top=Object.entries(mot).sort((a,b)=>b[1]-a[1])[0];
  kpis([['Rodando',run,`de ${MAQS.length} injetoras`,par?plural(par,'parada com OP na fila','paradas com OP na fila'):'nenhuma parada com OP na fila',par>0],
@@ -4352,7 +4479,7 @@ function render(){if(primeiraCarga){fontesBarra();return}const ant=entrada?{}:le
  if(a==='pedidos'){kpisPedidos();if(vista==='pedidos-todos')renderTodos();else renderPedidos()}
  else if(a==='pcp'){if(vista==='pcp-nec')kpisNec();else kpisPcp();renderPcp();if(vista!=='pcp-ops')$('ctrlE').innerHTML=''}else if(a==='faturar'){kpisFat();renderFaturar();$('ctrlE').innerHTML=''}else{kpisEst();renderEstoque()}
  renderActs();fabEstado();document.querySelectorAll('[data-nota-prog]').forEach(e=>{e.textContent=notaProg()});{const hj=$('hojeT');if(hj)hj.textContent='Hoje, '+dm(S.dia)+', turno '+S.turno}
- if($('det').classList.contains('on'))abrir($('det').dataset.ped,true);
+ if($('det').classList.contains('on')){const dd=$('det').dataset;if(dd.op)abrirOP(dd.op,true);else if(dd.peca)abrirPeca(dd.peca,true);else abrir(dd.ped,true)}
  animarBarras(ant);if(entrada){entrar();entrada=false}}
 function mostrar(v){
  // arquivo único: a primeira tela do PCP liga o PCP (lê as fontes) e qualquer tela dele tira o validador da frente
@@ -4370,18 +4497,68 @@ function aba(v,foco){alvoEntrada=$('painel-'+ABAS[v]);mostrar(v);try{history.rep
 function ir(v,marca){if(fabAberto)fab(false);mostrar(v);try{history.replaceState(null,'','#'+vista)}catch(er){}$('side').classList.remove('open');$('sscrim').classList.remove('on');window.scrollTo(0,0);if(marca)marcar(marca)}
 
 /* ---------- pedido aberto ---------- */
-function abrir(num,manter){const p=S.peds.find(x=>x.num===num);if(!p)return;
+function abrir(num,manter){const p=S.peds.find(x=>x.num===num);if(!p)return;delete $('det').dataset.op;delete $('det').dataset.peca;$('det').setAttribute('aria-label','Pedido '+num);
  const its=p.fechado?null:C.R.get(num),lin=p.itens.map((it,i)=>its?its[i]:{i,k:it.k,pc:it.pc,fat:it.fat,saldo:0,est:0,prod:0,sem:0,op:null}),pt=partes(lin),sg=segPed(p,its),st=sitPed(p),resto=pt.P.length||pt.N.length||(p.semChave||[]).length,d=$('det');d.dataset.ped=num;
  d.innerHTML=`<div class="dr-h"><div><p class="hint">${esc(p.cli)}</p><h2>Pedido ${esc(p.num)}</h2><div class="dr-tags">${p.orc?'<span class="tag">Orçamento na Omie</span>':''}<span class="tag">Previsão ${dm(p.prev)}</span><span class="pill p-${st[1]}">${esc(st[0])}</span></div></div><button type="button" class="btn ghost ic" data-fechar aria-label="Fechar">${IC.x}</button></div>`+
  `<div class="dr-b"><div class="dr-and">${sg.html}<p><b>Fabricado ${esc(fmt1(sg.f+sg.e))} de ${esc(fmt1(sg.t))} ${sg.u}:</b> ${esc(fmt1(sg.f))} faturadas, ${esc(fmt1(sg.e))} na embalagem, ${esc(fmt1(sg.o))} em produção e ${esc(fmt1(sg.n))} sem OP.</p></div>`+
  `<div class="tbl"><table><thead><tr><th>Peça e MP</th><th class="r">Pedido</th><th class="r">Faturado</th><th class="r">Na embalagem</th><th>Em produção</th><th class="r">Sem OP</th></tr></thead><tbody>`+
- lin.map(x=>`<tr><td><b>${esc(nomeK(x.k))}</b></td><td class="r">${esc(cxTxt(x.pc,x.k))}</td><td class="r">${x.fat?esc(cxTxt(x.fat,x.k)):'—'}</td><td class="r">${x.est?esc(cxTxt(x.est,x.k)):'—'}</td><td>${x.prod?esc(cxTxt(x.prod,x.k))+`<small class="hint">OP ${esc(x.op.num)}, ${esc(opTxt(x.op))}. <button type="button" class="lk" data-reimprimir="${esc(x.op.num)}">Reimprimir a ficha</button></small>`:'—'}</td><td class="r">${x.sem?esc(cxTxt(x.sem,x.k)):'—'}</td></tr>`).join('')+
+ lin.map(x=>`<tr><td><b>${esc(nomeK(x.k))}</b></td><td class="r">${esc(cxTxt(x.pc,x.k))}</td><td class="r">${x.fat?esc(cxTxt(x.fat,x.k)):'—'}</td><td class="r">${x.est?esc(cxTxt(x.est,x.k)):'—'}</td><td>${x.prod?esc(cxTxt(x.prod,x.k))+`<small class="hint">${opLink(x.op.num)}, ${esc(opTxt(x.op))}. <button type="button" class="lk" data-reimprimir="${esc(x.op.num)}">Reimprimir a ficha</button></small>`:'—'}</td><td class="r">${x.sem?esc(cxTxt(x.sem,x.k)):'—'}</td></tr>`).join('')+
  (p.semChave||[]).map(x=>`<tr class="sem-liga"><td><b>${esc(nomeOmie(x))}</b>${x.cod&&nomeOmie(x)!==x.desc?`<small class="hint">${esc(x.desc)}</small>`:''}<small class="hint er">sem ligação com uma peça: fica fora da conta. <button type="button" class="lk" data-ir="pcp-cad">Ligar o nome</button></small></td><td class="r">${fmt(x.pc)} pç</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td></tr>`).join('')+
  `</tbody></table></div>`+(p.sobras?`<p class="hint como">${esc(plural(p.sobras,'item','itens'))} com 0 ou 1 pç ${p.sobras>1?'são':'é'} sobra do faturamento parcial e ${p.sobras>1?'ficam':'fica'} fora da conta.</p>`:'')+
  `<p class="hint como">"Na embalagem" é o que o Controle de Embalagem já tem e fica reservado para este pedido. A reserva segue a previsão: o pedido mais antigo pega primeiro.</p>`+
  (p.fechado?'':`<div class="rowb">${pt.F.length&&!resto?linkValidador(''):''}${pt.N.length&&PODE?`<button type="button" class="btn sec" data-gerar-op>${IC.plus}Gerar OP do que falta</button>`:''}</div>`)+`</div>`;
  if(!manter){d.classList.add('on');$('dscrim').classList.add('on')}}
 function fecharDet(){$('det').classList.remove('on');$('dscrim').classList.remove('on')}
+const opLink=n=>`<button type="button" class="lk op-lk" data-op-det="${esc(n)}" title="Ver tudo da OP ${esc(n)}">OP ${esc(n)}</button>`;
+// janela da OP (pedido do Thiago em 02/12: "quando eu clicar nas OPs eu quero ver todas as informações dela"): onde ela está, quanto
+// falta, quando termina, para quais pedidos, o que a planilha apontou e o que dá para fazer com ela
+function abrirOP(num,manter){const o=S.ops.find(x=>x.num===num);if(!o)return;const d=$('det');delete d.dataset.ped;delete d.dataset.peca;d.dataset.op=num;d.setAttribute('aria-label','OP '+num);
+ const st=situ(o),pl=P.R.get(o.num),plan=planOP(o),fab=produzido(o),sal=Math.max(0,plan-fab),pct=plan?Math.round(fab/plan*100):0,fe=feita(o),ab=aberta(o),pz=ab&&!fe?prazo(pl):null,mol=molde(o.k),mm=S.moldes[mol],P0=PECAS[o.k]||{maqs:[]};
+ const fila=o.maq?filaDe(o.maq):[],pos=fila.indexOf(o)+1;
+ const onde=!ab?(o.st==='cancelada'?'Cancelada':'Finalizada'+(o.fim?' em '+dm(o.fim):'')+(o.motivoFim?': '+o.motivoFim:'')):
+  o.st==='pausada'?'Pausada'+(o.pausa?': '+o.pausa.motivo+(o.pausa.desde?', desde '+o.pausa.desde:''):'')+(o.maq?', na '+o.maq:''):
+  !o.maq?'Sem injetora: ainda não entrou em nenhuma fila':o.st==='produzindo'?'Rodando agora na '+o.maq:pos?`Na fila da ${o.maq}, ${pos}ª de ${fila.length}`:'Na '+o.maq;
+ const termina=fe?(o.st==='produzindo'?'Chegou na quantidade e continua rodando até você finalizar':'Chegou na quantidade'):!ab?'—':o.st==='pausada'?'Fora da programação enquanto estiver pausada':pl&&pl.fim?slotTxt(pl.fim)+(pz?' · '+pz.t.toLowerCase():pl.folga>0?' · folga de '+plural(pl.folga,'dia','dias'):''):pl&&pl.cego?'Sem previsão: '+cegoTxt(o,pl):!o.maq?'Sem previsão: escolha a injetora':'—';
+ const fato=(t,v,c)=>`<div class="dr-f${c?' '+c:''}"><dt>${t}</dt><dd>${v}</dd></div>`;
+ const peds=o.vinc.map(([n,j])=>{const p=S.peds.find(x=>x.num===n),it=p&&p.itens[j],R=p&&!p.fechado?C.R.get(n):null,x=R&&R[j];return p&&it?{p,it,x}:null}).filter(Boolean);
+ const lanc=S.prod.filter(l=>l.partes.some(x=>x.op===o.num)).map(l=>({l,pc:l.partes.filter(x=>x.op===o.num).reduce((a,x)=>a+x.pc,0)})).reverse();
+ const resumo=!ab?`Esta OP está ${o.st==='cancelada'?'cancelada':'finalizada'}. A planilha apontou ${fmt(fab)} pç nela.`:
+  fe?`A planilha já tem as ${fmt(plan)} pç desta OP${fab>plan?' e mais '+fmt(fab-plan)+' pç':''}. Confira e finalize.`:
+  `Faltam ${fmt(sal)} pç de ${nomeK(o.k)} (${fmt(pct)}% feito). ${onde}.${pl&&pl.fim?' Termina '+slotTxt(pl.fim)+'.':''}${pz&&pz.atrasa?' Não termina a tempo do pedido.':''}`;
+ d.innerHTML=`<div class="dr-h"><div><p class="hint">${esc(nomeK(o.k))}</p><h2>OP ${esc(o.num)}</h2><div class="dr-tags"><span class="pill p-${st[1]}">${esc(st[0])}</span>${o.maq?`<span class="tag">${esc(o.maq)}</span>`:''}${mm?`<span class="tag">Molde em manutenção</span>`:''}</div></div><button type="button" class="btn ghost ic" data-fechar aria-label="Fechar">${IC.x}</button></div>`+
+ `<div class="dr-b"><div class="dr-and"><b>${esc(resumo)}</b>${barra('det-'+o.num,Math.min(100,pct))}<p>${fmt(fab)} de ${fmt(plan)} pç produzidas${fe&&fab>plan?', '+fmt(fab-plan)+' pç a mais que o previsto':ab?', saldo '+fmt(sal)+' pç':''}.</p></div>`+
+ `<dl class="dr-fatos">${fato('Situação',(ab?`<span class="dr-sit">${sitBotao(o)}</span>`:'')+`<small class="hint">${esc(onde)}</small>`)}${fato('Termina',esc(termina),pz&&pz.atrasa?'er':fe?'ok':'')}${fato('Precisa até',pl&&pl.precisa?esc(dm(pl.precisa))+(pz&&pz.atrasa?' <small class="hint er">'+esc(pz.t.toLowerCase())+'</small>':''):'<span class="hint">sem pedido com previsão</span>')}`+
+  `${fato('Quantidade',esc(fmt(o.cxs)+' cx × '+fmt(o.pcCx||cxDe(o.k))+' pç = '+fmt(plan)+' pç'))}${fato('Total dos pedidos',o.totPed?esc(fmt(o.totPed)+' pç'):'<span class="hint">sem pedido: vai para o estoque</span>')}${fato('Início',esc(dm(o.ini))+(o.criadaPor?' <small class="hint">gerada por '+esc(o.criadaPor)+'</small>':''))}`+
+  `${fato('Molde',esc(mol)+(mm?' <small class="hint er">em manutenção, volta '+esc(voltaTxt(mol))+'</small>':''))}${fato('Injetoras da peça',P0.maqs.length?esc(P0.maqs.join(', ')):'<span class="hint">nenhuma no cadastro</span>')}</dl>`+
+ `<h3 class="dr-t">Pedidos que ela atende</h3>`+(peds.length?`<div class="tbl"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Previsão</th><th class="r">Pedido</th><th class="r">Nesta OP</th></tr></thead><tbody>`+
+  peds.map(({p,it,x})=>`<tr><td><button type="button" class="lk" data-abrir="${esc(p.num)}">${esc(p.num)}</button>${p.orc?' <small class="hint">orçamento</small>':''}</td><td>${esc(p.cli)}</td><td>${p.prev?dm(p.prev):'<span class="hint">sem previsão</span>'}</td><td class="r">${esc(cxTxt(it.pc,o.k))}</td><td class="r">${x&&x.op===o&&x.prod?esc(cxTxt(x.prod,o.k)):p.fechado?'<span class="hint">faturado</span>':'—'}</td></tr>`).join('')+`</tbody></table></div>`:`<p class="hint">Nenhum pedido ligado a esta OP. O que ela produzir vai para o estoque.</p>`)+
+ `<h3 class="dr-t">Produção apontada na planilha</h3>`+(lanc.length?`<div class="tbl"><table><thead><tr><th>Data</th><th>Turno</th><th>Injetora</th><th class="r">Peças nesta OP</th></tr></thead><tbody>`+
+  lanc.slice(0,12).map(({l,pc})=>`<tr><td>${dm(l.data)}</td><td>${esc(l.turno)}</td><td>${esc(l.maq)}</td><td class="r">${fmt(pc)} pç${l.refugo?` <small class="hint">refugo ${fmt(l.refugo)}</small>`:''}</td></tr>`).join('')+`</tbody></table></div>`+
+  (lanc.length>12?`<p class="hint">e mais ${plural(lanc.length-12,'lançamento','lançamentos')} antes desses.</p>`:''):`<p class="hint">A planilha ainda não apontou produção nesta OP.</p>`)+
+ `<div class="rowb"><button type="button" class="btn sec" data-reimprimir="${esc(o.num)}">${IC.imp}Reimprimir a ficha</button>${PODE&&ab?`<button type="button" class="btn ${fe?'ok-b':'sec'}" data-encerrar="${esc(o.num)}">Finalizar</button>`:''}${o.maq&&ab?`<button type="button" class="btn ghost" data-ir="pcp-prog">Ver na Programação</button>`:''}</div></div>`;
+ if(!manter){d.classList.add('on');$('dscrim').classList.add('on')}}
+// janela da peça na Necessidade: em texto, o que esta linha quer dizer (pedido do Thiago em 02/12: "essa do DEF-100 EPDM eu não sei o que ela é")
+function abrirPeca(k,manter){const e=necessidade().find(x=>x.k===k);if(!e)return;const d=$('det');delete d.dataset.ped;delete d.dataset.op;d.dataset.peca=k;d.setAttribute('aria-label',nomeK(k));
+ const{dias,tarde,parada,est}=estNec(e),P0=PECAS[k]||{maqs:[]},nome=nomeK(k),cx=v=>cxTxt(v,k);
+ const linhas=[];for(const p of abertas())(C.R.get(p.num)||[]).forEach(x=>{if(x.k===k&&x.saldo>0)linhas.push({p,x})});
+ const quando=e.prec?(dias>0?`precisava estar pronta em ${dm(e.prec)} (passou há ${plural(dias,'dia','dias')})`:dias===0?'precisa estar pronta hoje':`precisa estar pronta até ${dm(e.prec)} (em ${plural(-dias,'dia','dias')})`):'';
+ const opsAb=e.ops.filter(aberta);
+ const resumo=e.sem>0?`Faltam ${cx(e.sem)} de ${nome} sem OP para ${plural(linhas.filter(l=>l.x.sem>0).length,'pedido','pedidos')}${quando?' e '+quando:''}.${opsAb.length?' Já tem a OP '+opsAb.map(o=>o.num).join(', ')+' aberta: o botão junta o que falta nela.':' Gere a OP.'}`:
+  e.prod>0?`Os pedidos estão cobertos${e.est?' pela embalagem ('+cx(e.est)+' reservadas) e':''} pela OP ${[...new Set(linhas.filter(l=>l.x.op).map(l=>l.x.op.num))].join(', ')} (${cx(e.prod)} em produção).${tarde?' Mas a OP '+tarde.num+' não termina a tempo.':parada?' Mas a OP '+parada.o.num+' está '+parada.m+'.':''}`:
+  e.dem>0?`Já está tudo na embalagem: ${cx(e.est)} reservadas para ${plural(linhas.length,'o pedido','os pedidos')} ${linhas.map(l=>l.p.num).join(', ')}. Não precisa de OP; dá para faturar.`:
+  `Nenhum pedido em aberto pede esta peça agora.${opsAb.length?' A OP '+opsAb.map(o=>o.num).join(', ')+' está aberta e vai para o estoque.':''}`;
+ const sitTxt=({x})=>x.sem>0?`<span class="er">${esc(cx(x.sem))} sem OP</span>`:x.prod>0?`em produção, ${opLink(x.op.num)}`:'<span class="ok">na embalagem</span>';
+ d.innerHTML=`<div class="dr-h"><div><p class="hint">Necessidade por peça</p><h2>${esc(nome)}</h2><div class="dr-tags"><span class="pill p-${est==='atr'?'vermelho':est==='lim'||est==='risco'?'amarelo':est==='falta'?'cinza':'verde'}">${est==='atr'?'Atrasa':est==='lim'?'Vence em até 3 dias':est==='risco'?'OP parada':est==='falta'?'Falta OP':'Coberta'}</span></div></div><button type="button" class="btn ghost ic" data-fechar aria-label="Fechar">${IC.x}</button></div>`+
+ `<div class="dr-b"><div class="dr-and"><b>${esc(resumo)}</b></div>`+
+ `<dl class="dr-fatos"><div class="dr-f"><dt>Os pedidos pedem</dt><dd>${e.dem?esc(cx(e.dem)):'—'}</dd></div><div class="dr-f"><dt>Na embalagem</dt><dd>${S.est[k]?esc(cx(S.est[k])):'—'}${e.est?` <small class="hint">${esc(cx(e.est))} reservadas para estes pedidos</small>`:''}</dd></div>`+
+  `<div class="dr-f"><dt>Em OP</dt><dd>${e.prod?esc(cx(e.prod)):'—'}</dd></div><div class="dr-f${e.sem?' er':''}"><dt>Falta, sem OP</dt><dd>${e.sem?esc(cx(e.sem)):'—'}</dd></div>`+
+  `<div class="dr-f"><dt>Molde</dt><dd>${esc(molde(k))}${S.moldes[molde(k)]?' <small class="hint er">em manutenção, volta '+esc(voltaTxt(molde(k)))+'</small>':''}</dd></div><div class="dr-f"><dt>Injetoras</dt><dd>${P0.maqs.length?esc(P0.maqs.join(', ')):'<span class="hint">nenhuma no cadastro</span>'}</dd></div></dl>`+
+ `<h3 class="dr-t">Pedidos</h3>`+(linhas.length?`<div class="tbl"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Previsão</th><th class="r">Pede</th><th>Situação</th></tr></thead><tbody>`+
+  linhas.map(l=>`<tr><td><button type="button" class="lk" data-abrir="${esc(l.p.num)}">${esc(l.p.num)}</button>${l.p.orc?' <small class="hint">orçamento</small>':''}</td><td>${esc(l.p.cli)}</td><td>${l.p.prev?dm(l.p.prev):'<span class="hint">sem previsão</span>'}</td><td class="r">${esc(cx(l.x.saldo))}</td><td>${sitTxt(l)}</td></tr>`).join('')+`</tbody></table></div>`:'<p class="hint">Nenhum pedido em aberto pede esta peça.</p>')+
+ `<h3 class="dr-t">OPs abertas</h3>`+(opsAb.length?`<div class="tbl"><table><thead><tr><th>OP</th><th>Situação</th><th class="r">Produzido</th><th class="r">Saldo</th></tr></thead><tbody>`+
+  opsAb.map(o=>{const s2=situ(o),pn=planOP(o),fb=produzido(o);return`<tr><td>${opLink(o.num)}</td><td><span class="pill p-${s2[1]}">${esc(s2[0])}</span>${o.maq?` <small class="hint">${esc(o.maq)}</small>`:''}</td><td class="r">${fmt(fb)} de ${fmt(pn)} pç</td><td class="r">${feita(o)?'<span class="ok">chegou na quantidade</span>':fmt(Math.max(0,pn-fb))+' pç'}</td></tr>`}).join('')+`</tbody></table></div>`:'<p class="hint">Nenhuma OP aberta desta peça.</p>')+
+ (e.sem>0&&PODE?`<div class="rowb">${botaoOP(k)}</div>`:'')+`</div>`;
+ if(!manter){d.classList.add('on');$('dscrim').classList.add('on')}}
 
 /* ---------- diálogo ---------- */
 let dlgOk=null;
@@ -4620,6 +4797,8 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-fechar]')){fecharDet();return}
  const r=t.closest('#pdlg [data-r]');if(r){const fn=dlgOk;fecharDlgSe(r,fn);return}
  if(t.id==='pdlg'){fecharDlg();return}
+ const od=t.closest('[data-op-det]');if(od){abrirOP(od.dataset.opDet);return}
+ const pd=t.closest('[data-peca-det]');if(pd){abrirPeca(pd.dataset.pecaDet);return}
  const ab=t.closest('[data-abrir]');if(ab){abrir(ab.dataset.abrir);return}
  const card=t.closest('.cartao[data-ped],#tTodos tr[data-ped]');if(card&&!t.closest('button,a,select,input')){abrir(card.dataset.ped);return}});
 // a ação do diálogo roda antes de fechar, porque usa o que está nele; ação que grava fecha só depois de terminar
