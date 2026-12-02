@@ -1728,20 +1728,21 @@ body.sem-fab :where(#pcpRaiz,#pcpCamada,#printArea) .fab-wrap{display:none}
 :where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-atr>td:first-child::before{background:var(--er)}
 :where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-lim>td:first-child::before{background:var(--wa-fill)}
 :where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-falta>td:first-child::before{background:var(--bdh)}
+:where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-risco>td:first-child::before{background:var(--wa-fill)}
 :where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-ok>td:first-child::before{background:var(--dot-ok)}
+:where(#pcpRaiz,#pcpCamada,#printArea) table.nec td small.hint.wa{color:var(--wa)}
 :where(#pcpRaiz,#pcpCamada,#printArea) .nec-pc{display:block;font-weight:750}
 :where(#pcpRaiz,#pcpCamada,#printArea) .nec-qtd b{font-size:18px;font-weight:800;font-stretch:var(--w-num);white-space:nowrap}
 :where(#pcpRaiz,#pcpCamada,#printArea) tr.nec-atr .nec-qtd b{color:var(--er)}
 :where(#pcpRaiz,#pcpCamada,#printArea) tr.nec-lim .nec-qtd b{color:var(--wa)}
 :where(#pcpRaiz,#pcpCamada,#printArea) .nec-quando b{display:block;font-weight:750}
 :where(#pcpRaiz,#pcpCamada,#printArea) table.nec td small.hint{display:block;margin:2px 0 0}
-:where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-sec td{background:var(--sunk);padding:8px 18px;font-size:13px;font-weight:700;color:var(--mut);border-bottom:1px solid var(--bd)}
-:where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-sec td::before{display:none}
-:where(#pcpRaiz,#pcpCamada,#printArea) table.nec tbody tr.nec-sec:hover td{background:var(--sunk);box-shadow:none}
-:where(#pcpRaiz,#pcpCamada,#printArea) table.nec tr.nec-sec td span{display:inline-flex;align-items:center;justify-content:center;margin-left:4px;min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:var(--card);color:var(--mut);font-size:12px;box-shadow:inset 0 0 0 1px var(--bd)}
 :where(#pcpRaiz,#pcpCamada,#printArea) .nec-acao .btn{white-space:nowrap}
 
 :where(#pcpRaiz,#pcpCamada,#printArea) .pcel.ok .prog i{background:var(--dot-ok)}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .nec-abas{margin-bottom:12px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .ab-n.neutro{background:var(--card);color:var(--mut);box-shadow:inset 0 0 0 1px var(--bd)}
 
 
 /* ===================== arquivo único: validador + PCP ===================== */
@@ -1889,7 +1890,8 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
     <p class="nota-v">Total do pedido é o que os pedidos da OP pedem dessa peça. Produzido é a soma da planilha de produção para a OP. Saldo a fabricar é o total do pedido menos o produzido; como a OP sai em caixas cheias, ela pode ter um pouco mais que o pedido. A ficha pode ser reimpressa com o saldo ou com o total da OP.</p>
    </div>
    <div data-sub="pcp-nec" class="hide">
-    <div class="tbl"><table class="nec"><thead><tr><th>Peça e MP</th><th class="r">Falta, sem OP</th><th>Precisa até</th><th class="r">Nos pedidos</th><th class="r">Na embalagem</th><th>OPs abertas: fabricado e saldo</th><th class="r"><span class="sr">Ação</span></th></tr></thead><tbody id="tNec"></tbody></table></div>
+    <div class="abas nec-abas" role="tablist" aria-label="Necessidade" id="necAbas"></div>
+    <div class="tbl" id="necCorpo" role="tabpanel"><table class="nec"><thead id="necHead"></thead><tbody id="tNec"></tbody></table></div>
     <p class="nota-v">Itens com a mesma peça + MP viram uma OP, com o nº de cada pedido, e a OP nova vai para a Programação sem injetora. Se a peça já tem OP aberta, o botão é Juntar na OP: as caixas do pedido novo somam nela, sem abrir outra OP.</p>
    </div>
    <div data-sub="pcp-cad" class="hide">
@@ -4197,17 +4199,22 @@ const botaoOP=k=>{const ab=opsDaPeca(k)[0];return`<button type="button" class="b
 // separadas das que já estão em OP ou na embalagem. "Molde roda em…" só aparece quando não roda em todas as injetoras.
 function opsNec(e){return e.ops.length?e.ops.map(o=>{const plan=planOP(o),fab=produzido(o),sal=Math.max(0,plan-fab),pct=Math.min(100,Math.round(fab/plan*100)),fe=feita(o);
  return`<div class="opm${fe?' ok':''}"><b>OP ${esc(o.num)}</b><span>${fmt(fab)} de ${fmt(plan)} pç</span>${barra('nec-'+o.num,pct)}<span class="sal">${fe?(fab>plan?'passou '+fmt(fab-plan)+' pç':'chegou na quantidade'):'saldo '+fmt(sal)+' pç'}</span><button type="button" class="btn ghost ic sm" data-reimprimir="${esc(o.num)}" aria-label="Reimprimir a OP ${esc(o.num)}" title="Reimprimir a ficha">${IC.imp}</button></div>`}).join(''):'<span class="hint">nenhuma</span>'}
-// situação da linha: atr = a data já passou com peça faltando, ou uma OP aberta dela não termina a tempo; lim = vence em até 3 dias
-function estNec(e){const dias=e.prec?entre(e.prec,S.dia):null,tarde=e.ops.find(o=>cobre(o)&&atrasa(o))||null;
- return{dias,tarde,est:(e.sem>0&&dias>0)||tarde?'atr':e.sem>0&&dias!=null&&dias>=-3?'lim':e.sem>0?'falta':'ok'}}
-function linhaNec(e,i){const P=PECAS[e.k],mol=molde(e.k),todas=P.maqs.length&&MAQS.length&&MAQS.every(m=>P.maqs.includes(m)),{dias,tarde,est}=estNec(e);
+// situação da linha: atr = a data já passou com peça faltando, ou uma OP aberta dela não termina a tempo; lim = vence em até 3 dias;
+// risco = coberta, mas a OP que cobre os pedidos não anda (pausada, sem injetora ou sem previsão): o verde só vale para o que vai sair
+const paradaOP=o=>{if(!aberta(o)||feita(o))return'';if(o.st==='pausada')return'pausada';if(!o.maq)return'sem injetora';const pl=P.R.get(o.num);return pl&&pl.cego?'sem previsão':''};
+function estNec(e){const dias=e.prec?entre(e.prec,S.dia):null,tarde=e.ops.find(o=>cobre(o)&&atrasa(o))||null;let parada=null;
+ if(!(e.sem>0)&&!tarde&&e.prod>0){const cob=new Map();for(const p of abertas())for(const x of C.R.get(p.num))if(x.k===e.k&&x.prod>0&&x.op)cob.set(x.op.num,x.op);
+  for(const o of cob.values()){const m=paradaOP(o);if(m){parada={o,m};break}}}
+ return{dias,tarde,parada,est:(e.sem>0&&dias>0)||tarde?'atr':e.sem>0&&dias!=null&&dias>=-3?'lim':e.sem>0?'falta':parada?'risco':'ok'}}
+function linhaNec(e,i,sem){const P=PECAS[e.k],mol=molde(e.k),todas=P.maqs.length&&MAQS.length&&MAQS.every(m=>P.maqs.includes(m)),{dias,tarde,parada,est}=estNec(e);
  const quando=(e.prec?`<b>${dm(e.prec)}</b><small class="hint${est==='atr'&&dias>=0?' er':est==='lim'?' wa':''}">${dias>0?'passou há '+plural(dias,'dia','dias'):dias===0?'é hoje':'em '+plural(-dias,'dia','dias')}</small>`:'<span class="hint">sem previsão</span>')+
-  (tarde?`<small class="hint er">a OP ${esc(tarde.num)} não termina a tempo</small>`:'');
- const maq=S.moldes[mol]?`<small class="hint er">molde em manutenção, volta ${esc(voltaTxt(mol))}</small>`:!P.maqs.length?'<small class="hint">sem injetora no cadastro</small>':todas?'':`<small class="hint">só ${esc(P.maqs.join(', '))}</small>`;
+  (tarde?`<small class="hint er">a OP ${esc(tarde.num)} não termina a tempo</small>`:parada?`<small class="hint wa">a OP ${esc(parada.o.num)} está ${esc(parada.m)}</small>`:'');
+ // as injetoras só aparecem quando restringem de verdade (até 3): no print de 02/12, "só INJ-01, INJ-02… INJ-06" em toda linha confundia
+ const maq=S.moldes[mol]?`<small class="hint er">molde em manutenção, volta ${esc(voltaTxt(mol))}</small>`:!P.maqs.length?'<small class="hint">sem injetora no cadastro</small>':todas||P.maqs.length>3?'':`<small class="hint">só ${esc(P.maqs.join(', '))}</small>`;
  return`<tr class="nec-${est}" style="--i:${i}"><td><b class="nec-pc">${esc(nomeK(e.k))}</b>${maq}</td>`+
-  `<td class="r nec-qtd">${e.sem?`<b>${esc(cxTxt(e.sem,e.k))}</b>`:'<span class="hint">—</span>'}</td><td class="nec-quando">${quando}</td>`+
+  (sem?`<td class="r nec-qtd"><b>${esc(cxTxt(e.sem,e.k))}</b></td>`:'')+`<td class="nec-quando">${quando}</td>`+
   `<td class="r">${e.dem?esc(cxTxt(e.dem,e.k)):'—'}<small class="hint">${pedsNec(e)}</small></td><td class="r">${e.est?esc(cxTxt(e.est,e.k)):'—'}</td>`+
-  `<td>${opsNec(e)}</td><td class="r nec-acao">${e.sem&&PODE?botaoOP(e.k):''}</td></tr>`}
+  `<td>${opsNec(e)}</td>`+(sem?`<td class="r nec-acao">${PODE?botaoOP(e.k):''}</td>`:'')+`</tr>`}
 // os indicadores da Necessidade contam o que pede ação nesta tela (no lugar dos das injetoras); não somam caixas de peças diferentes
 function kpisNec(){const L=necessidade(),A=L.filter(e=>e.sem>0),E=A.map(estNec),passou=E.filter(x=>x.dias>0).length,lim=E.filter(x=>x.est==='lim').length,tarde=L.filter(e=>estNec(e).tarde).length,peds=new Set();
  for(const p of abertas())for(const x of C.R.get(p.num))if(x.sem>0)peds.add(p.num);
@@ -4215,9 +4222,16 @@ function kpisNec(){const L=necessidade(),A=L.filter(e=>e.sem>0),E=A.map(estNec),
   ['Já passaram da data',passou,'',passou?'sem OP e com a data vencida':'nenhuma peça atrasada',passou>0],
   ['Vencem em até 3 dias',lim,'',lim?'gere a OP destas logo':'nenhuma com a data apertada'],
   ['OP não termina a tempo',tarde,'',tarde?'veja os avisos na Programação':'as OPs abertas terminam a tempo',tarde>0]])}
-function renderNec(){const L=necessidade(),A=L.filter(e=>e.sem>0),B=L.filter(e=>!(e.sem>0));
- const sec=(t,n)=>`<tr class="nec-sec"><td colspan="7">${t} <span>${n}</span></td></tr>`;
- $('tNec').innerHTML=(A.length?sec('Sem OP',A.length)+A.map(linhaNec).join(''):'')+(B.length?sec('Já em OP ou na embalagem',B.length)+B.map((e,i)=>linhaNec(e,i+A.length)).join(''):'')||'<tr><td colspan="7" class="empty">Nenhum pedido em aberto e nenhuma OP aberta.</td></tr>'}
+// duas abas (pedido do Thiago em 02/12: "colocando em duas abas para trocar a visualização para não gerar confusão"): Sem OP, o que
+// pede ação, e Já em OP ou na embalagem, para acompanhar. Cada aba só com as colunas dela: a falta e o botão só existem em Sem OP.
+const ABAS_NEC=[['sem','Sem OP'],['cob','Já em OP ou na embalagem']];
+let abaNec=(()=>{try{return localStorage.getItem('pcp_necaba')==='cob'?'cob':'sem'}catch(e){return'sem'}})();
+function necAba(k,foco){abaNec=k==='cob'?'cob':'sem';try{localStorage.setItem('pcp_necaba',abaNec)}catch(e){}renderNec();if(foco){const b=$('nab-'+abaNec);if(b)b.focus()}}
+function renderNec(){const L=necessidade(),A=L.filter(e=>e.sem>0),B=L.filter(e=>!(e.sem>0)),n={sem:A.length,cob:B.length},sem=abaNec==='sem';
+ $('necAbas').innerHTML=ABAS_NEC.map(([k,t])=>`<button type="button" role="tab" id="nab-${k}" data-nec-aba="${k}" aria-controls="necCorpo" aria-selected="${abaNec===k}" tabindex="${abaNec===k?0:-1}">${esc(t)}<i class="ab-n${k==='cob'?' neutro':''}">${n[k]||''}</i></button>`).join('');
+ $('necCorpo').setAttribute('aria-labelledby','nab-'+abaNec);
+ $('necHead').innerHTML=`<tr><th>Peça e MP</th>${sem?'<th class="r">Falta, sem OP</th>':''}<th>Precisa até</th><th class="r">Nos pedidos</th><th class="r">Na embalagem</th><th>OPs abertas: fabricado e saldo</th>${sem?'<th class="r"><span class="sr">Ação</span></th>':''}</tr>`;
+ $('tNec').innerHTML=(sem?A:B).map((e,i)=>linhaNec(e,i,sem)).join('')||`<tr><td colspan="${sem?7:5}" class="empty">${!L.length?'Nenhum pedido em aberto e nenhuma OP aberta.':sem?'Nada sem OP: o que os pedidos pedem está na embalagem ou em alguma OP.':'Nenhuma peça em OP ou na embalagem para os pedidos em aberto.'}</td></tr>`}
 function renderPcp(){if(vista==='pcp-prog')renderFila();else if(vista==='pcp-sem')renderSem();else if(vista==='pcp-linha')renderLinha();else if(vista==='pcp-moldes')renderMoldes();else if(vista==='pcp-ops')renderOps();else if(vista==='pcp-nec')renderNec();
  else if(vista==='pcp-cad')renderCad();
  else{const ls=S.prod.slice().reverse().slice(0,400),sem=SEMLIGA.plan.slice().reverse().slice(0,100);
@@ -4580,6 +4594,7 @@ document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('[data-fab-fechar]')){fab(false);return}
  const at=t.closest('[data-atalho]');if(at){atalho(at.dataset.atalho);return}
  const tl=t.closest('[data-tile]');if(tl){abrirFilaDe(tl.dataset.tile);return}
+ const na=t.closest('[data-nec-aba]');if(na){necAba(na.dataset.necAba,na.getAttribute('role')==='tab');return}
  const ab2=t.closest('[data-aba]');if(ab2){aba(ab2.dataset.aba,ab2.getAttribute('role')==='tab');return}
  if(t.closest('[data-atualizar]')){carregarTudo(true);return}
  if(cadClique(t))return;
@@ -4611,6 +4626,7 @@ document.addEventListener('click',e=>{const t=e.target;
 function fecharDlgSe(r,fn){if(r.dataset.r!=='1'||!fn){fecharDlg();return}let res;try{res=fn()}catch(er){toast(String(er&&er.message||er),'er');return}
  if(res&&typeof res.then=='function'){r.disabled=true;res.then(v=>{if(v===false){r.disabled=false;return}if(dlgOk===fn)fecharDlg()},()=>{r.disabled=false})}else if(res!==false)fecharDlg()}
 $('dscrim').addEventListener('click',fecharDet);
+$('necAbas').addEventListener('keydown',e=>{const k=e.key;if(!['ArrowRight','ArrowLeft','Home','End'].includes(k))return;e.preventDefault();necAba(k==='Home'?'sem':k==='End'?'cob':abaNec==='sem'?'cob':'sem',true)});
 $('pcpAbas').addEventListener('keydown',e=>{const k=e.key;if(!['ArrowRight','ArrowLeft','Home','End'].includes(k))return;e.preventDefault();const i=ORD_ABAS.indexOf(vista),n=ORD_ABAS.length;aba(ORD_ABAS[k==='Home'?0:k==='End'?n-1:k==='ArrowRight'?(i+1)%n:(i-1+n)%n],true)});
 document.addEventListener('submit',e=>{if(e.target.id==='fMolde'){e.preventDefault();porManut()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('pdlg').classList.contains('on'))fecharDlg();else if(fabAberto){fab(false);$('fabBtn').focus()}else if($('det').classList.contains('on'))fecharDet();else{$('side').classList.remove('open');$('sscrim').classList.remove('on')}});
