@@ -328,7 +328,10 @@ input.n{text-align:right}
 .suspenso .op{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:9px;font-size:13.5px;color:var(--tx);cursor:pointer}
 .suspenso .op:hover,.suspenso .op:focus-visible{background:var(--sunk)}
 .suspenso .op svg{width:17px;height:17px;color:var(--mut)}
-.page{padding:20px var(--pad) 60px}
+/* numa tela larga o conteúdo fica numa faixa de 1480 px no meio, como no RH (resposta do Thiago em 01/12: "tudo espalhado");
+   a Programação do PCP (filas, quadro, linha do tempo) usa a tela inteira, por causa das muitas injetoras (body[data-larga]) */
+.page{max-width:1480px;margin-left:auto;margin-right:auto;padding:20px var(--pad) 60px}
+body[data-larga] .page{max-width:none}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:18px}
 .ph h1{font-size:30px;line-height:1.1;font-weight:650;font-stretch:114%;letter-spacing:-.015em}
 .ph p{margin-top:6px;color:var(--mut);max-width:80ch;font-size:14px}
@@ -737,6 +740,37 @@ body[data-p="1"] .toasts{bottom:104px}
 }
 @media (max-width:760px){.coluna{flex:0 0 84vw;max-width:none}.ctrl-d,.busca,.ctrl-d select{width:100%}.ctrl-d select{flex:1;min-width:0}.ctrl .abas{width:100%}.ctrl .abas button{flex:1;justify-content:center}}
 @media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Pedidos na Omie: cartões com contexto (opção 2, escolhida pelo Thiago em 01/12). Cada número tem ícone, uma linha que explica
+   e, nos três primeiros, filtra o quadro ao clicar (o cartão marcado fica com borda índigo). O vencido fica laranja. */
+.om-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;color:var(--mut);font-size:13.5px}
+.om-meta .note{margin:0}
+.om-dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--dot-ok);box-shadow:0 0 0 3px rgba(34,165,90,.2)}
+.om-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.om-card{all:unset;box-sizing:border-box;position:relative;display:grid;align-content:start;gap:6px;min-width:0;padding:16px 18px;border-radius:var(--r-painel);background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh1);overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .2s,transform .2s var(--ease)}
+button.om-card:hover{border-color:var(--bds);box-shadow:var(--sh2);transform:translateY(-1px)}
+button.om-card:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.om-card[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px var(--ring)}
+div.om-card{cursor:default}
+.om-k{display:flex;align-items:center;gap:10px;min-width:0;color:var(--mut);font-size:13px;font-weight:600}
+.om-ic{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:var(--pri-soft);color:var(--pri)}
+:root[data-theme=dark] .om-ic{color:#a6a9f5}
+.om-ic svg{width:17px;height:17px}
+.om-v{font-size:34px;font-weight:620;font-stretch:114%;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.om-s{font-size:12.5px;color:var(--faint);line-height:1.4}
+.om-s b{color:var(--mut);font-weight:600}
+.om-mini{display:flex;height:6px;margin-top:4px;border-radius:99px;overflow:hidden;background:var(--sunk2)}
+.om-mini i{display:block;height:100%;background:var(--pri)}
+.om-mini i.pv,.om-mini i.al{background:var(--accent)}
+.om-anel{position:absolute;right:18px;top:16px;width:42px;height:42px;fill:none;stroke-width:5;transform:rotate(-90deg)}
+.om-anel circle{stroke:var(--sunk2)}
+.om-anel .om-anel-v{stroke:var(--dot-ok);stroke-linecap:round}
+.om-card.ok .om-ic,.om-card.calmo .om-ic{background:var(--okb);color:var(--ok)}
+.om-card.alerta{border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--card)),var(--card) 58%)}
+.om-card.alerta .om-ic{background:var(--accent-tint);color:var(--accent)}
+.om-card.alerta .om-v{color:var(--accent-text)}
+.om-card.alerta[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+@media (max-width:1100px){.om-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.om-cards{gap:10px}.om-card{padding:13px 14px}.om-v{font-size:26px}.om-valor{grid-column:1/-1}.om-anel{width:34px;height:34px;right:12px;top:12px}}
 @media (max-width:560px){.topo-busca>span{display:none}.topo-busca{flex:none;width:40px;padding:0;justify-content:center}.topo-dir{margin-left:auto}}
 @media (max-width:600px){
  .toolbar{grid-template-columns:minmax(0,1fr)}
@@ -1020,6 +1054,26 @@ body.nv-boot .side,body.nv-boot .main{visibility:hidden}
 :where(#pcpRaiz,#pcpCamada,#printArea) .imp-p{background:var(--sunk2);border-radius:14px;padding:16px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .ficha{background:#fff;color:#16173a;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px rgba(20,22,60,.16);padding:16px 16px 12px;font-size:11.5px;display:grid;gap:10px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .ficha.troca{animation:surge .3s var(--ease)}
+
+:where(#pcpRaiz,#pcpCamada,#printArea) .ficha.fo{display:block;width:1047px;padding:14px;border-radius:4px;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.2}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-cab,:where(#pcpRaiz,#pcpCamada,#printArea) .fo-ap{width:100%;border-collapse:collapse;table-layout:fixed}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-cab td{border:1.5px solid #000;padding:5px 8px;font-weight:700;vertical-align:middle;white-space:nowrap;overflow:hidden}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-logo{text-align:center;height:46px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-logo .logo{display:inline-block;width:200px;vertical-align:middle;color:#3e4094;--logo-letra:#3e4094;--logo-fim:#3e4094}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-peca{font-size:25px;text-align:center}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-par{padding:0!important;font-size:12px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-par div{display:flex;gap:4px;padding:4px 7px;align-items:baseline}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-par div+div{border-top:1.5px solid #000}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-par span{flex:1;border-bottom:1px solid #000;min-height:1em}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-g{font-size:19px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-p{font-size:12px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-d{font-size:16px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-info{float:right;margin-left:12px;font-size:10.5px;font-weight:400;line-height:1.9;color:#222}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-ass{padding:3px 6px!important;font-size:8.5px!important;font-weight:400!important;text-align:right;white-space:normal!important;line-height:1.25}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-ap{margin-top:10px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-ap th{border:1px solid #000;padding:3px 4px;height:32px;font-size:10.5px;font-weight:700;line-height:1.15;text-align:center;vertical-align:middle}
+:where(#pcpRaiz,#pcpCamada,#printArea) .fo-ap td{border:1px solid #000;height:26.5px}
+:where(#pcpRaiz,#pcpCamada,#printArea) .imp-p:has(.fo){overflow:hidden}
 :where(#pcpRaiz,#pcpCamada,#printArea) .fi-h{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-bottom:2px solid #16173a;padding-bottom:8px}
 :where(#pcpRaiz,#pcpCamada,#printArea) .fi-logo .logo{width:92px;--logo-letra:#1c1d52;--logo-fim:#3e4094}
 :where(#pcpRaiz,#pcpCamada,#printArea) .fi-t b{display:block;font-size:13px;font-weight:800}
@@ -1533,6 +1587,9 @@ body.ocupado :where(#pcpRaiz,#pcpCamada,#printArea) .btn,body.ocupado :where(#pc
 #printArea .fi-p{margin:0;font-size:10px;color:#5a5d7d;line-height:1.4}
 @media print{
  @page{size:A4;margin:12mm}
+ @page ficha{size:A4 landscape;margin:8mm}
+ #printArea .ficha.fo{page:ficha;width:100%;max-width:none;padding:0;border-radius:0;box-shadow:none}
+ #printArea .ficha.fo .fo-ap td{height:25.5px}
  body.imprimindo{background:#fff}
  body.imprimindo>*:not(#printArea):not(.vb-defs){display:none!important}
  body.imprimindo #printArea{display:block}
@@ -1780,11 +1837,11 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
  <!-- ============ PEDIDOS NA OMIE ============ -->
  <section id="p6" class="hide">
   <div class="ph">
-   <div><h1>Pedidos na Omie</h1><p>A carteira de pedidos de venda, direto da Omie. Confira cada pedido com o pedido do cliente antes de faturar.</p></div>
+   <div><h1>Pedidos na Omie</h1><p class="om-meta" id="oinfo"></p></div>
    <div class="acts"><button class="btn sec" id="obtn" onclick="omCarregar(1)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3.9"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3.9"/><path d="M20 20v-4h-4"/></svg>Atualizar</button></div>
   </div>
   <div class="panel empty-st hide" id="ooff"><h2>A Omie ainda não está ligada</h2><p>Para ver os pedidos da Omie, o sistema precisa estar ligado à nuvem (Supabase), com entrada pela conta Google. O passo a passo está no arquivo LEIA-ME que veio com o sistema.</p></div>
-  <div class="kpis" id="omk"></div>
+  <div class="om-cards" id="omk" role="group" aria-label="Resumo da carteira"></div>
   <div class="ctrl">
    <nav class="abas" id="omodo" aria-label="Modo de ver os pedidos"><button type="button" data-v="quadro" onclick="omModo('quadro')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16M15 4v16"/></svg>Quadro</button><button type="button" data-v="lista" onclick="omModo('lista')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Lista</button></nav>
    <div class="ctrl-d">
@@ -1792,7 +1849,6 @@ body:has(#side.open) #fab{opacity:0;pointer-events:none}
     <select id="oe" onchange="omR()" aria-label="Quais pedidos mostrar"></select>
    </div>
   </div>
-  <p class="hint" id="oinfo"></p>
   <p class="aviso-cx hide" id="oqnota"></p>
   <div class="quadro" id="oquadro" aria-label="Pedidos por etapa"></div>
   <div class="tbl hide" id="olista"><table><thead><tr><th>Previsão</th><th>Pedido</th><th>Cliente</th><th>Etapa</th><th class="r">Itens</th><th class="r">Valor</th><th></th></tr></thead><tbody id="ob"></tbody></table></div>
@@ -3087,17 +3143,30 @@ async function omCarregar(forcar){if(OM.carregando)return;OM.carregando=true;OM.
   window.removeEventListener('omie-espera',omEspera);NV.omieResumo&&NV.omieResumo('Pedidos na Omie',log0);
   OM.carregando=false;OM.prog=null;omProgFim();$('obtn').disabled=false;omR();omClientes(OM.ped.map(p=>(p.cabecalho||{}).codigo_cliente))}}
 function omLinhas(){const u=omUi(),q=nt($('oq').value),e=$('oe').value||u.e,hj=hoje();
- return OM.ped.map(p=>({p,r:omResumo(p)})).filter(({r})=>{if(e=='ab'&&(r.fat||r.canc||r.etapa=='60'||r.etapa=='70'||r.etapa=='00'))return false;if(e=='50'&&(r.etapa!='50'||r.fat||r.canc))return false;if(e&&!['ab','50','todos'].includes(e)&&r.etapa!=e)return false;
+ return OM.ped.map(p=>({p,r:omResumo(p)})).filter(({r})=>{if(e=='ab'&&(r.fat||r.canc||r.etapa=='60'||r.etapa=='70'||r.etapa=='00'))return false;if(e=='50'&&(r.etapa!='50'||r.fat||r.canc))return false;
+  if(e=='venc'&&!(r.prev&&r.prev<hj&&!r.fat&&!r.canc&&r.etapa!='60'&&r.etapa!='70'&&!r.soSobras))return false;if(e&&!['ab','50','todos','venc'].includes(e)&&r.etapa!=e)return false;
   return!q||nt([r.num,r.pcli,omNomeCli(r.cli),r.cod].join(' ')).includes(q)}).map(x=>Object.assign(x,{late:x.r.prev&&x.r.prev<hj&&!x.r.fat&&!x.r.canc}))
   .sort((a,b)=>(a.r.prev||'9')<(b.r.prev||'9')?-1:(a.r.prev||'9')>(b.r.prev||'9')?1:String(a.r.num).localeCompare(String(b.r.num),'pt-BR',{numeric:true}))}
 const omEtNome=c=>OM.etapas[c]||OM_ET[c]||(c?'Etapa '+c:'—');
+// valor curto para a linha de contexto: R$ 65,7 mil, R$ 1,2 mi
+const omBrlK=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e3?'R$ '+(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':brl(v);
+function omCartoes(A,hj,f){const n=A.length,orc=A.filter(r=>r.etapa=='00').length,pv=n-orc,pr=A.filter(r=>r.etapa=='50'),ve=A.filter(r=>r.prev&&r.prev<hj),tot=A.reduce((s,r)=>s+(r.valor||0),0),pct=x=>n?Math.round(x/n*1000)/10:0;
+ const c=(fil,cls,ic,k,v,s,extra)=>`<button type="button" class="om-card${cls?' '+cls:''}" data-of="${fil}" aria-pressed="${fil!=='todos'&&f===fil}" onclick="omFiltro('${fil}')"><span class="om-k"><span class="om-ic">${ic}</span>${k}</span><span class="om-v">${v}</span><span class="om-s">${s}</span>${extra||''}</button>`;
+ const anel=p=>`<svg class="om-anel" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17"/><circle class="om-anel-v" cx="21" cy="21" r="17" stroke-dasharray="${(p/100*106.8).toFixed(1)} 106.8"/></svg>`;
+ const venc0=ve.map(r=>r.prev).sort()[0];
+ return c('todos','',IC.inbox,'Pedidos em aberto',n,n?`<b>${orc}</b> ${orc===1?'orçamento':'orçamentos'} e <b>${pv}</b> ${pv===1?'pedido de venda':'pedidos de venda'}`:'nenhum pedido em aberto',n?`<span class="om-mini" aria-hidden="true"><i style="width:${pct(orc)}%"></i><i class="pv" style="width:${pct(pv)}%"></i></span>`:'')
+  +c('50',pr.length?'ok':'calmo',IC.ok,'Prontos para faturar',pr.length,pr.length?`${omBrlK(pr.reduce((s,r)=>s+(r.valor||0),0))} na etapa ${esc(omEtNome('50'))}`:`nenhum pedido na etapa ${esc(omEtNome('50'))}`,anel(pct(pr.length)))
+  +c('venc',ve.length?'alerta':'calmo',ve.length?IC.wa:IC.ok,'Previsão vencida',ve.length,!ve.length?'nenhuma previsão vencida':ve.length===n?`todos os ${n} já passaram da previsão`:`a mais antiga venceu em ${fmt(venc0)}`,ve.length?`<span class="om-mini" aria-hidden="true"><i class="al" style="width:${pct(ve.length)}%"></i></span>`:'')
+  +`<div class="om-card om-valor"><span class="om-k"><span class="om-ic">${IC.receipt}</span>Valor em aberto</span><span class="om-v">${brl(tot)}</span><span class="om-s">${n?`média de <b>${omBrlK(tot/n)}</b> por pedido`:'—'}</span></div>`}
+// clicar num cartão filtra o quadro e a lista; clicar no cartão já marcado volta para "Pedidos e orçamentos"
+function omFiltro(f){const sel=$('oe');if(![...sel.options].some(o=>o.value==f))return;sel.value=sel.value===f&&f!=='todos'?'todos':f;omR()}
 function omTag(r){return r.canc?'<span class="tag er">Cancelado</span>':r.fat||r.etapa=='60'?'<span class="tag ok">Faturado</span>':`<span class="tag${r.etapa=='50'?' in':''}">${esc(omEtNome(r.etapa))}</span>`}
 function omR(){if(!$('ob'))return;const u=omUi(),sel=$('oe'),cur=sel.value||u.e,ets=[...new Set(OM.ped.map(p=>String((p.cabecalho||{}).etapa||'')).filter(Boolean))].sort();
- sel.innerHTML=[['ab','Só pedidos de venda'],['50','Prontos para faturar ('+omEtNome('50')+')'],['todos','Pedidos e orçamentos']].concat(ets.map(c=>[c,omEtNome(c)])).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');sel.value=[...sel.options].some(o=>o.value==cur)?cur:'ab';
+ sel.innerHTML=[['ab','Só pedidos de venda'],['50','Prontos para faturar ('+omEtNome('50')+')'],['venc','Previsão vencida'],['todos','Pedidos e orçamentos']].concat(ets.map(c=>[c,omEtNome(c)])).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');sel.value=[...sel.options].some(o=>o.value==cur)?cur:'ab';
  if(sel.value!=u.e)sv('vn_omie_ui',Object.assign(u,{e:sel.value}));
  const L=omLinhas(),A=OM.ped.map(omResumo).filter(r=>!r.fat&&!r.canc&&r.etapa!='60'&&!r.soSobras),hj=hoje();
- $('omk').innerHTML=[['Pedidos em aberto',A.length],['Prontos para faturar',A.filter(r=>r.etapa=='50').length],['Previsão vencida',A.filter(r=>r.prev&&r.prev<hj).length],['Valor em aberto',brl(A.reduce((s,r)=>s+(r.valor||0),0))]].map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('');
- $('oinfo').innerHTML=OM.carregando?'':OM.erro?`<span class="note er">${IC.er}<span>${esc(OM.erro)}</span></span>`:OM.t?`${plural(L.length,'pedido','pedidos')} na lista: pedidos de venda e orçamentos em aberto, de qualquer data. Atualizado às ${new Date(OM.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${OM.ms?', em '+(OM.ms/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' s':''}${OM.esperas?` (a Omie pediu para esperar ${OM.esperas===1?'1 vez':OM.esperas+' vezes'}, por outra consulta igual em andamento)`:''}.`:'';
+ $('omk').innerHTML=omCartoes(A,hj,sel.value);$('omk').classList.toggle('hide',!OM.t);
+ $('oinfo').innerHTML=OM.carregando?'':OM.erro?`<span class="note er">${IC.er}<span>${esc(OM.erro)}</span></span>`:OM.t?`<span class="om-dot" aria-hidden="true"></span><span>Atualizado às ${new Date(OM.t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}${OM.ms?', leitura em '+(OM.ms/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' s':''}${OM.esperas?` (a Omie pediu para esperar ${OM.esperas===1?'1 vez':OM.esperas+' vezes'})`:''} · ${plural(L.length,'pedido','pedidos')} na lista, em aberto de qualquer data</span>`:'';
  const v=u.v=='lista'?'lista':'quadro';$('oquadro').classList.toggle('hide',v!='quadro');$('olista').classList.toggle('hide',v!='lista');
  document.querySelectorAll('#omodo button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.v==v)));
  const vazio=OM.carregando?'':OM.erro?'Não foi possível carregar os pedidos.':OM.t?(OM.ped.length?'Nenhum pedido com esses filtros.':'Nenhum pedido de venda no período.'):'';
@@ -4076,6 +4145,8 @@ function navEstado(){
  // no arquivo único, com o validador na tela, nenhuma tela do PCP fica marcada no menu: quem marca é o validador
  // (o grupo dela é o do validador ou, para Pedidos na Omie, Pedidos)
  const fora=!!window.UNICO&&document.body.dataset.area!=='pcp',a=fora?(window.unicoGrupo?window.unicoGrupo():'validador'):VIS[vista].a;
+ // a Programação (e as abas dela) usa a tela inteira; as outras telas ficam na faixa de 1480 px, como no RH
+ document.body.toggleAttribute('data-larga',!fora&&(VIS[vista].m||vista)==='pcp-prog');
  document.querySelectorAll('#nav .grupo').forEach(g=>{const ar=g.dataset.area,ab=abertos.has(ar),pai=g.querySelector('.pai')||document.querySelector(`#nav .pai[data-pai="${ar}"]`);g.classList.toggle('aberto',ab);
   if(pai){pai.setAttribute('aria-expanded',String(ab));pai.classList.toggle('ativo',ar===a)}});
  const mv=VIS[vista].m||vista;document.querySelectorAll('#pcpAbas [data-aba]').forEach(b=>{const on=b.dataset.aba===vista;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
@@ -4134,17 +4205,28 @@ function dlgReimprimir(num){const o=S.ops.find(x=>x.num===num);if(!o)return;cons
  const html=`<div class="imp"><div class="imp-o"><p>Escolha a quantidade que vai na ficha.</p>${op('saldo','Saldo da OP',sal?`${fmt(sal)} pç (${esc(cxTxt(sal,o.k))}): o que ainda falta produzir`:'Nada a produzir: a OP já foi toda fabricada',!sal,!!sal)}${op('total','Total da OP',`${fmt(plan)} pç (${fmt(o.cxs)} cx): a quantidade planejada`,false,!sal)}<p class="hint">A ficha sai marcada como reimpressão, com data, turno e o que já foi produzido. Assim duas fichas da mesma OP com quantidades diferentes não se confundem na máquina.</p></div><div class="imp-p" id="impPrev"></div></div>`;
  dlg(`Reimprimir a ficha da OP ${num}`,html,'Imprimir',()=>imprimirFicha(),'xl');
  impOP={o,modo:sal?'saldo':'total'};fichaPrev(false)}
-function fichaPrev(anima){if(!impOP)return;const {o,modo}=impOP,plan=planOP(o),fab=produzido(o),sal=Math.max(0,plan-fab),pc=modo==='saldo'?sal:plan,peds=[...new Set(o.vinc.map(v=>v[0]))].map(n=>S.peds.find(p=>p.num===n)).filter(Boolean);
- $('impPrev').innerHTML=`<div class="ficha${anima&&!REDUZ?' troca':''}"><div class="fi-h"><span class="fi-logo">${LOGO}</span><div class="fi-t"><b>Ordem de produção</b><span>Reimpressão com ${modo==='saldo'?'o saldo':'o total'}</span></div><div class="fi-n">OP ${esc(o.num)}</div></div>`+
-  `<div class="fi-q"><span>Quantidade desta ficha</span><b>${fmt(pc)} pç</b><small>${esc(cxTxt(pc,o.k))}, ${fmt(o.pcCx||cxDe(o.k))} pç por caixa</small></div>`+
-  `<dl class="fi-g"><div><dt>Peça</dt><dd>${esc(molde(o.k))}</dd></div><div><dt>MP</dt><dd>${esc(o.k.split('|')[1])}</dd></div><div><dt>Injetora</dt><dd>${esc(o.maq||'a definir')}</dd></div><div><dt>Início</dt><dd>${dm(o.ini)}</dd></div><div><dt>Planejado</dt><dd>${fmt(plan)} pç</dd></div><div><dt>Já produzido</dt><dd>${fmt(fab)} pç</dd></div></dl>`+
-  `<div class="fi-ped"><span>Pedidos</span>${peds.map(p=>`<em>${esc(p.num)} ${esc(p.cli)}, previsão ${dm(p.prev)}</em>`).join('')||'<em>sem pedido</em>'}</div>`+
-  `<table class="fi-ap"><thead><tr><th>Data</th><th>Turno</th><th>Operador</th><th>Produzido</th><th>Refugo</th><th>Visto</th></tr></thead><tbody>${'<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(5)}</tbody></table>`+
-  `<p class="fi-p">Impressa em ${dm(S.dia)}, turno ${S.turno}. ${modo==='saldo'?`Saldo = planejado ${fmt(plan)} menos produzido ${fmt(fab)}, pela planilha.`:'Quantidade total planejada da OP.'}</p></div>`}
+// ficha da OP no modelo da Vitalbor (PDF "IMPRESSAO_30112026" do Thiago, 01/12/2026): folha A4 deitada, cabeçalho com a marca,
+// a peça, a OP, o material e a quantidade, e a tabela de apontamento em branco para a máquina. Temp. de vulcanização e injeções
+// por hora ainda não estão no cadastro: saem em branco para preencher à mão. A reimpressão fica escrita na linha da data.
+const pecaFicha=p=>String(p||'').replace(/^COL-/,'COLETOR-').replace(/^DEF-/,'DEFOFO-');
+const dmyF=iso=>{const p=String(iso||'').slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'—'};
+function fichaPrev(anima){if(!impOP)return;const {o,modo}=impOP,plan=planOP(o),fab=produzido(o),sal=Math.max(0,plan-fab),pc=modo==='saldo'?sal:plan,[pec,mp]=o.k.split('|'),pcx=o.pcCx||cxDe(o.k);
+ const cols=[9.3,7.1,7,7,8.1,8.7,7.1,7.1,10.1,9.7,18.8],linha='<tr>'+'<td></td>'.repeat(cols.length)+'</tr>';
+ $('impPrev').innerHTML=`<div class="ficha fo${anima&&!REDUZ?' troca':''}">`+
+  `<table class="fo-cab"><colgroup><col style="width:9.3%"><col style="width:13.8%"><col style="width:15.3%"><col style="width:42.7%"><col style="width:6%"><col style="width:12.9%"></colgroup>`+
+  `<tr><td colspan="3" class="fo-logo">${LOGO}</td><td colspan="2" class="fo-peca">PEÇA: ${esc(pecaFicha(pec))} - ${esc(mp)}</td><td class="fo-par"><div>Temp de vulc: <span></span></div><div>Nº de injet p/h: <span></span></div></td></tr>`+
+  `<tr><td colspan="2" class="fo-g">Nº da OP: ${esc(o.num)}</td><td colspan="2" class="fo-g">MATERIAL: ${esc(mp)}<span class="fo-info">Injetora: ${esc(o.maq||'a definir')}${pcx?` · ${fmt(pcx)} pç por caixa (${esc(cxTxt(pc,o.k))})`:''}</span></td><td colspan="2" class="fo-g">QTDE: ${fmt(pc)}</td></tr>`+
+  `<tr><td class="fo-p">Revisão: 04</td><td colspan="3" class="fo-d">DATA: ${dmyF(S.dia)}<span class="fo-info">Reimpressão com ${modo==='saldo'?`o saldo: produzido ${fmt(fab)} de ${fmt(plan)} pç`:`o total planejado da OP (${fmt(plan)} pç)`} · turno ${esc(S.turno)}</span></td><td colspan="2" class="fo-ass">Revisão: Geovane | Aprovação: Thiago Rossetto</td></tr></table>`+
+  `<table class="fo-ap"><colgroup>${cols.map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr><th>Data</th><th>Nº de<br>Injetadas</th><th>Nº de<br>Refugo</th><th>Nº de<br>Refugo arame</th><th>Quantidade</th><th>Saldo</th><th>Peso M.P</th><th>Sobra<br>borracha</th><th>Lote de<br>Borracha</th><th>Lote de<br>Arame</th><th>Nome do Operador</th></tr></thead><tbody>${linha.repeat(21)}</tbody></table></div>`;
+ fichaEscala()}
+// na prévia do diálogo a folha deitada é reduzida para caber; na impressão sai no tamanho da folha
+function fichaEscala(){const box=$('impPrev'),f=box&&box.querySelector('.ficha');if(!f)return;f.style.transform='';box.style.height='';
+ const cs=getComputedStyle(box),pl=parseFloat(cs.paddingLeft)||0,pr=parseFloat(cs.paddingRight)||0,pt=parseFloat(cs.paddingTop)||0,pb=parseFloat(cs.paddingBottom)||0;
+ const k=Math.min(1,(box.clientWidth-pl-pr)/f.offsetWidth);f.style.transformOrigin='top left';f.style.transform=`scale(${k})`;box.style.height=Math.ceil(f.offsetHeight*k+pt+pb)+'px'}
 
 // a ficha vai para uma área própria e o navegador imprime só ela
 function imprimirFicha(){const f=document.querySelector('#impPrev .ficha');if(!f)return;let area=$('printArea');if(!area){area=document.createElement('div');area.id='printArea';document.body.appendChild(area)}
- area.innerHTML=f.outerHTML;document.body.classList.add('imprimindo');const fim=()=>{document.body.classList.remove('imprimindo');window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);setTimeout(()=>{window.print();setTimeout(fim,1500)},60)}
+ area.innerHTML=f.outerHTML.replace(/vb-g-fi/g,'vb-g-fp');area.querySelector('.ficha').removeAttribute('style');document.body.classList.add('imprimindo');const fim=()=>{document.body.classList.remove('imprimindo');window.removeEventListener('afterprint',fim)};window.addEventListener('afterprint',fim);setTimeout(()=>{window.print();setTimeout(fim,1500)},60)}
 
 /* ---------- gerar OP do que falta: uma por peça + MP, com o nº dos pedidos ---------- */
 let gruposOP=[];
